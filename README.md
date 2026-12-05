@@ -24,6 +24,7 @@ a specific task to a high standard. Skills are format-compatible with the
 | [research-reviewer](research-reviewer/SKILL.md) | Audits a completed research item for citation discipline, speculation control, writing quality, and logical coherence; audit-only, never edits |
 | [speculation-control](speculation-control/SKILL.md) | Enforces strict separation between evidence-based statements and speculative, interpretive, or subjective content |
 | [strategy-author](strategy-author/SKILL.md) | High-rigour strategy documents grounded in Rumelt and Porter frameworks |
+| [remote-client-etiquette](remote-client-etiquette/SKILL.md) | Governs client behaviour toward services you do not own; obeys status codes, Retry-After, rate-limit headers, and robots.txt before bounded backoff; applies the robustness principle fail-safe |
 | [remove-ai-slop](remove-ai-slop/SKILL.md) | Eliminates AI detection signals from text — statistical, structural, and alignment artifacts |
 | [strategic-persuasion](strategic-persuasion/SKILL.md) | Cognitive rhetoric and audience-targeted persuasive content construction |
 | [technical-writer](technical-writer/SKILL.md) | Clear, accurate technical documentation for developers, operators, or end users; covers READMEs, API references, guides, runbooks, and architecture docs |
@@ -96,6 +97,8 @@ Skills/
 ├── peer-reviewer/
 │   └── SKILL.md
 ├── plain-language/
+│   └── SKILL.md
+├── remote-client-etiquette/
 │   └── SKILL.md
 ├── remove-ai-slop/
 │   └── SKILL.md
