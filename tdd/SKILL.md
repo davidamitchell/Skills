@@ -36,7 +36,7 @@ description: Guides implementation of any feature or fix using test-driven devel
 
 **Input**: A feature requirement, bug report, or behaviour change, with optional context about the existing codebase and test infrastructure  
 **Output**: A test written to the failing state, then minimal production code to pass it, then a refactored result — each step verified before proceeding  
-**Composability**: Use alongside code-review (to audit implementation quality after the cycle completes); use swe for structural design decisions that arise during refactoring; use technical-writer to document the behaviour under test
+**Composability**: Use alongside code-review (to audit implementation quality after the cycle completes); use swe for structural design decisions that arise during refactoring; use remote-client-etiquette for the behaviours to specify when testing code that calls external services (inject the clock and transport so tests run offline); use technical-writer to document the behaviour under test
 
 ---
 

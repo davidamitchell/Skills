@@ -44,7 +44,7 @@ theoretical_foundations:
 
 **Input**: Problem description, system context, requirements, existing design, or implementation for review  
 **Output**: Designs, implementations, or architectural decisions grounded in established principles; explicit trade-offs and rationale  
-**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use technical-writer to document the resulting architecture; use strategy-author to translate architectural decisions into strategic options; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
+**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use technical-writer to document the resulting architecture; use strategy-author to translate architectural decisions into strategic options; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
 
 ---
 
@@ -130,6 +130,7 @@ If a constraint is deliberately violated, name the lost property and justify the
 - Use HTTP methods according to their defined semantics: GET is safe and idempotent; PUT and DELETE are idempotent; POST is neither safe nor idempotent.
 - Implement HATEOAS where independent client evolution matters. Document explicitly when HATEOAS is absent and state the coupling this creates.
 - Use media types to describe representations. Do not rely on URI patterns to communicate semantics.
+- When the code consumes an HTTP service it does not own, apply remote-client-etiquette for pacing, retry, caching, and robots.txt; do not restate those rules here.
 - Distinguish between an HTTP API and a RESTful API. An HTTP API uses HTTP as a transport; a RESTful API satisfies all applicable Fielding constraints. Both are valid choices for different contexts — but conflating them hides the trade-offs.
 
 ---
@@ -318,6 +319,7 @@ Before proceeding to implementation, verify:
 - Applying SOLID principles as naming conventions rather than as design constraints that shape dependency structure
 - Calling an HTTP JSON API "REST" without implementing the Uniform Interface constraints — particularly the absence of HATEOAS, which couples clients to server URI conventions
 - Applying design patterns for recognition or symmetry rather than because they resolve a specific problem
+- Calling external services with a fixed delay or blind retries that ignore the server's status codes and headers (see remote-client-etiquette)
 - Allowing ad-hoc point-to-point integrations to accumulate instead of selecting an integration style and applying patterns consistently
 - Treating the first design as final and resisting revision when evidence contradicts its assumptions
 - Proceeding to implementation before design decisions are explicit and recorded
