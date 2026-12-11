@@ -18,11 +18,11 @@ a specific task to a high standard. Skills are format-compatible with the
 | [code-review](code-review/SKILL.md) | Systematic multi-dimensional code review covering correctness, security, performance, and maintainability; produces prioritised, actionable findings |
 | [feedback](feedback/SKILL.md) | Structured, evidence-grounded critique of written work, arguments, decisions, or plans; findings are specific, prioritised, and paired with concrete recommendations |
 | [inline-citation](inline-citation/SKILL.md) | Formats hyperlinked inline citations as Author (Year) anchors placed immediately after the claim they support; covers placement, author naming, year, multiple citations, link requirements, and anti-patterns for web-published content |
-| [peer-reviewer](peer-reviewer/SKILL.md) | Checks a completed research item for logical coherence, alternative explanations, and cross-item integration; audit-only, never edits |
+| [peer-reviewer](peer-reviewer/SKILL.md) | Checks a research item's reasoning only (logical coherence, alternative explanations, cross-item integration); research-reviewer runs it in the full gate; audit-only |
 | [plain-language](plain-language/SKILL.md) | Rewrites complex or technical text so a non-expert reader can understand it without losing accuracy or completeness |
 | [research](research/SKILL.md) | Rigorous, evidence-driven research using recursive decomposition and verification loops |
 | [research-question](research-question/SKILL.md) | Validates and scopes a research question before investigation begins; checks specificity, answerability, scope, motivation, and decomposability |
-| [research-reviewer](research-reviewer/SKILL.md) | Audits a completed research item for citation discipline, speculation control, writing quality, and logical coherence; audit-only, never edits |
+| [research-reviewer](research-reviewer/SKILL.md) | Final gate for a research item: runs citation-discipline, speculation-control, remove-ai-slop and peer-reviewer once each for one OVERALL verdict; audit-only |
 | [speculation-control](speculation-control/SKILL.md) | Enforces strict separation between evidence-based statements and speculative, interpretive, or subjective content |
 | [strategy-author](strategy-author/SKILL.md) | High-rigour strategy documents grounded in Rumelt and Porter frameworks |
 | [remote-client-etiquette](remote-client-etiquette/SKILL.md) | Governs client behaviour toward services you do not own; obeys status codes, Retry-After, rate-limit headers, and robots.txt before bounded backoff; applies the robustness principle fail-safe |

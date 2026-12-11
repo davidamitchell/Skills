@@ -14,6 +14,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `backlog-worker/SKILL.md` — new skill for autonomous execution of backlog items; selects the next ready item, decomposes it into atomic actions, executes each action using the appropriate sub-skill (swe, tdd, research, code-review, technical-writer, feedback), reviews the output, records learnings as append-only entries, and advances the item to done; includes an ambiguity gate that returns vague items to needing_refinement rather than executing them, and a blocker protocol that stops and records rather than fabricating progress
 
 ### Changed
+- `research/SKILL.md` 1.2: owns the research-item template and statuses (§6); §8 points to each companion checklist instead of copying it and no longer runs peer review (W-0007)
+- `research-reviewer/SKILL.md` 1.1: distinct description as the final gate; the only place `peer-reviewer` runs; a companion skill that cannot load gives `CANNOT_AUDIT` and `OVERALL: FAIL` instead of a pass (W-0007)
+- `peer-reviewer/SKILL.md` 1.1: distinct description as the logic-only check; reads the template from `research` (W-0007)
 - `backlog-manager/SKILL.md` 1.2: adds `Return` (back to needing_refinement with a dated reason) and `Note` (append a dated line to Notes), so every change `backlog-worker` asks for has a command (W-0006)
 - `backlog-worker/SKILL.md` 2.1: uses `Return` and `Note`; the learnings entry has fixed fields in order: Prediction, Actual, Cause, Change (W-0006)
 - `AGENTS.md`: removed the prediction-loop section and the session-start hook that loaded a private model; that layer now lives in a separate private plugin, and this library works without it

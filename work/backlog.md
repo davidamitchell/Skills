@@ -127,19 +127,22 @@ Cross-library review, issues 1 and 12 in work/reviews/w-0005-cross.md. Findings 
 
 ## W-0007
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 
 ### Outcome
 
-One skill owns the research-item lifecycle: a single item template and its statuses, one owner of peer review, distinct descriptions for research-reviewer and peer-reviewer, a missing companion skill reported as cannot-audit, and research §8 pointing to the companion checklists instead of copying them.
+`research` defines the research-item template (section names) and statuses, and research-reviewer and peer-reviewer use those names; research-reviewer is the only place peer-reviewer runs; the two reviewers' descriptions state different triggers; a companion skill that cannot be loaded gives CANNOT_AUDIT and OVERALL: FAIL; research §8 names each companion checklist without copying it.
 
 ### Context
 
 Cross-library review, issues 2, 3, 6 and 12 in work/reviews/w-0005-cross.md; research cluster findings in work/reviews/w-0005-research.md. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+2026-12-11: Refined by a fresh agent: all five parts still open in the current files. It proposed research-reviewer as the lifecycle owner (final gate); I chose `research` instead, because the template is needed when writing the item and a writer depending on its reviewer for its own format runs the dependency backwards. Disagreement recorded here for the reviewer to test.
+2026-12-11: Done. research 1.2 owns the template (Research-repo section names) and three lifecycle states, with consuming projects naming the statuses; research-reviewer 1.1 is the only place peer-reviewer runs and fails on CANNOT_AUDIT; peer-reviewer 1.1 is the logic-only check. A fresh reviewer framed as the Research repo's maintainer found section-name drift and status names that clashed with that repo; both fixed.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: research
-version: "1.1"
+version: "1.2"
 description: Performs rigorous, evidence-driven research using recursive decomposition,
   iterative verification loops, and disciplined reasoning. Use when asked to research
   a topic, investigate a question, or gather and synthesize evidence into structured
@@ -104,7 +104,7 @@ In all modes: label inferences, state confidence levels, and surface unresolved 
 
 - Restate the research question.
 - Identify scope, constraints, definitions, and required outputs.
-- Search `completed` and `reviewing` research items for prior related work. If a completed or reviewing item is directly relevant, cite it as prior art in the evidence map and note where its findings apply or conflict with the current investigation.
+- Search research items that are under review or completed (see §6 Item Template and Statuses) for prior related work. If such an item is directly relevant, cite it as prior art in the evidence map and note where its findings apply or conflict with the current investigation.
 
 ---
 
@@ -214,13 +214,20 @@ for lens in [technical, economic, regulatory, historical, behavioural]:
 
 Produce a structured output containing:
 
-- Executive summary
-- Key findings
-- Evidence map
+- Executive Summary
+- Key Findings
+- Evidence Map
 - Assumptions
 - Analysis
-- Risks, gaps, uncertainties
-- Open questions
+- Risks, Gaps, and Uncertainties
+- Open Questions
+
+### Item Template and Statuses
+
+This skill owns the research-item template and lifecycle; companion skills refer here rather than define their own.
+
+- **Template**: the seven sections above, with these names, in that order, plus a Sources section listing every cited source with its URL or DOI. A Context section written before the investigation may precede them.
+- **Statuses**: an item is *in progress* while §0 to §8 run, *under review* once §8 passes and `research-reviewer` is auditing, and *completed* once `research-reviewer` reports `OVERALL: PASS`. Return an item under review to in progress on `OVERALL: FAIL`. Use the consuming project's status names for these three states where it defines them.
 
 ### Output Quality
 
@@ -260,41 +267,10 @@ Stop only when:
 
 ## 8. Output Finalisation
 
-Before marking output complete, run all four companion skill pre-output checks in order. Do not output until all four pass.
+Before putting the item under review, run each companion skill's own checklist on the §6 sections. Do not copy or restate those checklists here; the companion skill is the only source of its checks.
 
-### 8.1 Citation-discipline pre-output checklist
+1. `citation-discipline`: its pre-output checklist
+2. `speculation-control`: its pre-output scan
+3. `remove-ai-slop`: its pre-commit checklist
 
-Apply the full pre-output checklist from `citation-discipline/SKILL.md`:
-
-- **Acronym scan** — every acronym and initialism expanded on first use
-- **Citation check** — every factual claim has a URL or DOI; no bare assertions
-- **Source URL check** — every source entry in the evidence map and `## Sources` section includes a URL; plain-text source entries without a link are incomplete
-- **Web-search-synthesis prohibition** — no claim attributed to "multiple sources" without naming each source explicitly
-- **Primary-source requirement** — secondary sources traced to their primary source where accessible
-- **Scope-match check** — no source cited for a claim outside its stated scope
-- **Epistemic label audit** — every inference labelled as inference; every assumption labelled as assumption
-
-### 8.2 Speculation-control pre-output scan
-
-Apply the full pre-output scan from `speculation-control/SKILL.md`:
-
-- **Evaluative/comparative terms scan** — terms such as "better", "worse", "significant", "major", "leading", "important" must be anchored to a stated criterion or removed
-- **Causal claims scan** — every "X causes Y" or "X leads to Y" statement must cite a source or be explicitly labelled as inference
-
-### 8.3 Remove-ai-slop pre-commit scan
-
-Apply the mandatory pre-commit scan from `remove-ai-slop/SKILL.md`. All five checks must pass:
-
-1. **Enumeration-and-convergence** — no sentence matching "N independent [sources/fields] — X, Y, Z — converge on..." (or close variants); rewrite to state the point directly
-2. **Symmetrical contrast** — no "Higher X requires... Lower X requires... The design sits at..." scaffolding; state the design choice directly
-3. **Near-verbatim repetition** — no claim restated in substance across multiple sections with only surface word substitution
-4. **Over-explained causality** — no narration of the obvious ("directly supporting the claim", "which demonstrates the point"); let evidence speak
-5. **Repeated sentence-opening pattern** — no three or more consecutive paragraphs opening with the same syntactic structure
-
-### 8.4 Peer-review pre-output check
-
-Apply the checks from `peer-reviewer/SKILL.md`. All three checks must pass:
-
-1. **Logical coherence and evidence sufficiency** — every conclusion in the Executive Summary is traceable to evidence in the Findings or Evidence Map; confidence levels are calibrated to source count and independence per the Confidence Calibration table above (High = multiple independent sources, Medium = one credible source, Low = single or uncertain source / strong inferential leap)
-2. **Alternative explanations** — at least one major competing hypothesis or alternative interpretation is addressed for any contested or multi-causal finding; alternatives are either integrated or excluded with stated reasoning
-3. **Cross-item integration** — any conclusion that depends on, contradicts, or extends a related completed item includes a cross-reference to that item
+Fix every failure before continuing. Do not run `peer-reviewer` here: `research-reviewer` runs it once, as part of the final gate.
