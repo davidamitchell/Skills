@@ -720,7 +720,7 @@ Design agreed in W-0037; reviews in work/reviews/w-0037-*.md.
 
 ## W-0039
 
-status: ready
+status: done
 created: 2026-12-11
 updated: 2026-12-11
 
@@ -733,6 +733,8 @@ A `system-model` skill exists and passes the skill-author checklist: stocks, flo
 Design agreed in W-0037; reviews in work/reviews/w-0037-*.md.
 
 ### Notes
+
+2026-12-11: Done. Drafted through skill-author; checklist passed. Routing test (10 requests) and a live case (the loop lapse) by fresh agents; description widened and seven friction points fixed. Notes in work/reviews/w-0039-test-run.md. strategy-author, swe and assumption-mapping point to it; README and CHANGELOG updated.
 
 ---
 
@@ -773,6 +775,8 @@ Day-2 audit: 0 of 12 user turns had a prediction before the reply. Cause support
 2026-12-11: Fix 1 done: loop steps moved into AGENTS.md; Models and Rules split into work/models.md and @-imported, so both reload after restarts and compaction; the private prediction log is now the log only. Checked: a fresh session in this repo quoted a model line and a loop step without reading files. Plugin drafted and tested locally (work/reviews/loop-plugin-draft.md); its home is undecided because this repo's conventions allow only markdown. Done only after a later session's transcript audit shows no lapse.
 
 2026-12-11: The model, rules, prediction log and session notes moved to the owner's private personal-model repository; they are loaded at session start and after summarising by a SessionStart hook in this repo's Claude settings (an import from outside the repo did not load). Checked: a fresh session quoted a model line from the hook output.
+
+2026-12-11: system-model's test run predicts that inlining removes the drop at restart but decay returns in long skill-heavy sessions, and that a hook check alone produces perfunctory predictions. The audit for this item should look for both.
 
 ---
 

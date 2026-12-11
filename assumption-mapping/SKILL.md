@@ -36,7 +36,7 @@ description: Extracts the beliefs a plan, design, policy or strategy depends on,
 
 **Input**: A plan, design, policy, strategy or other artefact that commits resources, plus whatever observations exist about it  
 **Output**: An assumption map (each assumption with category, importance rank, evidence and quadrant) and a test plan for the important unevidenced assumptions, each test with a success criterion and predicted result fixed before it runs  
-**Composability**: `strategy-author` and `swe` hand their assumptions here before commitment; tests that cannot run now go to `backlog-manager` as items for `backlog-worker`; factual unknowns go to `research-question`; use `adversarial-review` afterwards when the cost of a wrong commitment is high
+**Composability**: `strategy-author` and `swe` hand their assumptions here before commitment; tests that cannot run now go to `backlog-manager` as items for `backlog-worker`; factual unknowns go to `research-question`; `system-model` sends here the beliefs an intervention rests on; use `adversarial-review` afterwards when the cost of a wrong commitment is high
 
 ---
 

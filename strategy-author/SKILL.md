@@ -41,7 +41,7 @@ theoretical_foundations:
 
 **Input**: Situation description, challenge statement, or existing strategy document for review  
 **Output**: Strategy document with diagnosis, guiding policy, coherent actions, explicit trade-offs, metrics, and risk/assumption register  
-**Composability**: Use after research (to ground diagnosis in evidence); use assumption-mapping on the risk and assumption register before the strategy is committed; use before backlog-manager (to translate strategy into actionable work items)
+**Composability**: Use after research (to ground diagnosis in evidence); use system-model to diagnose recurring or counter-intuitive problems; use assumption-mapping on the risk and assumption register before the strategy is committed; use before backlog-manager (to translate strategy into actionable work items)
 
 ---
 
