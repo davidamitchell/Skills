@@ -542,6 +542,7 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ### Notes
 2026-12-12: Rewritten as five imperative steps with an output format; stopping rule from W-0014 kept; critics spent by expected value; the D3 claim removed with the essay (closes W-0044); trigger added in W-0012; the "use it selectively for low-stakes work" line removed with its section.
+2026-12-12: Reviewer (sonnet) walked a sample migration plan through the steps: Verdict Fail, one Major (no judge role; the advocate decided convergence). Fixed: a separate judge role, an advocate pass before critiques, evidence-less critiques dropped and listed, budget defined, Critical and Major block, conceded defects count until re-checked, an output slot for minority and dropped critiques, a confidence scale, and failure modes for severity inflation and role collapse. backlog-worker Step 6 now names adversarial-review as a reviewer.
 
 ---
 
