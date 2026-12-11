@@ -801,6 +801,8 @@ Split from the loop and personal-data side quest. The public method names the mo
 
 2026-12-11: Assumption map in work/reviews/w-0042-assumptions.md. Test plugin built in the private repository (marketplace plus a plugin with a session-start marker and a `personal:probe` skill); validated and loaded locally. Waiting on the owner to add it to the account and open a new cloud session on another repository (Test 1 and 2).
 
+2026-12-11: Test 1 failed in two tool-started sessions: plugin not synced. Cause not yet separable (private repo, tool-started sessions, or incomplete install); next test needs the owner to confirm the install and start a session from the app. See the assumption map.
+
 2026-12-11: system-design's test run on this setup recommends moving the loop steps and the session-start hook out of the public library into the plugin (removing two writable sources) and keeping the plugin and the model repo separate. Predicts drift between public skills and personal variants.
 
 ---

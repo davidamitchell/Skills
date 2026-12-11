@@ -25,3 +25,7 @@ Test 1 (covers 1, 2, 3, 6 partly): a minimal test plugin in the private reposito
 Test 2 (covers 4, 7): in that session, the marker reports whether the model repository is reachable; the agent then tries to read and write it.
 - Keeps: read and a pushed write succeed without the model repository being added by hand. Kills: either fails or needs a manual step.
 - Prediction: fails without attaching the repository; attaching needs the owner's approval each session.
+
+## Test 1 results (2026-12-11)
+Two new cloud sessions, both started from this session through the session tool (no repository, pre-warmed containers), a few minutes after the owner added the plugin: no session-start marker, no `personal:` skill, and the synced plugins folder empty in both. The model repository was not present (expected without attaching it).
+Not yet separable: (a) the account does not sync a plugin from a private repository; (b) sessions started through the session tool or from pre-warmed containers skip account plugin sync; (c) the install did not complete. Next discriminating test: the owner confirms the plugin shows as installed and enabled, then starts a session from the phone app and asks whether it is loaded.
