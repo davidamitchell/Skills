@@ -507,9 +507,9 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ## W-0025
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -520,6 +520,9 @@ Each finding for `remote-client-etiquette` in work/reviews/w-0005-engineering.md
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+---
+2026-12-12: robots.txt scoped to crawling; numbers given bases in W-0014; "slow down" now paces the remaining quota to the reset; "large timestamp" replaced by a rule (seconds unless specified, or larger than now as epoch). Self-reviewed: each edit traced to one finding.
 
 ---
 

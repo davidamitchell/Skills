@@ -85,7 +85,7 @@ Postel's rule (be conservative in what you send, liberal in what you accept) hol
 
 - Identify the client: set `User-Agent` with product name, version, and contact.
 - Prefer the published API and its limits over scraping HTML.
-- Fetch robots.txt per host and obey it. A 4xx response means no restrictions; a 5xx response or unreachable file means treat the host as disallowed (RFC 9309). Cache it for no more than 24 hours unless the file is unreachable (RFC 9309 §2.4). Honour `Crawl-delay` when present; it is non-standard but can only slow the client.
+- When crawling or scraping pages (not when calling a documented API), fetch robots.txt per host and obey it. A 4xx response means no restrictions; a 5xx response or unreachable file means treat the host as disallowed (RFC 9309). Cache it for no more than 24 hours unless the file is unreachable (RFC 9309 §2.4). Honour `Crawl-delay` when present; it is non-standard but can only slow the client.
 - Re-check robots.txt after each redirect to a new host.
 
 ### 3.2 Reduce the number of calls
@@ -102,8 +102,8 @@ Read status and headers before the body. Then:
 | Condition | Action |
 |---|---|
 | 429 or 503 with `Retry-After` | Wait at least that long; add jitter on top, never subtract |
-| Rate-limit headers report remaining quota of 0 | Wait until the stated reset (seconds from now, or epoch time when the value is a large timestamp) |
-| Rate-limit headers report remaining quota that, at the current rate, runs out before the reset | Slow down before the limit is hit |
+| Rate-limit headers report remaining quota of 0 | Wait until the stated reset (read the value as seconds from now unless the header's specification or the service's documentation says it is an epoch time; a value larger than the current epoch time in seconds can only be an epoch time) |
+| Rate-limit headers report remaining quota that, at the current rate, runs out before the reset | Lower the rate so the remaining quota lasts until the reset |
 | 429, 500, 502, 503, 504, or transport error with no usable header | Retry with capped exponential backoff and full jitter |
 | Any other 4xx | Do not retry; fail with the status |
 | 3xx | Follow up to a configured hop limit; stop on loops (RFC 9110 §15.4) |

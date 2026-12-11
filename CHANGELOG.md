@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `backlog-worker/SKILL.md` — new skill for autonomous execution of backlog items; selects the next ready item, decomposes it into atomic actions, executes each action using the appropriate sub-skill (swe, tdd, research, code-review, technical-writer, feedback), reviews the output, records learnings as append-only entries, and advances the item to done; includes an ambiguity gate that returns vague items to needing_refinement rather than executing them, and a blocker protocol that stops and records rather than fabricating progress
 
 ### Changed
+- `remote-client-etiquette/SKILL.md` (W-0025): robots.txt applies to crawling, not documented APIs; reset values are read as seconds unless specified or impossible; slowing down means pacing the remaining quota to the reset
 - `swe/SKILL.md` (W-0023): principle checks scale with scope and irreversibility; done needs a named observation and confirmer, else "merged, unconfirmed"
 - `tdd/SKILL.md` (W-0024): suite speed tied to running after every change; "partner" is the user; timing claims without basis removed
 - `adr/SKILL.md` (W-0021): one code per alternative; no example repository paths; a `Proposed` ADR is distinguished from an open question
