@@ -776,3 +776,21 @@ Day-2 audit: 0 of 12 user turns had a prediction before the reply. Cause support
 
 ---
 
+
+## W-0042
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+A personal plugin in the owner's private repository loads in every cloud session the owner opens, whichever repository it is in, and adds the personal layer on top of the public skills: the prediction-loop hooks, the model location, and overlay versions of skills (for example `personal:backlog-worker`) that extend the public skill instead of copying it. The public skills keep working without the plugin.
+
+### Context
+
+Split from the loop and personal-data side quest. The public method names the model location abstractly; the plugin supplies the private location. Critical unknowns to map with `assumption-mapping` first: whether an account can add a plugin from a private repository, and whether plugin hooks run in cloud sessions. A tested plugin draft is in work/reviews/loop-plugin-draft.md.
+
+### Notes
+
+---
