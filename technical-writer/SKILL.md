@@ -15,7 +15,7 @@ description: Produces clear, accurate technical documentation structured for its
 - When the content is internal analysis or strategy rather than externally consumable documentation — use strategy-author instead
 - When the task is recording one decision with its context, alternatives and consequences: use `adr`
 - When the task is to simplify existing expert text for non-experts rather than write documentation: use `plain-language`
-- When the audience is a single person in a conversational context — structured documentation is unnecessary overhead
+- When the audience is a single person in a conversational context: answer in plain prose, since structured documentation is unnecessary overhead (use `plain-language` if the reader is a non-expert)
 
 ---
 
@@ -94,7 +94,7 @@ Apply the appropriate structure for the document type:
 
 - Trigger: when to use this runbook
 - Scope: what systems are affected
-- Steps: numbered, with commands that can be copied verbatim
+- Steps: numbered, with commands that can be copied verbatim, each preceded by the output it should produce
 - Verification: how to confirm each step succeeded
 - Rollback: what to do if a step fails
 - Owner and review date
@@ -121,7 +121,7 @@ Apply the appropriate structure for the document type:
 
 ### Accuracy
 
-- Every instruction must be tested or verified against the actual system.
+- Every instruction must be tested or verified against the actual system. When the system cannot be reached, mark the instruction unverified and give the output it is expected to produce, so the first reader who runs it can confirm or correct it.
 - Version-pin all command examples where the output is version-sensitive.
 - Mark content that may become stale (e.g., version numbers, URLs) for periodic review.
 

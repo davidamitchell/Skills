@@ -267,7 +267,6 @@ In all contexts: state which adaptation applies at the top of the diagnostic sta
 
 Strategy requires choice. If no hard decision is visible, the work is incomplete.
 
-
 ---
 
 ## Failure Modes

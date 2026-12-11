@@ -401,9 +401,9 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ## W-0020
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -414,6 +414,9 @@ Each finding for `technical-writer` in work/reviews/w-0005-writing.md is fixed o
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+---
+2026-12-12: (1) Unverifiable instructions are marked unverified with expected output. (2) Runbook commands state expected output first. (3) Conversational exclusion now says to answer in plain prose. (4) Boundary with plain-language added in W-0011. Self-reviewed: each edit traced to one finding.
 
 ---
 
