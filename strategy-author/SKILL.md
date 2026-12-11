@@ -31,7 +31,7 @@ description: Transforms context into high-quality strategy using Rumelt's Kernel
 
 **Output style**:
 
-- Follow the output structure below: Diagnostic Statement → Guiding Policy → Integrated Decisions → Trade-offs → Metrics → Risks
+- Follow the output structure below: Diagnostic Statement → Guiding Policy → Integrated Decisions → Trade-offs → Metrics → Risks → Hand Off to the Backlog
 - Every section must contain hard content — no placeholder language
 - If the diagnosis is unclear, stop and resolve it before proceeding
 
@@ -41,7 +41,7 @@ description: Transforms context into high-quality strategy using Rumelt's Kernel
 
 **Input**: Situation description, challenge statement, or existing strategy document for review  
 **Output**: Strategy document with diagnosis, guiding policy, coherent actions, explicit trade-offs, metrics, and risk/assumption register  
-**Composability**: Use after research (to ground diagnosis in evidence); use system-model to diagnose recurring or counter-intuitive problems; use assumption-mapping on the risk and assumption register before the strategy is committed; use before backlog-manager (to translate strategy into actionable work items); use `adversarial-review` when critiquing a high-stakes strategy needs opposing reviewers
+**Composability**: Use after research (to ground diagnosis in evidence); use system-model to diagnose recurring or counter-intuitive problems; use assumption-mapping on the risk and assumption register before the strategy is committed; hand each committed action to `backlog-manager` as one item with its own Outcome (see Hand Off to the Backlog); use `adversarial-review` when critiquing a high-stakes strategy needs opposing reviewers
 
 ---
 
@@ -203,6 +203,17 @@ Include a review cadence: minimum one scheduled review per major time horizon se
 
 Key uncertainties and monitoring approach. Map the assumptions with `assumption-mapping` and carry its important, unevidenced assumptions and their tests into this section.
 
+### 7. Hand Off to the Backlog
+
+When the user commits to the strategy and a backlog exists, turn the Integrated Decisions into items through `backlog-manager`. Which actions to commit is the user's choice; confirm it before adding anything.
+
+For each committed action, supply:
+
+- **Outcome**: the observable end state that shows the action worked, taken from its milestone or metric, not the action itself
+- **Context**: the strategy's title and the diagnosis element the action answers, and the review trigger that applies to this action alone, where one exists
+
+List the backlog first. When an existing item already states an action's Outcome, add no item; record the link with `backlog-manager Note` on that item instead. Add the remaining items one per call, in milestone order, so backlog order matches the strategy's sequence. When an action has no observable end state yet, add it with its original text and let `backlog-manager` keep it under Notes for refinement.
+
 ---
 
 ## Review and Rewrite Protocol
@@ -272,4 +283,5 @@ Act as this strategist at all times.
 - Giving a trade-offs section with no rejection reason or re-evaluation signal per alternative
 - Stating milestones without dates or sequence, or omitting the time horizon and review cadence
 - Omitting the context adaptation statement at the top of the diagnostic statement
+- Handing an action to the backlog with no observable Outcome, out of milestone order, or as a duplicate of an existing item
 - Carrying the risk register without the important, unevidenced assumptions and their tests from `assumption-mapping`

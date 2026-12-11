@@ -39,7 +39,7 @@ description: Manages an outcome-focused backlog stored in a single markdown back
 
 **Input**: A command string (`Add`, `Refine`, `Return`, `Note`, `List`, `Next`, `Start`, `Complete`, `Archive`) with an optional item ID and description  
 **Output**: Confirmation of action and/or formatted item(s) from the backlog file  
-**Composability**: Use alongside `strategy-author` (to derive outcomes from strategy) or `research` (to inform item context); use `backlog-worker` to execute ready items and advance them to done
+**Composability**: Receive items from `strategy-author`, `system-design`, `system-model` and `assumption-mapping`, each supplying one Outcome and Context per item; use `research` to inform item context; use `backlog-worker` to execute ready items and advance them to done
 
 ---
 
@@ -147,6 +147,7 @@ If an added item does not meet this standard, it must default to `status: needin
 
 ```
 Add: <title or description>
+Add: Outcome: <outcome> Context: <context>
 ```
 
 Action:
@@ -155,10 +156,10 @@ Action:
 - Create new item at end of file
 - Set `status: needing_refinement`
 - Set `created` and `updated` to today
-- Convert input into a clear outcome statement if possible
+- When the caller supplies an Outcome and Context, keep both verbatim; otherwise convert the input into a clear outcome statement if possible
 - If clarity is insufficient, preserve the original text under Notes and leave Outcome minimal
 
-Do not decompose. Do not infer scope beyond the text.
+One Add creates one item. A skill handing over several items (for example `strategy-author`'s committed actions, or probes from `system-design`) calls Add once per item in the order it supplies. Do not decompose. Do not infer scope beyond the text.
 
 ---
 

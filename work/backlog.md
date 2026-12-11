@@ -253,19 +253,23 @@ Cross-library review, issue 11 in work/reviews/w-0005-cross.md. Findings come fr
 
 ## W-0013
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
-A defined path turns a strategy or design into backlog items, either as a skill or a backlog-manager command, and strategy-author and backlog-manager agree on it.
+strategy-author states, for each committed action, an observable Outcome, a Context naming its source and its sequence position, and backlog-manager Add keeps a supplied Outcome and Context verbatim and creates one item per call; a fresh agent holding only those two skills and a sample strategy creates one item per committed action in milestone order, splits none, and adds no duplicate of an existing item.
 
 ### Context
 
 Cross-library review, issue 12 in work/reviews/w-0005-cross.md. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+---
+2026-12-12: Refined by a fresh agent (sonnet): neither a new skill nor a new command. The producing skill alone knows each action's end state and order; backlog-manager alone knows the file's rules, so a manager command that reads a strategy would be the decomposing its Add rule forbids. Matches my prediction before spawning.
+2026-12-12: Tested: a fresh agent given only the two skills, a 4-action strategy and a backlog holding one matching item added 3 items in milestone order, kept the action with no end state under Notes, and skipped the duplicate. Its two unclear points fixed: a duplicate now gets a Note linking it to the strategy; review triggers attach only when they belong to one action. New items stay needing_refinement; backlog-worker refines them. Self-reviewed beyond the test run: the remaining change is two clarifying clauses.
 
 ---
 
