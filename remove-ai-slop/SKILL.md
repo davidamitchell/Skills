@@ -113,7 +113,7 @@ Also cut: "At its core", "In today's [X]", "It's worth noting", "At the end of t
 
 | Avoid | Use instead |
 |-------|-------------|
-| Navigate (challenges) | Handle, address |
+| Navigate (challenges) | Solve, work through, or name the action taken |
 | Landscape (context) | Situation, field |
 | Game-changer | Significant change |
 | Double down | Commit, increase |
@@ -205,7 +205,7 @@ Name who did the thing. Passive voice hides actors and drains energy.
 
 | Pattern | Fix |
 |---------|-----|
-| Sentences starting with What, When, Where, Which, Who, Why, How | Restructure; lead with the subject |
+| A rhetorical question answered in the next sentence ("What makes this work? Three things."), or a cleft opener ("What matters is...", "Why this matters:") | State the answer directly; lead with the subject |
 | Paragraphs starting with "So" | Start with the content |
 | Sentences starting with "Look," | Remove |
 | Consecutive paragraphs starting with the same word | Vary the structure |
@@ -227,9 +227,7 @@ Remove or collapse into implicit flow.
 AI forces ideas into groups of three. Use two items, or one, or as many as the content genuinely requires.
 
 Before: "The event features keynote sessions, panel discussions, and networking opportunities."
-After: "The event has talks, panels, and informal networking."
-
-Better: "The event has talks and panels, with time between sessions for informal conversation."
+After: "The event has talks and panels, with time between sessions for informal conversation."
 
 ### Rhetorical Setups
 
@@ -255,7 +253,7 @@ Use complete sentences. Trust the content.
 
 ### Em Dashes
 
-Em dashes are forbidden. Remove every instance without exception. Rewrite using a comma, full stop, parentheses, or a restructured clause. There is no case in which an em dash should be retained.
+Em dashes are forbidden, because readers now take frequent em dashes as a sign of machine-written text and discount the prose. Remove every instance without exception. Rewrite using a comma, full stop, parentheses, or a restructured clause. There is no case in which an em dash should be retained.
 
 Before: "The term is primarily promoted by Dutch institutions -- not by the people themselves -- yet this continues in official documents."
 After: "The term is primarily promoted by Dutch institutions, not by the people themselves, yet it continues in official documents."
@@ -348,7 +346,7 @@ Run these checks before finalising any document. Do not mark output complete unt
 - [ ] Any throat-clearing openers? Cut to the point.
 - [ ] Any binary contrasts ("not X, it's Y")? State Y directly.
 - [ ] Any inanimate thing doing a human verb ("the decision emerges")? Name the person.
-- [ ] Any Wh- sentence starters (What, When, Where, Who, Why, How)? Restructure.
+- [ ] Any rhetorical question answered straight after, or a cleft opener ("What matters is...")? Restructure.
 - [ ] Any sycophantic or chatbot artifacts? Remove entirely.
 - [ ] A run of sentences with the same length and shape, so the rhythm reads as mechanical? Vary the run.
 - [ ] Paragraph ends with a punchy one-liner? Vary it.

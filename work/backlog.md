@@ -338,9 +338,9 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ## W-0017
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -351,6 +351,9 @@ Each finding for `remove-ai-slop` in work/reviews/w-0005-writing.md is fixed or 
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+---
+2026-12-12: (1) Em dash ban kept, with its reader harm stated; 35/50 and 150 words replaced in W-0014; the Wh- starter ban was too broad (it failed plain conditionals) and now targets the AI pattern itself. (2) Fixed in W-0011. (3) Already limited to invited opinions and feelings in W-0008. (4) "Handle" replaced; the three-item After example removed; Failure Modes last since W-0012. Self-reviewed: local edits, each traced to one finding.
 
 ---
 
