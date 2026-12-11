@@ -99,7 +99,7 @@ Resolve unknowns from the repository, existing research, or a `research` sub-age
 
 1. Run any deterministic checks that exist (tests, builds, linters) and treat their results as evidence.
 2. Decide by Step 1 whether a fresh reviewer is worth spawning. It usually is when the change spans several files, alters behaviour no check covers, or is outward-facing. Give it only the Outcome and the produced work, not your notes or reasoning. Apply `code-review` for code and `feedback` for other work through that reviewer.
-3. Fix findings. Have a fix re-checked when it changes more than the finding named. Add any finding you cannot fix in this session to the backlog through `backlog-manager`.
+3. Fix findings. Have a fix re-checked when it changes more than the finding named. The review passes when the reviewer's verdict under the Verdict Rule in `feedback` is `Pass`. Add any finding you cannot fix in this session to the backlog through `backlog-manager`.
 
 When no fresh reviewer runs, label the result "self-reviewed" in the end report and say why.
 

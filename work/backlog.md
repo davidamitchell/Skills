@@ -169,19 +169,22 @@ Cross-library review, issue 5 in work/reviews/w-0005-cross.md. Findings come fro
 
 ## W-0009
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 
 ### Outcome
 
-feedback, code-review and adversarial-review each end with a pass or fail verdict under one shared rule for which severities block, matching what backlog-worker's review step needs.
+feedback, code-review and adversarial-review each end with `Verdict: Pass` or `Verdict: Fail` under one Verdict Rule, held in feedback, that names which severities block in each skill; backlog-worker defines a passing review by that verdict.
 
 ### Context
 
 Cross-library review, issue 7 in work/reviews/w-0005-cross.md. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+2026-12-11: Refined by a fresh agent; its open question was which severity blocks, and it proposed code-review to hold the rule. Answered from the skills' own severity definitions: a finding blocks when, unfixed, the work fails its purpose, misleads, or is likely to behave incorrectly (feedback Critical and Major; code-review Critical and High). The rule sits in feedback because it is domain-neutral; code-review is the code-specific case. Disagreement recorded.
+2026-12-11: Done. feedback 1.1 holds the rule; code-review 1.2 and adversarial-review 1.1 apply it; backlog-worker 2.1 Step 6 defines a pass by it. Self-reviewed: the change adds one verdict line and one mapping per skill, each traceable to the existing severity definitions, so a second view was unlikely to change it.
 
 ---
 

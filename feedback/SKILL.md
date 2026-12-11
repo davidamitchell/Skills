@@ -1,6 +1,6 @@
 ---
 name: feedback
-version: "1.0"
+version: "1.1"
 description: Delivers structured, constructive critique of written work, arguments,
   decisions, or plans. Findings are specific, evidence-grounded, and paired with
   actionable recommendations. Use when asked to review, critique, assess, or improve
@@ -133,10 +133,20 @@ End every review with:
 
 Findings: X Critical, X Major, X Minor, X Suggestions
 
+Verdict: Pass | Fail
+
 **Strengths**: [Two or three specific things the work does well — must be observable, not generic praise]
 
 **Highest-leverage improvement**: [The single change that would most improve the work's effectiveness]
 ```
+
+### Verdict Rule
+
+This rule is shared: `code-review` and `adversarial-review` apply it with their own severity names.
+
+A finding blocks when, left unfixed, the work fails its purpose, misleads its reader, or is likely to behave incorrectly. Lower findings improve the work but do not block it. In this skill, `Critical` and `Major` block; `Minor` and `Suggestion` do not.
+
+Write `Verdict: Fail` when any blocking finding remains; otherwise `Verdict: Pass`. A finding fixed and re-checked no longer counts.
 
 ---
 
@@ -160,3 +170,4 @@ Before finalising, verify:
 - Producing findings without a recommended fix
 - Omitting the `Strengths` section — honest feedback includes what is working
 - Letting the summary contradict the findings (e.g., calling work "strong" when Critical findings exist)
+- Writing `Verdict: Pass` while a `Critical` or `Major` finding remains

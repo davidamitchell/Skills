@@ -1,6 +1,6 @@
 ---
 name: code-review
-version: "1.1"
+version: "1.2"
 description: Performs systematic, multi-dimensional code review covering correctness,
   security, performance, maintainability, and style. Produces actionable, prioritised
   findings with evidence-based recommendations. Use when asked to review code, audit
@@ -113,6 +113,10 @@ Assign each finding one of the following:
 | `Low` | Minor issue with limited practical impact; style or convention violation with a clear rationale for change |
 | `Info` | Observation or suggestion that does not represent a defect; context for the author |
 
+### Verdict
+
+Apply the Verdict Rule in `feedback`. In this skill, `Critical` and `High` block; `Medium`, `Low` and `Info` do not. End the review with `Verdict: Pass` or `Verdict: Fail` after the totals by severity.
+
 ---
 
 ## 3. Finding Format
@@ -139,6 +143,7 @@ Before finalising, verify:
 - Severity levels are consistent — a `Critical` finding in one section is not treated as `Low` elsewhere for the same class of issue
 - No dimension has been omitted
 - Summary counts match the body
+- The verdict follows the Verdict Rule: `Fail` while any `Critical` or `High` finding remains
 
 ---
 

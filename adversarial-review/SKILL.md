@@ -1,6 +1,6 @@
 ---
 name: adversarial-review
-version: "1.0"
+version: "1.1"
 description: Runs a structured adversarial critique process using opposing reviewer roles
   and synthesis to expose hidden risks, weak reasoning, and blind spots in code,
   plans, documents, strategies, or agent outputs.
@@ -31,7 +31,7 @@ description: Runs a structured adversarial critique process using opposing revie
 - Present opposing perspectives explicitly rather than blending disagreement into one voice
 - Tie each critique to observable evidence from the artifact, stated assumptions, or known failure patterns
 - Distinguish contested points from converged findings
-- End with a synthesis verdict that states confidence, residual risk, and highest-leverage revisions
+- End with a synthesis verdict that states confidence, residual risk, and highest-leverage revisions, then `Verdict: Pass` or `Verdict: Fail`. Grade each converged finding with the priorities in `feedback` and apply its Verdict Rule; a contested finding blocks only if a reviewer shows it would make the work fail its purpose
 
 ---
 
@@ -121,4 +121,5 @@ Expect improved resilience against hallucination and echo-chamber effects when r
 - Letting one reviewer dominate the synthesis, collapsing model diversity into monoculture conclusions
 - Treating rebuttal rounds as rhetorical win conditions instead of evidence-driven refinement
 - Omitting uncertainty and residual-risk reporting in the final verdict
+- Giving a go/no-go in prose without the `Verdict: Pass` or `Verdict: Fail` line the Verdict Rule requires
 - Running adversarial review on low-stakes tasks where overhead exceeds the value of deeper critique
