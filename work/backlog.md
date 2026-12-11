@@ -804,5 +804,6 @@ Split from the loop and personal-data side quest. The public method names the mo
 2026-12-11: Test 1 failed in two tool-started sessions: plugin not synced. Cause not yet separable (private repo, tool-started sessions, or incomplete install); next test needs the owner to confirm the install and start a session from the app. See the assumption map.
 
 2026-12-11: system-design's test run on this setup recommends moving the loop steps and the session-start hook out of the public library into the plugin (removing two writable sources) and keeping the plugin and the model repo separate. Predicts drift between public skills and personal variants.
+2026-12-11: Test 3 after the owner installed the plugin: still not synced in a tool-started session. The marketplace from the private repository was accepted. Next: owner starts a session from the phone app (see the assumption map).
 
 ---

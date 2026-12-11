@@ -29,3 +29,8 @@ Test 2 (covers 4, 7): in that session, the marker reports whether the model repo
 ## Test 1 results (2026-12-11)
 Two new cloud sessions, both started from this session through the session tool (no repository, pre-warmed containers), a few minutes after the owner added the plugin: no session-start marker, no `personal:` skill, and the synced plugins folder empty in both. The model repository was not present (expected without attaching it).
 Not yet separable: (a) the account does not sync a plugin from a private repository; (b) sessions started through the session tool or from pre-warmed containers skip account plugin sync; (c) the install did not complete. Next discriminating test: the owner confirms the plugin shows as installed and enabled, then starts a session from the phone app and asks whether it is loaded.
+
+## Test 3 result (2026-12-11)
+The owner reported that the first install added the marketplace but not the plugin, then installed the plugin. A third session, again started through the session tool on a pre-warmed container: synced plugins folder still empty, no marker, no `personal:` skill.
+What this settles: the account accepts a marketplace from a private repository (assumption 1, partly: the marketplace is accepted; whether its plugin syncs is still open).
+Still not separable: (a) tool-started or pre-warmed sessions skip account plugin sync; (b) plugins from a private marketplace do not sync; (c) a propagation delay or the plugin is not enabled. Next discriminating test: the owner starts a session from the phone app. Marker present means (a); absent with the plugin shown as enabled means (b) or (c).
