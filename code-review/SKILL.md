@@ -1,6 +1,6 @@
 ---
 name: code-review
-version: "1.2"
+version: "1.3"
 description: Performs systematic, multi-dimensional code review covering correctness,
   security, performance, maintainability, and style. Produces actionable, prioritised
   findings with evidence-based recommendations. Use when asked to review code, audit
@@ -12,7 +12,7 @@ description: Performs systematic, multi-dimensional code review covering correct
 ## When Not to Use
 
 - When the task is exploratory prototyping and code quality standards have been explicitly deferred
-- When the request is to write or refactor code rather than evaluate existing code — use a separate authoring pass first, then apply this skill
+- When the request is to write or refactor code rather than evaluate existing code: use `swe` or `tdd` first, then apply this skill
 - When a superficial style-only lint pass is sufficient — this skill performs deep multi-dimensional review, not surface formatting
 
 ---
@@ -39,7 +39,7 @@ description: Performs systematic, multi-dimensional code review covering correct
 
 **Input**: Source code (any language), with optional context: purpose, language/framework, prior review notes, specific concerns  
 **Output**: Structured findings grouped by dimension, each with severity, location, problem statement, consequence, and recommendation; overall summary  
-**Composability**: Use after research (to understand the problem domain); use before strategy-author (to translate findings into architectural decisions); combine with citation-discipline when recommending standards or citing specifications
+**Composability**: Use after research (to understand the problem domain); use `adr` to record any architectural decision the findings lead to; use `adversarial-review` after this skill when the cost of a missed flaw is high; apply the outbound-call checklist in `remote-client-etiquette` when the code calls a service the team does not own; combine with citation-discipline when recommending standards or citing specifications
 
 ---
 

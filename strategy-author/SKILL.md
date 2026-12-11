@@ -1,6 +1,6 @@
 ---
 name: strategy-author
-version: "1.0"
+version: "1.1"
 description: Transforms context into high-quality strategy using Rumelt's Kernel
   (Diagnosis, Guiding Policy, Coherent Actions) and Porter's trade-off principles.
   Use when producing strategy documents, evaluating strategic options, or reviewing
@@ -17,6 +17,10 @@ theoretical_foundations:
 
 - When operational planning (scheduling, task management, resource allocation) rather than strategy is needed — strategy sets direction, not timetables
 - When the situation requires a creative brief, design spec, or research plan — these are not strategy documents
+- When the task is designing software architecture: use `swe`
+- When the task is dividing an organisation, process or policy into parts and owners: use `system-design`
+- When the task is persuading an audience to adopt a strategy: use `strategic-persuasion`; when a request asks for both, write the strategy here and hand the messaging to `strategic-persuasion`
+- When the task is writing documentation for users or operators rather than setting direction: use `technical-writer`
 - When decisions are fully constrained by external requirements and no meaningful choices remain
 
 ---
@@ -41,7 +45,7 @@ theoretical_foundations:
 
 **Input**: Situation description, challenge statement, or existing strategy document for review  
 **Output**: Strategy document with diagnosis, guiding policy, coherent actions, explicit trade-offs, metrics, and risk/assumption register  
-**Composability**: Use after research (to ground diagnosis in evidence); use system-model to diagnose recurring or counter-intuitive problems; use assumption-mapping on the risk and assumption register before the strategy is committed; use before backlog-manager (to translate strategy into actionable work items)
+**Composability**: Use after research (to ground diagnosis in evidence); use system-model to diagnose recurring or counter-intuitive problems; use assumption-mapping on the risk and assumption register before the strategy is committed; use before backlog-manager (to translate strategy into actionable work items); use `adversarial-review` when critiquing a high-stakes strategy needs opposing reviewers
 
 ---
 

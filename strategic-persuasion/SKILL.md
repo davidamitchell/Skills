@@ -1,6 +1,6 @@
 ---
 name: strategic-persuasion
-version: "1.0"
+version: "1.1"
 description: Constructs clear, well-structured persuasive arguments grounded in
   audience values, sound reasoning, and precise language. Use when building
   persuasive content, strategic communications, or audience-targeted messaging
@@ -55,7 +55,7 @@ If a request requires deception or psychological exploitation to succeed, declin
 
 **Input**: Persuasive objective, audience description, key claims or evidence  
 **Output**: Structured persuasive content (argument, brief, narrative, or script)  
-**Composability**: Use after research or strategy-author; use before copy-editing or tone adjustment
+**Composability**: Use after research or strategy-author; use `remove-ai-slop` after drafting to remove formulaic patterns
 
 ---
 

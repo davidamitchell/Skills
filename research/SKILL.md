@@ -1,6 +1,6 @@
 ---
 name: research
-version: "1.2"
+version: "1.3"
 description: Performs rigorous, evidence-driven research using recursive decomposition,
   iterative verification loops, and disciplined reasoning. Use when asked to research
   a topic, investigate a question, or gather and synthesize evidence into structured
@@ -38,7 +38,7 @@ description: Performs rigorous, evidence-driven research using recursive decompo
 
 **Input**: Research question or topic, with optional scope constraints and source preferences  
 **Output**: Structured findings containing executive summary, key findings, evidence map, assumptions, analysis, risks, and open questions  
-**Composability**: Use before strategy-author (to ground strategy in evidence); use alongside citation-discipline (to bind every claim to a source) and speculation-control (to label all non-factual content) for full epistemic rigour; both skills apply throughout the investigation and synthesis phases
+**Composability**: Use after `research-question`, which validates and scopes the question before investigation starts; use before strategy-author (to ground strategy in evidence); use alongside citation-discipline (to bind every claim to a source) and speculation-control (to label all non-factual content) for full epistemic rigour; both skills apply throughout the investigation and synthesis phases
 
 ---
 
@@ -84,7 +84,7 @@ Label every key finding with its confidence level in the synthesis output. Do no
 
 ## Tool Awareness
 
-If MCP tools (web search, file access, database connectors) are available, use them to extend the evidence base. Refer to the project's AGENTS.md § MCP Configuration for the list of configured tools and their scope. When no external tools are available, state this at the start of the output and note that findings are limited to training-data knowledge with a knowledge cutoff.
+If MCP tools (web search, file access, database connectors) are available, use them to extend the evidence base. Refer to the consuming project's instructions for the list of configured tools and their scope. When no external tools are available, state this at the start of the output and note that findings are limited to training-data knowledge with a knowledge cutoff.
 
 ---
 

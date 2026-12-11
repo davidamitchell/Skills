@@ -1,6 +1,6 @@
 ---
 name: remove-ai-slop
-version: "2.1"
+version: "2.2"
 description: Removes generic, formulaic patterns from AI-generated text to produce
   more natural, authentic prose. Targets predictable phrases, structural uniformity,
   false agency, alignment artifacts, and lexical monotony. Use when AI-drafted
@@ -33,7 +33,7 @@ description: Removes generic, formulaic patterns from AI-generated text to produ
 
 **Input**: AI-generated or AI-assisted text (any length)
 **Output**: Revised text with generic AI patterns removed; brief summary of changes made
-**Composability**: Apply after drafting; apply before style shaping or final editorial review
+**Composability**: Apply after drafting; use `speculation-control` alongside when epistemic labelling is also required; use `plain-language` when the reader is a non-expert; use `feedback` for structural critique before cleaning prose
 
 ---
 
@@ -384,11 +384,8 @@ Answer briefly with any remaining tells. Then revise to address them.
 
 Works in sequence with:
 
-1. Research skill (for factual grounding)
-2. This skill (for pattern removal)
-3. Style authenticity skill (for human voice)
-4. [speculation-control](../speculation-control/SKILL.md): apply alongside this skill when factual rigour and epistemic labeling are also required; this skill removes surface patterns, speculation-control enforces evidentiary discipline
+1. `research` (for factual grounding before drafting)
+2. This skill (for pattern removal after drafting)
+3. `speculation-control`: apply alongside this skill when factual rigour and epistemic labelling are also required; this skill removes surface patterns, speculation-control enforces evidentiary discipline
 
-Order of execution:
-
-Research -> Draft -> Slop Removal -> Style Layer -> Final Audit
+Order of execution: research, draft, this skill, then any review (`feedback` or `research-reviewer`).

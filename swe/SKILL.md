@@ -1,6 +1,6 @@
 ---
 name: swe
-version: "1.1"
+version: "1.2"
 description: Applies SOLID principles, Fielding's REST architectural constraints,
   Gang of Four design patterns, and Enterprise Integration Patterns to produce
   well-designed, maintainable software. Use when designing software systems, implementing
@@ -45,7 +45,7 @@ theoretical_foundations:
 
 **Input**: Problem description, system context, requirements, existing design, or implementation for review  
 **Output**: Designs, implementations, or architectural decisions grounded in established principles; explicit trade-offs and rationale  
-**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use technical-writer to document the resulting architecture; use system-model when a defect or delivery problem keeps recurring after fixes; use assumption-mapping to test load-bearing assumptions before committing to a direction; use strategy-author to translate architectural decisions into strategic options; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
+**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use technical-writer to document the resulting architecture; use system-model when a defect or delivery problem keeps recurring after fixes; use assumption-mapping to test load-bearing assumptions before committing to a direction; use `tdd` to implement the design test-first; use `adr` to record each significant architectural decision; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
 
 ---
 
@@ -264,7 +264,7 @@ Every non-trivial problem is incompletely understood at the start. Design for re
 
 - State explicitly what is known, what is assumed, and what is unknown at the start of each design session.
 - Identify load-bearing assumptions: if an assumption is wrong, the design changes significantly. These require testing before committing to an architectural direction; use `assumption-mapping` to extract, place and test them.
-- After each iteration, record what changed and why. This produces a decision log that explains the design, not just a solution that implements it.
+- After each iteration, record what changed and why. Record each significant decision with `adr`, so the design is explained, not only implemented.
 
 ### 5.2 Feedback Loops
 
@@ -301,7 +301,7 @@ Produce design artefacts proportional to the scope and irreversibility of the de
 - **Interface definitions** before implementation — define the contract before coding to it; interfaces express intent that implementations must honour
 - **Sequence diagrams** for non-trivial interactions between components — state transitions and timing constraints are easiest to reason about before code exists
 - **Data models** when structure is non-trivial or shared across multiple components
-- **Decision log** for each significant architectural choice: options considered, criteria applied, and rationale; include what was explicitly rejected and why
+- **Decision records** for each significant architectural choice, written with `adr`: options considered, criteria applied, rationale, and what was rejected and why
 
 ### 6.3 Design Review
 

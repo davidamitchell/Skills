@@ -1,6 +1,6 @@
 ---
 name: technical-writer
-version: "1.0"
+version: "1.1"
 description: Produces clear, accurate technical documentation structured for its
   intended audience — developers, operators, or end users. Covers READMEs, API
   references, guides, runbooks, and architecture documents. Use when asked to write,
@@ -13,6 +13,8 @@ description: Produces clear, accurate technical documentation structured for its
 
 - When the task is to write persuasive, marketing, or editorial content — use strategic-persuasion instead
 - When the content is internal analysis or strategy rather than externally consumable documentation — use strategy-author instead
+- When the task is recording one decision with its context, alternatives and consequences: use `adr`
+- When the task is to simplify existing expert text for non-experts rather than write documentation: use `plain-language`
 - When the audience is a single person in a conversational context — structured documentation is unnecessary overhead
 
 ---
@@ -103,7 +105,7 @@ Apply the appropriate structure for the document type:
 - Key components and their responsibilities
 - Data flows between components (describe or diagram)
 - Dependencies, interfaces, and integration points
-- Key design decisions and their rationale
+- Key design decisions, each summarised in one line with a link to its record (write the records with `adr`)
 - Known constraints and limitations
 
 ---

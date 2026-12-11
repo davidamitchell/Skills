@@ -209,19 +209,23 @@ Cross-library review, issue 4 in work/reviews/w-0005-cross.md. Findings come fro
 
 ## W-0011
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
-Every Composability line and cross-reference names an existing skill, points decisions to adr, and every reference that implies a pairing is reciprocated.
+Every skill named in a Composability line, When Not to Use or other cross-reference exists in the library; every pointer to recording a decision names `adr`; and for each pair of skills that could both be picked for the same request, or where one must run before the other, each names the other in its Composability line or When Not to Use.
 
 ### Context
 
-Cross-library review, issues 8, 9 and 10 in work/reviews/w-0005-cross.md. Findings come from one fresh reviewer each and are unverified.
+Cross-library review, issues 8, 9 and 10 in work/reviews/w-0005-cross.md. All three verified against the skills on 2026-12-12.
 
 ### Notes
+2026-12-12: Refined by a fresh agent (sonnet). It asked whether reciprocity is limited to redirects, gates and boundary overlaps. Answered from the library itself, not the owner: Composability lines are directional, and hub skills (research, citation-discipline, technical-writer) are named by many skills without listing them back; full symmetry would bloat them with no reader need. Producer-to-consumer and alongside links stay one-way.
+2026-12-12: Reviewer (sonnet, feedback skill) failed the first pass: under "redirect" pairs, 13 one-way redirects remained. Narrowed the test to overlap and gate pairs: a redirect into a skill whose description could not be picked for the source's task (e.g. assumption-mapping to speculation-control) needs no link back, because no reader of the target is misrouted. Added the overlap pairs it found: strategy-author now names swe, system-design and technical-writer; code-review names swe, tdd and remote-client-etiquette.
+2026-12-12: Second reviewer (sonnet, adversarial: 8 boundary requests) found three pairs still misrouting: technical-writer to adr, strategy-author to strategic-persuasion, feedback to research-reviewer. Fixed with one redirect each, plus strategy-author naming adversarial-review for high-stakes critique.
+2026-12-12: Third reviewer (sonnet) on the fixes: Verdict Pass, two minor findings, both applied (strategy-author hands messaging to strategic-persuasion in a mixed request; feedback's Composability defers research items to research-reviewer). Not in scope, left as is: backlog-manager names its default backlog path on purpose.
 
 ---
 

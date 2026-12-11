@@ -1,6 +1,6 @@
 ---
 name: remote-client-etiquette
-version: "1.1"
+version: "1.2"
 description: Governs how software behaves as a client of a service it does not own — HTTP APIs, scraped sites, webhooks, third-party SDKs — by obeying server signals (status codes, Retry-After, rate-limit headers, robots.txt) before falling back to bounded backoff. Use when assessing an external service before building against it, or when writing, designing, or reviewing any code that calls an external service or crawls a site.
 theoretical_foundations:
   - "IETF – RFC 9110 (HTTP Semantics): Retry-After, idempotent methods, conditional requests, User-Agent"
@@ -36,7 +36,7 @@ Before starting, establish:
 3. Is the caller interactive (a user is waiting) or batch (a job can wait minutes)?
 4. Which existing component already performs outbound calls? Extend it; do not add a second one.
 
-Output style: state decisions as rules with the reason; name each header or status code exactly; record any decision that changes load on a third party in the project's decision log.
+Output style: state decisions as rules with the reason; name each header or status code exactly; record any decision that changes load on a third party with `adr`.
 
 ---
 

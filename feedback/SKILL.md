@@ -1,6 +1,6 @@
 ---
 name: feedback
-version: "1.1"
+version: "1.2"
 description: Delivers structured, constructive critique of written work, arguments,
   decisions, or plans. Findings are specific, evidence-grounded, and paired with
   actionable recommendations. Use when asked to review, critique, assess, or improve
@@ -14,6 +14,8 @@ description: Delivers structured, constructive critique of written work, argumen
 - When the task is to rewrite or produce new content rather than evaluate existing content — produce the new version first, then apply this skill
 - When the work is a final legal, compliance, or regulated deliverable requiring professional review — structured feedback is appropriate, but this skill cannot substitute for specialist sign-off
 - When the question is what a plan depends on rather than how good it is: use `assumption-mapping`
+- When the work is a research item being checked before it is marked done: use `research-reviewer`
+- When the work is high-stakes and needs opposing reviewers to expose hidden risks, not one critique: use `adversarial-review`
 - When unsolicited critique would be inappropriate given the context (e.g., personal creative work shared for enjoyment, not evaluation)
 
 ---
@@ -40,7 +42,7 @@ description: Delivers structured, constructive critique of written work, argumen
 
 **Input**: The work to be reviewed (text, argument, plan, decision, or document), with optional context: stated purpose, audience, and specific concerns  
 **Output**: Structured findings grouped by category, each with priority, location, problem, consequence, and recommendation; overall summary with key strengths  
-**Composability**: Use after strategy-author, research, or technical-writer (to evaluate their output); use alongside citation-discipline (to assess sourcing quality); use before remove-ai-slop (to identify structural issues before prose cleaning)
+**Composability**: Use after strategy-author, research, or technical-writer (to evaluate their output; a research item awaiting completion goes to `research-reviewer`); use alongside citation-discipline (to assess sourcing quality); use before remove-ai-slop (to identify structural issues before prose cleaning)
 
 ---
 
