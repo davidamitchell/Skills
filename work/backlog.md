@@ -833,63 +833,42 @@ Design agreed in W-0037; reviews in work/reviews/w-0037-*.md.
 
 ## W-0041
 
-status: active
+status: archived
 created: 2026-12-11
 updated: 2026-12-12
 
 ### Outcome
 
-The prediction loop runs before the reply on every user-triggered turn across restarts, summarising and long sessions, shown by a transcript audit of a later session with no lapse.
+Moved to the owner's private repository, where the personal plugin lives.
 
 ### Context
 
-Day-2 audit: 0 of 12 user turns had a prediction before the reply. Cause supported by evidence: the loop's steps live in a file that is not reloaded after a restart or compaction, and the instruction to re-read it lives inside that file. Likely companion cause: lost examples and salience. Diagnosis and sources in work/reviews/loop-lapse.md. Account plugins load in cloud sessions, so a fix packaged as a plugin would also travel (W-0036).
+Plugin work is not tracked in the public skills library.
 
 ### Notes
 
-2026-12-11: Fix 1 done: loop steps moved into AGENTS.md; Models and Rules split into work/models.md and @-imported, so both reload after restarts and compaction; the private prediction log is now the log only. Checked: a fresh session in this repo quoted a model line and a loop step without reading files. Plugin drafted and tested locally (work/reviews/loop-plugin-draft.md); its home is undecided because this repo's conventions allow only markdown. Done only after a later session's transcript audit shows no lapse.
-
-2026-12-11: The model, rules, prediction log and session notes moved to the owner's private personal-model repository; they are loaded at session start and after summarising by a SessionStart hook in this repo's Claude settings (an import from outside the repo did not load). Checked: a fresh session quoted a model line from the hook output.
-
-2026-12-11: system-model's test run predicts that inlining removes the drop at restart but decay returns in long skill-heavy sessions, and that a hook check alone produces perfunctory predictions. The audit for this item should look for both.
-2026-12-11: Audit of a project-thread session (plugin 0.1.1 then 0.1.2): the loop lapsed on 2 of 6 replies. Cause: the plugin's prompt hook skipped every project-thread message, because threads wrap a person's message in `<wake>`; no reminder appeared and the stop check never armed. Fixed in plugin 0.1.3 (private repository, PR open). The audit for done must include a project-thread session.
-2026-12-12: Project-thread session on plugin 0.1.12 to 0.1.14: every user-written turn got a graded entry and a new prediction before the reply (4 of 4 so far); coordinator relays were correctly not treated as user turns. Self-observed, so it does not count as the independent audit Done requires.
-2026-12-12: Two lapses on plugin 0.1.12, the version the account had loaded (0.1.13 to 0.1.15 were on main but not live, since the marketplace had not been updated). (1) The project chat did not run the loop all session: its project-memory prediction file stayed empty, and it reported that its instructions told it to skip the loop. Cause not yet traced. (2) A normal chat outside any project was sent to project memory that does not exist there, refused to file predictions in its own memory, and logged them to a scratch file against no model. The fix for (2) is 0.1.15 (see W-0042). The audit for done must cover the project chat and a normal chat, on a version confirmed live.
-2026-12-12: The owner called the repeat a sign the fix is not working: two lapses after instruction-only fixes. Plugin 0.1.16 enforces the loop with hooks instead. A reply to a person's message is refused until the turn has a new entry, in the model repository's log or appended to the project's private memory; plain-text replies are blocked once at turn end. Two refusals let the reply out and report a lapse; two lapsed turns in a row pause enforcement so a session cannot be trapped. A normal chat without the repository is not enforced. Tested with synthetic hook inputs only; whether the reply-tool hooks fire on MCP tools in project sessions is documented but not yet seen live. Done needs a live audit on 0.1.16.
+2026-12-12: Moved, with its notes, to the private repository's backlog.
 
 ---
 
 
 ## W-0042
 
-status: active
+status: archived
 created: 2026-12-11
 updated: 2026-12-12
 
 ### Outcome
 
-A personal plugin in the owner's private repository loads in every cloud session the owner opens, whichever repository it is in, and adds the personal layer on top of the public skills: the prediction-loop hooks, the model location, and overlay versions of skills (for example `personal:backlog-worker`) that extend the public skill instead of copying it. The public skills keep working without the plugin.
+Moved to the owner's private repository, where the personal plugin lives.
 
 ### Context
 
-Split from the loop and personal-data side quest. The public method names the model location abstractly; the plugin supplies the private location. Critical unknowns to map with `assumption-mapping` first: whether an account can add a plugin from a private repository, and whether plugin hooks run in cloud sessions. A tested plugin draft is in work/reviews/loop-plugin-draft.md.
+Plugin work is not tracked in the public skills library.
 
 ### Notes
 
-2026-12-11: Assumption map in work/reviews/w-0042-assumptions.md. Test plugin built in the private repository (marketplace plus a plugin with a session-start marker and a `personal:probe` skill); validated and loaded locally. Waiting on the owner to add it to the account and open a new cloud session on another repository (Test 1 and 2).
-
-2026-12-11: Test 1 failed in two tool-started sessions: plugin not synced. Cause not yet separable (private repo, tool-started sessions, or incomplete install); next test needs the owner to confirm the install and start a session from the app. See the assumption map.
-
-2026-12-11: system-design's test run on this setup recommends moving the loop steps and the session-start hook out of the public library into the plugin (removing two writable sources) and keeping the plugin and the model repo separate. Predicts drift between public skills and personal variants.
-2026-12-11: Test 3 after the owner installed the plugin: still not synced in a tool-started session. The marketplace from the private repository was accepted. Next: owner starts a session from the phone app (see the assumption map).
-2026-12-11: Test 4 from the phone app: the plugin loads (hooks and skills). The model repository is not present; plugin 0.0.2 asks the session to attach it (Test 2).
-2026-12-11: Test 2 passed: after a manual marketplace update, a phone session attached the model repository and pushed a write. Next: build the real plugin (loop hooks, model attach, overlays) and remove the loop from the public library.
-2026-12-11: Plugin 0.1.0 built in the private repository: session start loads the loop and the model (or asks to attach the model repository), each user turn gets a loop reminder, and a turn ends blocked once if no new entry was added; overlay `personal:backlog-worker`. Loop section and session-start hook removed from this repository. Independent review found: hooks that block every turn if the scripts do not sync (now guarded to exit 0), non-user turns forcing entries (prefix list widened), a file-touch counting as an entry (now counts entries), and the overlay unlikely to be picked (session start now names overlays). Hook cases pass locally. Open: whether the sync carries the script files, and whether the overlay is picked; checked in the next phone session.
-2026-12-11: 0.1.0 live: all files sync, overlay listed, but auto mode refused the attach the hook asked for (a user-asked attach passes). Owner accepted one confirmation per session; 0.1.1 asks for it. This session, resumed on 0.1.0, ran the loop hooks. Remaining for done: a session where the owner confirms once and the loop runs; the overlay picked when working a backlog item.
-2026-12-11: In a project-thread session the overlay `personal:backlog-worker` was picked to work a backlog item (the thread was told to use it), and the model repository was already attached by the project, so no confirmation was needed. Loop hooks did not fire there; see W-0041.
-2026-12-11: Owner: which skills change and how often should be found by use, not declared ("tension, friction, resolution"). Plugin 0.1.4 lets a prediction gap land in a skill (overlay directly, public skill by pull request), types each landing, and prints a tally at session start. The three-rate guess is held as a conjecture in the private model.
-2026-12-12: Overlay personal:backlog-worker picked and followed for W-0011 to W-0036 in a project thread; two lessons landed in it (standing instruction to continue; batch review of self-reviewed items) and shipped as 0.1.13 and 0.1.14. Remaining for done: a fresh session confirms 0.1.14 loaded after the marketplace update.
-2026-12-12: Design gap found: the plugin assumed every session without a repository is a project chat. A normal chat outside a project got project-memory instructions it could not use. 0.1.15 has the session choose from its memory folders: project memory with the model, project memory without it, or neither (ask once to attach the model repository with push access; if declined, do not run the loop). It also bars prediction files outside the model repository and model content in account or shared memory. Remaining for done: after a marketplace update, a normal chat shows 0.1.15 and asks once.
+2026-12-12: Moved, with its notes, to the private repository's backlog.
 
 ---
 
@@ -928,23 +907,5 @@ Found during W-0014.
 
 ### Notes
 2026-12-12: Closed by W-0026: the Overview that held the uncited D3 claim was removed when the skill was rewritten as steps.
-
----
-
-## W-0045
-
-status: needing_refinement
-created: 2026-12-12
-updated: 2026-12-12
-
-### Outcome
-
-A documented answer to whether the personal plugin needs to know which harness or agent it runs under, with a decision: either it behaves differently per harness (and which differences), or it does not need to. Every harness the owner works in is covered, each with what the plugin can observe there (repositories, memory folders, hooks, reply tools) and what that means for the loop and the model.
-
-### Context
-
-Discovery item, raised by the owner. Every plugin failure on 2026-12-12 came from an assumption about the harness: every repo-less session was treated as a project chat, the project chat was told to skip the loop, and enforcement depends on which reply tools and memory tools exist. Harnesses seen so far: a project's chat, project threads, a normal claude.ai chat outside a project, cloud coding sessions, and GitHub Copilot agents working Dead-Catalogue (which do not load the plugin). Related: W-0041 (loop reliability), W-0042 (plugin).
-
-### Notes
 
 ---
