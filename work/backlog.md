@@ -860,3 +860,21 @@ Owner report, 2026-12-11: when assessing a new API, an agent searched documentat
 ### Notes
 
 2026-12-11: First pass edited etiquette, swe, research and code-review as suggested. The owner asked to validate the claim and the placement. Checked: (1) the claim "the limit is not a number to look up" overstates; a fresh agent with web search and my own reading agree that signals set pacing, but documented quotas decide feasibility (a daily cap is learned only by exhausting it), some services send weak or no signals (GitHub secondary limits: Retry-After only if present, else wait a minute; ban risk), and some answer with 403 or a challenge instead of 429. (2) The etiquette's own Interaction Protocol asked "does it publish limits", which invited the lookup. (3) The miss was routing: the etiquette's description named writing, designing and reviewing code, not assessing a service, so discovery never loaded it. Placement: the fix belongs in the etiquette (rule and description trigger). A research-skill line would be a special case in a general skill, and a code-review line would restate the etiquette checklist, so both were removed; swe keeps one line because the design must name its limit sources.
+
+## W-0044
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+Every claim about research in adversarial-review names its source or is removed, starting with the "D3" multi-agent debate claim in its Overview.
+
+### Context
+
+Found during W-0014.
+
+### Notes
+
+---
