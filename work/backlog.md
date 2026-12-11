@@ -728,9 +728,9 @@ Recommended approach: the Default environment's setup script clones this repo, l
 
 ## W-0036
 
-status: needing_refinement
+status: done
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 
 ### Outcome
 
@@ -743,9 +743,9 @@ From the W-0035 spike. Depends on merging this branch to `main` (the setup scrip
 ### Notes
 
 Open: test whether a skill uploaded to the claude.ai account syncs into cloud sessions; if it does, that may replace part of the setup script.
+2026-12-12: Answered from this cloud session and the W-0041/W-0042 record, no settings changed. (1) The user-level skills directory here holds only the platform's own skill, while account plugins sync to the user-level plugins directory and load (this session's personal plugin, its hooks and its overlay skill all ran). (2) Not tested: no setup script exists and none is needed, see the recommendation. (3) Yes, as a plugin: the account's personal plugin loads in cloud sessions, including project threads. (4) Yes: a project thread has every configured repository, and this session pushed model and log updates to the private model repository's main. Recommendation: keep the plugin route from W-0042 (personal layer in the private repository, loaded by the account) and no setup script; the public library stays a plain skills library.
 
 ---
-
 
 ## W-0037
 
