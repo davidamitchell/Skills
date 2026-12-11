@@ -695,6 +695,7 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ### Notes
 2026-12-12: (1)(2) Fixed in W-0008. (3) Scans defined by class with words as examples. (4) Creative-work exclusion says to write without labels, persuasion to strategic-persuasion.
+2026-12-12: Batch reviewer (sonnet) over W-0021 to W-0034, including the Research repo as consumer: Verdict Fail, two Major. Fixed: the inline-citation example now uses et al. for a three-author paper (it broke the skill's own rule); peer-reviewer's Check 3 passes with no related items instead of an undefined status that would break the Research report format. Minor fixed: citation-discipline numbering, the common-knowledge exemption reconciled with Principle 1 and the [fact] audit, the remaining edition example; adversarial-review asks for a budget when none is set, lists dropped roles, and defines confidence levels. Consumer divergences for the Research repo (its template still promotes "best X"; its review prompt treats a missing skill as PASS) belong to that repository.
 
 ---
 

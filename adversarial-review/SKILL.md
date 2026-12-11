@@ -66,7 +66,7 @@ description: Runs a structured adversarial critique process using opposing revie
 
 1. Have the advocate answer each critique with evidence, or concede it.
 2. Have the critic re-challenge or accept the answer.
-3. Repeat until the judge finds that a round produced no critique that would change the verdict, or the budget runs out (the number of rounds or agents the user set; with no user present, the calling skill's limit). State which one stopped the review.
+3. Repeat until the judge finds that a round produced no critique that would change the verdict, or the budget runs out: the number of rounds or agents the user set, or with no user present the calling skill's limit. When neither exists, ask the user for one before the first round. State which one stopped the review.
 
 ---
 
@@ -83,7 +83,7 @@ description: Runs a structured adversarial critique process using opposing revie
 ```
 ## Adversarial Review: [artifact]
 
-Roles: [advocate; each critic and its lens; how they were varied]
+Roles: [advocate; judge; each critic and its lens; how they were varied; candidate roles dropped and why]
 Stopped by: [no verdict-changing critique | budget]
 
 ### Converged defects
@@ -99,7 +99,7 @@ Stopped by: [no verdict-changing critique | budget]
 - [concern kept against the synthesis, or critique withdrawn or dropped for lack of evidence]; [why]
 
 ### Synthesis
-Confidence: [High | Medium | Low, and why]
+Confidence: [High: converged defects rest on evidence and no material contested risk remains | Medium: a material contested risk remains | Low: key critiques rest on thin evidence; and why]
 Residual risk: [what remains]
 Highest-leverage revisions: [list]
 

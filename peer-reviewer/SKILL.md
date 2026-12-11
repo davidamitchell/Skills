@@ -28,7 +28,7 @@ description: Checks a research item's reasoning only, for logical coherence, alt
 
 ## Inputs and Outputs
 
-**Input**: A research item following the template in `research` §6, plus the related completed research items when they exist (without them, Check 3 reports that it could not run)  
+**Input**: A research item following the template in `research` §6, plus the related completed research items when they exist; with none, Check 3 has nothing to integrate and passes  
 **Output**: A structured audit report with per-check PASS/FAIL verdicts and specific violations  
 **Composability**: `research-reviewer` runs this skill as Step 4 of the final gate; do not run it again when that gate runs. `research` owns the item template it reads.
 

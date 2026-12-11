@@ -50,7 +50,7 @@ consistently, and integrated into prose without disrupting clarity or flow.
 
 ## Core Principles
 
-1. No factual assertion is made without a verifiable source.
+1. No factual assertion is made without a verifiable source, except a claim that meets the common-knowledge exemption in the Pre-Output Checklist.
 2. Every citation must correspond to a specific claim, not a general paragraph.
 3. Citations must be sufficient for a reader to independently verify the claim.
 4. Claims must be stated precisely — without exaggeration, inflation, or implication beyond what the source supports.
@@ -116,9 +116,9 @@ Run these steps in order before outputting any document. Do not mark output as c
 2. **Citation URL/DOI check**: For every citation in the document, verify it includes a URL or DOI sufficient for independent verification by the reader. A citation that lists only a name, title, or descriptive phrase without a URL or DOI must be either completed or replaced with `[SOURCE NEEDED]`.
 3. **Process-not-source prohibition**: Search the document for any citation that names a process rather than a source (for example "web search synthesis", "model knowledge", "various sources"). If found, it must be replaced with a specific, independently verifiable source or removed and replaced with `[SOURCE NEEDED]`.
 4. **Primary-source requirement for external claims**: For every claim about an external system, product, or organisation, verify the citation is the primary external source (official documentation, canonical publication, or direct statement from the authoritative body) — not a secondary article or blog post. An internal document is the primary source only for claims about the organisation that wrote it. If not, either locate the primary source or label the claim `[inference]` with the secondary source noted.
-5. **Common-knowledge exemption**: A claim that a reader in the stated audience would accept without a source (a definition, a widely known fact) needs no citation. When unsure whether it qualifies, cite it.
-6. **Scope match check**: For every citation, verify that the scope of the cited source matches the scope of the claim. A source scoped to a specific product variant, edition, or environment (e.g. Enterprise Server, a particular API version, a regional deployment) must not be used to support a claim about a different scope (e.g. the cloud-hosted version, the general product, or a different region).
-6. **Epistemic label audit**: For every claim labeled `[fact]`, apply the epistemic label boundary rule above. Downgrade to `[inference]` if either condition fails.
+5. **Common-knowledge exemption**: A claim that a reader in the stated audience would accept without a source (a definition, a widely known fact) needs no citation and no label, and is left out of the `[fact]` audit. When unsure whether it qualifies, cite it.
+6. **Scope match check**: For every citation, verify that the scope of the cited source matches the scope of the claim. A source scoped to a specific product variant, edition, or environment (e.g. a self-hosted edition, a particular API version, a regional deployment) must not be used to support a claim about a different scope (e.g. the cloud-hosted version, the general product, or a different region).
+7. **Epistemic label audit**: For every claim labeled `[fact]`, apply the epistemic label boundary rule above. Downgrade to `[inference]` if either condition fails.
 
 ---
 

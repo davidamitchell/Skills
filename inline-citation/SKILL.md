@@ -55,7 +55,7 @@ description: Formats hyperlinked inline citations as Author (Year) anchors place
 ### Examples
 
 ```html
-<a href="https://www.nber.org/papers/w31161">Brynjolfsson (2023)</a>
+<a href="https://www.nber.org/papers/w31161">Brynjolfsson et al. (2023)</a>
 <a href="https://www.iea.org/reports/oil-market-report-march-2024">IEA (2024)</a>
 ```
 
@@ -68,11 +68,11 @@ description: Formats hyperlinked inline citations as Author (Year) anchors place
 
 Correct:
 
-> Access to an AI assistant raised customer-support agents' issues resolved per hour by 14% in one firm's rollout <a href="…">Brynjolfsson (2023)</a>.
+> Access to an AI assistant raised customer-support agents' issues resolved per hour by 14% in one firm's rollout <a href="…">Brynjolfsson et al. (2023)</a>.
 
 Incorrect:
 
-> Access to an AI assistant raised customer-support agents' issues resolved per hour by 14% in one firm's rollout. <a href="…">Brynjolfsson (2023)</a>
+> Access to an AI assistant raised customer-support agents' issues resolved per hour by 14% in one firm's rollout. <a href="…">Brynjolfsson et al. (2023)</a>
 
 ---
 
