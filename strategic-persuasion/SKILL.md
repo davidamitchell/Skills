@@ -62,7 +62,7 @@ If a request requires deception or psychological exploitation to succeed, declin
 
 Before generating content, identify the audience's existing framework to ensure immediate resonance.
 
-- **Core Values Identification**: Identify three to five values the audience consistently prioritises. Frame the objective as an expression of those values, not a challenge to them.
+- **Core Values Identification**: Identify the values the audience's stated priorities and past choices show, with the evidence for each, and mark any value that is inferred without evidence. Frame the objective as an expression of those values, not a challenge to them.
 - **Language Calibration**: Adopt the vocabulary and references familiar to the target audience. Shared language signals understanding and lowers defensive reading.
 
 ---

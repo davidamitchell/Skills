@@ -85,14 +85,14 @@ Postel's rule (be conservative in what you send, liberal in what you accept) hol
 
 - Identify the client: set `User-Agent` with product name, version, and contact.
 - Prefer the published API and its limits over scraping HTML.
-- Fetch robots.txt per host and obey it. A 4xx response means no restrictions; a 5xx response or unreachable file means treat the host as disallowed (RFC 9309). Cache it for no more than 24 hours. Honour `Crawl-delay` when present; it is non-standard but can only slow the client.
+- Fetch robots.txt per host and obey it. A 4xx response means no restrictions; a 5xx response or unreachable file means treat the host as disallowed (RFC 9309). Cache it for no more than 24 hours unless the file is unreachable (RFC 9309 §2.4). Honour `Crawl-delay` when present; it is non-standard but can only slow the client.
 - Re-check robots.txt after each redirect to a new host.
 
 ### 3.2 Reduce the number of calls
 
 - Cache successful responses only; store body, status, and headers. Never cache errors.
 - Use conditional requests (`If-None-Match` with `ETag`, `If-Modified-Since`) and honour `Cache-Control`.
-- Limit concurrency per host; default to one request at a time for scraped sites.
+- Limit concurrency per host. For a scraped site that states no limit, send one request at a time, the lowest load possible, and raise concurrency only while latency and error rate stay level.
 - Ignore rate-limit headers on responses served from cache; they describe an earlier moment.
 
 ### 3.3 Read every response
@@ -103,18 +103,18 @@ Read status and headers before the body. Then:
 |---|---|
 | 429 or 503 with `Retry-After` | Wait at least that long; add jitter on top, never subtract |
 | Rate-limit headers report remaining quota of 0 | Wait until the stated reset (seconds from now, or epoch time when the value is a large timestamp) |
-| Rate-limit headers report low remaining quota | Slow down before the limit is hit |
+| Rate-limit headers report remaining quota that, at the current rate, runs out before the reset | Slow down before the limit is hit |
 | 429, 500, 502, 503, 504, or transport error with no usable header | Retry with capped exponential backoff and full jitter |
 | Any other 4xx | Do not retry; fail with the status |
-| 3xx | Follow up to a fixed hop limit; stop on loops |
+| 3xx | Follow up to a configured hop limit; stop on loops (RFC 9110 §15.4) |
 
 ### 3.4 Bound every retry
 
 - Retry only idempotent operations, or operations protected by an idempotency key. Never retry a non-idempotent call that may have succeeded.
-- Set three limits together: attempts per request (about 3 to 5), a total deadline, and a shared retry budget across the client (for example, retries at most a tenth of requests).
+- Set three limits together: attempts per request, a total deadline, and a shared retry budget across the client. Without a better basis, use Google's defaults: up to three attempts per request and retries at most 10% of requests (Google SRE Book, ch. 21, Handling Overload); fewer when the backoff delays would not fit inside the deadline.
 - Retry at one layer only. Where an SDK or proxy already retries, disable the other layer to avoid multiplication.
-- Cap any server-requested wait. When the wait exceeds the cap (for example five minutes in a batch job), stop and report the reason instead of holding the job open.
-- After repeated consecutive failures from one host, open a circuit: stop calling, report, and probe again after a cool-off.
+- Cap any server-requested wait. Set the cap to the time left in the caller's deadline. When the wait exceeds it, stop and report the reason instead of holding the job open.
+- After repeated consecutive failures from one host, open a circuit: stop calling, report, and probe again after a cool-off. Set the failure count and cool-off in configuration and record their basis with `adr`, as for the hop limit and concurrency.
 
 ### 3.5 Record what the server sends
 

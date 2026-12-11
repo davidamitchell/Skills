@@ -237,7 +237,7 @@ Choose the integration style before selecting patterns:
 - *Content Enricher*: Adds data to a message from an external source before forwarding.
 - *Content Filter*: Removes fields from a message that downstream components do not need.
 - *Normalizer*: Routes messages of different formats through translators to produce a single canonical form.
-- *Canonical Data Model*: Defines a data format independent of any single application. All producers and consumers translate to and from the canonical model. Use when more than two systems exchange the same type of data; it eliminates the n² translator problem.
+- *Canonical Data Model*: Defines a data format independent of any single application. All producers and consumers translate to and from the canonical model. Use when point-to-point translators would outnumber canonical ones: n systems need n(n-1) directional translators against 2n canonical ones which first happens at four systems.
 
 **Messaging Endpoints**
 
@@ -251,7 +251,7 @@ Choose the integration style before selecting patterns:
 
 - Define the message exchange requirement first: fire-and-forget, request-reply, or event notification. Pattern selection follows from this.
 - Prefer Event Message over Command Message when the sender should not dictate receiver behaviour.
-- Use Canonical Data Model when more than two systems exchange the same type of data.
+- Use Canonical Data Model when point-to-point translators would outnumber canonical ones (four or more systems).
 - Use Idempotent Receiver whenever duplicate message delivery is possible — assume it is always possible in messaging systems.
 - Always route undeliverable or unprocessable messages to a Dead Letter Channel. Silent discard is never acceptable.
 - Use Guaranteed Delivery when message loss has business consequences.

@@ -1,6 +1,6 @@
 ---
 name: inline-citation
-version: "1.0"
+version: "1.1"
 description: Formats hyperlinked inline citations as Author (Year) anchors placed
   immediately after the claim they support. Use when writing blog posts, technical
   documentation, internal knowledge bases, or web-published research summaries that
@@ -80,7 +80,7 @@ Incorrect:
 
 - Use the surname for individual authors: `Smith (2022)`
 - Use the organisation name when no clear individual author is identified: `IEA (2024)`
-- Use `et al.` for three or more authors: `Smith et al. (2021)`
+- Use `et al.` for three or more authors (APA 7th edition; follow the publication's own style where it names one): `Smith et al. (2021)`
 - Never use generic labels such as "Source" or "Reference"
 
 ---

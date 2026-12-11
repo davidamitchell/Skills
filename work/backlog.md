@@ -275,9 +275,9 @@ Cross-library review, issue 12 in work/reviews/w-0005-cross.md. Findings come fr
 
 ## W-0014
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -288,6 +288,9 @@ Every number, count or threshold in a skill states its basis or is removed (exam
 Core check across clusters; see work/reviews/w-0005-writing.md, w-0005-engineering.md, w-0005-research.md. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+---
+2026-12-12: Outcome already observable; no refiner. Scope: numbers an agent must follow; definitional counts (two independent sources to corroborate, one credible source for Medium), fixed sets, identifiers and marked examples excluded. Inventory by a fresh agent (sonnet). Basis checked before citing: GOV.UK 25-word limit and Google SRE ch. 21 (three attempts, 10% retry ratio) confirmed by search and fetch. Reviewer (sonnet, feedback): Pass, 7 minor; applied the swe three-system clause (arithmetic gives four), the RFC 9309 unreachable exception, circuit-breaker values recorded with adr, and dropped an untestable mutation-style tdd line. Left: values a project must configure (hop limit, concurrency step) stay configuration, with basis recorded via adr. Not a number but found: adversarial-review cites "D3" research without a source.
 
 ---
 

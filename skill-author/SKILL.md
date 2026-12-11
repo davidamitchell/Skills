@@ -80,7 +80,7 @@ Every skill must contain all five sections in this order:
 
 #### `## When Not to Use`
 
-List at least two concrete exclusion conditions. Each exclusion must name a specific situation — not a generic disclaimer. Direct the reader to an alternative skill where one exists.
+List one exclusion for each adjacent skill found in Step 1 and for each request the description could wrongly attract. Each exclusion must name a specific situation — not a generic disclaimer. Direct the reader to an alternative skill where one exists.
 
 #### `## Interaction Protocol`
 
@@ -120,7 +120,7 @@ Run every item before marking the draft complete. Do not proceed to Step 4 until
 - [ ] `description` names the task and the trigger condition
 
 **Sections** (all must be present)
-- [ ] `## When Not to Use` — at least two concrete exclusions
+- [ ] `## When Not to Use` — one concrete exclusion per adjacent skill or wrongly attracted request
 - [ ] `## Interaction Protocol` — clarifying questions and output style specified
 - [ ] `## Inputs and Outputs` — input type, output type, and Composability line present; Composability names at least one related skill
 

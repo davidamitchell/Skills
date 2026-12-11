@@ -64,7 +64,7 @@ Assign distinct critical lenses instead of generic "reviewer" roles. Separate pe
 
 ### Iterative Rebuttal
 
-Run at least one rebuttal loop where critiques are answered and then re-challenged. Improve result quality through pressure-tested claims rather than first-pass objections.
+Run rebuttal rounds, where critiques are answered and then re-challenged, until a round produces no critique that would change the verdict or the user's budget runs out; state which stopped it. Improve result quality through pressure-tested claims rather than first-pass objections.
 
 ### Diversity of Reasoning
 

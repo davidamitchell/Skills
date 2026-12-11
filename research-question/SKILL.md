@@ -44,7 +44,7 @@ A research question is ready when it passes all five tests:
 | **Answerable** | Can be resolved with evidence available in principle | Requires future events, unobtainable data, or pure opinion |
 | **Scoped** | Has explicit in-scope and out-of-scope boundaries | No scope defined; would expand infinitely |
 | **Motivated** | States what decision or problem the answer informs | No stated purpose; investigating for its own sake |
-| **Decomposable** | Can be broken into at least two atomic sub-questions | Monolithic; cannot be subdivided |
+| **Decomposable** | Already atomic (one evidence-based claim answers it), or splits into atomic sub-questions | Compound but left unsplit |
 
 If any test fails, the question needs revision before investigation begins.
 
@@ -121,7 +121,7 @@ Readiness: READY | NEEDS REVISION
 - Leaving a vague topic statement such as "Investigate X" unrewritten
 - Accepting a question with no stated decision or problem it informs
 - Omitting out-of-scope boundaries, so the question would expand without limit
-- Passing a monolithic question with fewer than two atomic sub-questions
+- Passing a compound question that has not been split into atomic sub-questions
 - Leaving leaf sub-questions that fail the Specific or Answerable test
 - Hiding a dependency between sub-questions instead of stating it
 - Starting investigation instead of handing the validated question to `research`

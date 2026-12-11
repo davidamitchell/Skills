@@ -137,7 +137,7 @@ Findings: X Critical, X Major, X Minor, X Suggestions
 
 Verdict: Pass | Fail
 
-**Strengths**: [Two or three specific things the work does well — must be observable, not generic praise]
+**Strengths**: [Each specific, observable thing the work does well, or "none observed"; never generic praise]
 
 **Highest-leverage improvement**: [The single change that would most improve the work's effectiveness]
 ```

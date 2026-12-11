@@ -73,7 +73,7 @@ Apply the following in sequence:
 
 ### 2.2 Sentence Structure
 
-- Break sentences longer than 25 words into shorter ones where the logic allows it.
+- Break a sentence longer than 25 words into shorter ones where the logic allows it (the GOV.UK content design limit); the limit is a ceiling, not a target.
 - Move the main clause to the front: "If the server is unavailable, the request fails" not "In cases where server availability cannot be confirmed, the request will fail to complete".
 - Eliminate embedded clauses that interrupt the main point.
 - Use active voice: "The system validates the token" not "The token is validated by the system".

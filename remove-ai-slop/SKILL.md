@@ -208,7 +208,7 @@ Name who did the thing. Passive voice hides actors and drains energy.
 | Sentences starting with What, When, Where, Which, Who, Why, How | Restructure; lead with the subject |
 | Paragraphs starting with "So" | Start with the content |
 | Sentences starting with "Look," | Remove |
-| Three or more consecutive paragraphs starting with the same word | Vary the structure |
+| Consecutive paragraphs starting with the same word | Vary the structure |
 
 ### Formulaic Transitions
 
@@ -323,7 +323,7 @@ How to add voice (in factual or research writing, voice comes from rhythm and sp
 
 ## Scoring
 
-Rate 1-10 on each dimension:
+Judge each dimension pass or fail, quoting one example for each failure:
 
 | Dimension | Question |
 |-----------|----------|
@@ -333,7 +333,7 @@ Rate 1-10 on each dimension:
 | Authenticity | Sounds human? |
 | Density | Anything cuttable? |
 
-Below 35/50: revise.
+Revise every dimension that fails.
 
 ---
 
@@ -350,12 +350,12 @@ Run these checks before finalising any document. Do not mark output complete unt
 - [ ] Any inanimate thing doing a human verb ("the decision emerges")? Name the person.
 - [ ] Any Wh- sentence starters (What, When, Where, Who, Why, How)? Restructure.
 - [ ] Any sycophantic or chatbot artifacts? Remove entirely.
-- [ ] Three or more consecutive sentences of the same length? Break one.
+- [ ] A run of sentences with the same length and shape, so the rhythm reads as mechanical? Vary the run.
 - [ ] Paragraph ends with a punchy one-liner? Vary it.
 - [ ] Any vague declaratives ("The implications are significant")? Name the specific implication.
-- [ ] Any colons, semicolons, or ellipses appearing more than once per 150 words on average? Reduce them.
+- [ ] Any colon, semicolon or ellipsis that a full stop could replace without losing the link between clauses? Replace it.
 - [ ] Any near-verbatim repetition between sections? Retain the best instance and cut the rest.
-- [ ] Three or more consecutive paragraphs opening with the same syntactic structure? Vary at least two.
+- [ ] Consecutive paragraphs opening with the same syntactic structure? Vary the openings until a reader would not notice the pattern.
 
 After the checklist: read the text aloud. If any sentence sounds like it came from a template, rewrite it.
 

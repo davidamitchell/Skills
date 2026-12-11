@@ -206,7 +206,7 @@ Sources of strong oracles:
 
 ### Partition Testing
 
-Divide the input domain into equivalence classes — sets of inputs expected to trigger the same behaviour. Select at least one test per class. Tests within a class are redundant; tests across classes are not.
+Divide the input domain into equivalence classes — sets of inputs expected to trigger the same behaviour. Select at least one test per class (equivalence partitioning, Myers, The Art of Software Testing). Tests within a class are redundant; tests across classes are not.
 
 Required partitions to cover for any input:
 
@@ -273,11 +273,11 @@ Stop and restart from Step 1 (Red) if any of the following are true:
 
 Before marking work complete:
 
-- Every new function or method has at least one test
+- Every behaviour a new function or method is specified to have has a test
 - Every test was observed to fail before the corresponding code was written
 - Every failure was for the expected reason (missing feature, not a defect in the test)
 - All tests pass
-- The test suite covers: normal path, at least one boundary, at least one error path
+- The test suite covers every equivalence class, the boundaries of each class, and every error condition the code can raise
 - Tests use real code for the unit under test; mocks are used only for external or uncontrollable dependencies
 - Each test is independent: it passes in isolation and in any order
 - The test pyramid ratio is maintained: the new tests add to the base, not the top

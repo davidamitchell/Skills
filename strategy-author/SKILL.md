@@ -192,7 +192,7 @@ Explicit non-choices and rejected alternatives. For each, state:
 
 Quantified indicators and timelines. Every strategy output must state an explicit time horizon (e.g., "12-month", "3-year"). Milestones must be dated or sequenced relative to that horizon. Undated milestones are not acceptable.
 
-Include a review cadence: minimum one scheduled review per major time horizon segment (e.g., quarterly for a 12-month strategy). List the specific events that would require an unscheduled review:
+Include a review cadence: schedule reviews at an interval no longer than the time in which the diagnosis or a milestone's evidence could change enough to alter an action, and state that reason. List the specific events that would require an unscheduled review:
 
 - A key assumption in the diagnosis is invalidated
 - A competitor action or market shift materially changes the constraint
