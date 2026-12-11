@@ -44,7 +44,7 @@ theoretical_foundations:
 
 **Input**: Problem description, system context, requirements, existing design, or implementation for review  
 **Output**: Designs, implementations, or architectural decisions grounded in established principles; explicit trade-offs and rationale  
-**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use technical-writer to document the resulting architecture; use strategy-author to translate architectural decisions into strategic options; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
+**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use technical-writer to document the resulting architecture; use assumption-mapping to test load-bearing assumptions before committing to a direction; use strategy-author to translate architectural decisions into strategic options; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
 
 ---
 
@@ -262,7 +262,7 @@ Every non-trivial problem is incompletely understood at the start. Design for re
 ### 5.1 Iterative Problem Understanding
 
 - State explicitly what is known, what is assumed, and what is unknown at the start of each design session.
-- Identify load-bearing assumptions: if an assumption is wrong, the design changes significantly. These require testing before committing to an architectural direction.
+- Identify load-bearing assumptions: if an assumption is wrong, the design changes significantly. These require testing before committing to an architectural direction; use `assumption-mapping` to extract, place and test them.
 - After each iteration, record what changed and why. This produces a decision log that explains the design, not just a solution that implements it.
 
 ### 5.2 Feedback Loops

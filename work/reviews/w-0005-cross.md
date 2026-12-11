@@ -1,0 +1,14 @@
+# W-0005 review: library as a whole (fresh agent, 2026-12-10)
+
+1. backlog-worker asks backlog-manager for changes it cannot make: manager has "No status changes without an explicit command" and no command to return an item to needing_refinement or edit Notes; worker says "return the item to needing refinement through `backlog-manager`, record why in its Notes", "scope the Outcome to exclude it".
+2. Peer review triple-run and colliding descriptions: research §8.4, research-reviewer "Applies ... `peer-reviewer` in sequence", peer-reviewer "alongside `research-reviewer`"; shared description sentence; `SKILL_FILE_MISSING` counted as PASS.
+3. research §8 re-implements companion checklists and has drifted: §8.3 "five checks" vs remove-ai-slop's 15; §8.2 word list differs from speculation-control's.
+4. Citation placement conflicts: citation-discipline "at the end of the sentence"; inline-citation "immediately after the claim ... before terminal punctuation".
+5. Epistemic labels incompatible: speculation-control `Speculation:/Hypothesis:/Opinion:` and "No speculation is allowed unless explicitly requested"; citation-discipline `[fact]/[inference]`; research-reviewer accepts brackets. remove-ai-slop "Be specific about feelings" vs speculation-control "Do not fill gaps with invented detail".
+6. research to research-reviewer section names mismatch ("Research Skill Output", "Findings", "Context" vs "Executive summary... Evidence map... Open questions"); undefined statuses `completed`, `reviewing`.
+7. Review skills grade differently and none returns pass/fail (feedback, code-review, adversarial-review); backlog-worker needs "the review passes".
+8. Dangling references: remove-ai-slop "Style authenticity skill", empty "Order of execution:"; strategic-persuasion "copy-editing or tone adjustment"; research "the project's AGENTS.md § MCP Configuration".
+9. Wrong targets: code-review and swe send decisions to strategy-author; swe "Decision log" and technical-writer "Key design decisions" duplicate adr.
+10. One-way links: research-question to research; nothing references plain-language; feedback and code-review not back to adversarial-review; swe and code-review never mention tdd.
+11. Structure: 8 skills lack `## Failure Modes` (backlog-manager, peer-reviewer, research, research-question, research-reviewer, strategic-persuasion, strategy-author, tdd); mixed heading numbering; strategic-persuasion order; nonstandard frontmatter keys (`theoretical_foundations` x3, `category` x1); multi-sentence descriptions; adversarial-review lacks "Use when"; README index not alphabetical.
+12. Gaps: nothing decomposes strategy or design into backlog items (strategy-author "use before backlog-manager"; backlog-manager "Do not decompose"); backlog-worker learnings record format undefined; no owner of the research-item lifecycle.

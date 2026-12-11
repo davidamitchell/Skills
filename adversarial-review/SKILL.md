@@ -12,6 +12,7 @@ description: Runs a structured adversarial critique process using opposing revie
 
 - Use `feedback` when the goal is developmental critique without deliberate opposition pressure
 - Use `code-review` when the scope is code quality only and a single reviewer perspective is sufficient
+- Use `assumption-mapping` when the question is what must be true for a plan to work, rather than how it fails under attack
 - Use `citation-discipline` and `speculation-control` when the primary risk is unsupported claims rather than reasoning robustness under challenge
 
 ---
