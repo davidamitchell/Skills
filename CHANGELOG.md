@@ -14,6 +14,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `backlog-worker/SKILL.md` — new skill for autonomous execution of backlog items; selects the next ready item, decomposes it into atomic actions, executes each action using the appropriate sub-skill (swe, tdd, research, code-review, technical-writer, feedback), reviews the output, records learnings as append-only entries, and advances the item to done; includes an ambiguity gate that returns vague items to needing_refinement rather than executing them, and a blocker protocol that stops and records rather than fabricating progress
 
 ### Changed
+- `swe/SKILL.md` (W-0023): principle checks scale with scope and irreversibility; done needs a named observation and confirmer, else "merged, unconfirmed"
+- `tdd/SKILL.md` (W-0024): suite speed tied to running after every change; "partner" is the user; timing claims without basis removed
 - `adr/SKILL.md` (W-0021): one code per alternative; no example repository paths; a `Proposed` ADR is distinguished from an open question
 - `code-review/SKILL.md` (W-0022): language-neutral catch-clause wording; every dimension is checked but depth follows risk; dependency safety is checked against the ecosystem's advisory database
 - `technical-writer/SKILL.md` (W-0020): instructions that cannot be run are marked unverified with their expected output; runbook commands state their expected output first; the conversational exclusion says what to do instead

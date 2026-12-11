@@ -465,9 +465,9 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ## W-0023
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -480,12 +480,15 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 ### Notes
 
 ---
+2026-12-12: Depth scaled as 6.2 does; done needs a named observation and confirmer, else "merged, unconfirmed"; Composability gained tdd and adr in W-0011; 5.2 unchanged as the review advised. Self-reviewed: each edit traced to one finding.
+
+---
 
 ## W-0024
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -496,6 +499,9 @@ Each finding for `tdd` in work/reviews/w-0005-engineering.md is fixed or rejecte
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+---
+2026-12-12: Failure Modes added in W-0012; speed tied to run frequency; "partner" is the user; the per-function test rule replaced by per-behaviour tests in W-0014. Self-reviewed: each edit traced to one finding.
 
 ---
 

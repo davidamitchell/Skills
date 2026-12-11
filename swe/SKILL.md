@@ -59,7 +59,7 @@ Produce software designs and implementations that are maintainable, correct, and
 
 ## 1. SOLID Principles
 
-Apply all five principles to every design. Surface violations explicitly rather than silently working around them.
+Check every design against all five principles, with depth proportional to its scope and irreversibility (as in 6.2). Surface violations explicitly rather than silently working around them.
 
 ### 1.1 Single Responsibility Principle (SRP)
 
@@ -278,7 +278,7 @@ Every non-trivial problem is incompletely understood at the start. Design for re
 
 - After each significant implementation, evaluate: what did the design get wrong, and why?
 - Prefer small, reversible changes over large irreversible ones. Large irreversible changes require proportionally stronger evidence.
-- Define "done" in terms of observed outcomes, not completed tasks. A feature is done when its intended effect is confirmed in production, not when code is merged.
+- Define "done" in terms of observed outcomes, not completed tasks. A feature is done when its intended effect is observed, by a named observation and a named person or check that confirms it. Until then, report it as "merged, unconfirmed", not as done.
 
 ---
 

@@ -9,7 +9,7 @@ description: Guides implementation of any feature or fix using test-driven devel
 
 ## When Not to Use
 
-- When the work is a throwaway spike or prototype that will be deleted before merging — confirm with your partner before treating any code as throwaway
+- When the work is a throwaway spike or prototype that will be deleted before merging — confirm with the user before treating any code as throwaway
 - When writing configuration, migrations, or generated code that has no testable logic of its own — generated code that contains conditional logic is not exempt
 - When the existing codebase has no test infrastructure at all and establishing it is out of scope — in that case, stop and flag the gap rather than silently skipping tests
 
@@ -157,7 +157,7 @@ Structure the test suite as a pyramid: many fast, focused unit tests at the base
 ### Unit Tests (base — majority)
 
 - Test a single unit of logic in isolation
-- Run in milliseconds; the full suite must run in seconds
+- Run fast enough that the whole unit suite can run after every change without breaking the Red-Green-Refactor rhythm
 - Cover the normal path, all boundary conditions, and all error paths
 - Do not cross process, network, or filesystem boundaries unless the boundary is the unit under test
 
@@ -247,7 +247,7 @@ Two tests that test the same behaviour under the same conditions are redundant. 
 
 | Rationalization | Response |
 |---|---|
-| "Too simple to test" | Simple code breaks. The test takes less than a minute. |
+| "Too simple to test" | Simple code breaks, and a test for simple code is quick to write. |
 | "I'll write tests after" | Tests written after pass immediately. A passing test that was never red proves nothing. |
 | "I already manually tested it" | Manual testing is ad-hoc, unrepeatable, and leaves no record. It is not equivalent to an automated test. |
 | "Tests after achieve the same goals" | Tests-after answer "what does this do?" Tests-first answer "what should this do?" They are not the same question. |
