@@ -74,7 +74,6 @@ Check the §6 sections (`research` §6 Item Template) for:
 - Overconfident language ("clearly", "obviously", "undeniably") unsupported by evidence
 - Evidentiary gaps filled with invented or assumed detail presented as fact
 
-
 ---
 
 ## Step 3 — Remove AI Slop
@@ -123,3 +122,16 @@ Rules:
 - `OVERALL: PASS` only if all four skills passed; otherwise `OVERALL: FAIL`
 - If a companion skill cannot be loaded, write `CANNOT_AUDIT` as its result and set `OVERALL: FAIL`; an unaudited item is not a passing item
 - If the item is a stub (Key Findings not yet populated), write `ITEM_INCOMPLETE` and do not audit
+
+---
+
+## Failure Modes
+
+- Auditing a stub item instead of reporting `ITEM_INCOMPLETE`
+- Editing, rewriting, or committing the item instead of reporting violations
+- Skipping a companion skill, or applying it more than once, instead of running each exactly once
+- Adding checks of its own to the peer-reviewer step instead of copying its three results
+- Flagging required template structure (section headers, numbered sections, Evidence Map table) as AI slop
+- Holding the Context section to the full §6 standard, including flagging framing assumptions and working hypotheses
+- Reporting a companion skill's result as PASS when it could not be loaded, instead of `CANNOT_AUDIT` with `OVERALL: FAIL`
+- Flagging a "TBD" or stub section as a citation violation

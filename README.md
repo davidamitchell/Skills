@@ -20,20 +20,20 @@ a specific task to a high standard. Skills are format-compatible with the
 | [inline-citation](inline-citation/SKILL.md) | Formats hyperlinked inline citations as Author (Year) anchors placed immediately after the claim they support; covers placement, author naming, year, multiple citations, link requirements, and anti-patterns for web-published content |
 | [peer-reviewer](peer-reviewer/SKILL.md) | Checks a research item's reasoning only (logical coherence, alternative explanations, cross-item integration); research-reviewer runs it in the full gate; audit-only |
 | [plain-language](plain-language/SKILL.md) | Rewrites complex or technical text so a non-expert reader can understand it without losing accuracy or completeness |
+| [remote-client-etiquette](remote-client-etiquette/SKILL.md) | Governs client behaviour toward services you do not own, from assessing a service to reviewing the client; obeys status codes, Retry-After, rate-limit headers, and robots.txt before bounded backoff; applies the robustness principle fail-safe |
+| [remove-ai-slop](remove-ai-slop/SKILL.md) | Eliminates AI detection signals from text — statistical, structural, and alignment artifacts |
 | [research](research/SKILL.md) | Rigorous, evidence-driven research using recursive decomposition and verification loops |
 | [research-question](research-question/SKILL.md) | Validates and scopes a research question before investigation begins; checks specificity, answerability, scope, motivation, and decomposability |
 | [research-reviewer](research-reviewer/SKILL.md) | Final gate for a research item: runs citation-discipline, speculation-control, remove-ai-slop and peer-reviewer once each for one OVERALL verdict; audit-only |
-| [speculation-control](speculation-control/SKILL.md) | Enforces strict separation between evidence-based statements and speculative, interpretive, or subjective content |
-| [strategy-author](strategy-author/SKILL.md) | High-rigour strategy documents grounded in Rumelt and Porter frameworks |
-| [remote-client-etiquette](remote-client-etiquette/SKILL.md) | Governs client behaviour toward services you do not own, from assessing a service to reviewing the client; obeys status codes, Retry-After, rate-limit headers, and robots.txt before bounded backoff; applies the robustness principle fail-safe |
-| [remove-ai-slop](remove-ai-slop/SKILL.md) | Eliminates AI detection signals from text — statistical, structural, and alignment artifacts |
-| [strategic-persuasion](strategic-persuasion/SKILL.md) | Cognitive rhetoric and audience-targeted persuasive content construction |
-| [technical-writer](technical-writer/SKILL.md) | Clear, accurate technical documentation for developers, operators, or end users; covers READMEs, API references, guides, runbooks, and architecture docs |
 | [skill-author](skill-author/SKILL.md) | Authors a new SKILL.md file; scans existing skills for duplication and interoperability before drafting, then audits related skills for cross-references after drafting |
+| [speculation-control](speculation-control/SKILL.md) | Enforces strict separation between evidence-based statements and speculative, interpretive, or subjective content |
+| [strategic-persuasion](strategic-persuasion/SKILL.md) | Cognitive rhetoric and audience-targeted persuasive content construction |
+| [strategy-author](strategy-author/SKILL.md) | High-rigour strategy documents grounded in Rumelt and Porter frameworks |
 | [swe](swe/SKILL.md) | Software engineering grounded in SOLID principles, Fielding's REST constraints, Gang of Four design patterns, and Enterprise Integration Patterns; emphasises planning, design, and iterative improvement |
 | [system-design](system-design/SKILL.md) | Divides an organisation, process, service or policy into parts, owners, contracts and information after judging whether the problem is ordered enough to design; SOLID carried beyond code with stated mappings |
 | [system-model](system-model/SKILL.md) | Models the stocks, flows, feedback loops, delays and information flows behind a recurring or counter-intuitive outcome, ranks leverage points, and predicts an intervention's delayed and second-order effects |
 | [tdd](tdd/SKILL.md) | Test-driven development using Red-Green-Refactor; enforces test-first discipline, testing pyramid balance, and systematic test design principles for any feature, fix, or behaviour change |
+| [technical-writer](technical-writer/SKILL.md) | Clear, accurate technical documentation for developers, operators, or end users; covers READMEs, API references, guides, runbooks, and architecture docs |
 
 ## Using a skill
 
@@ -166,7 +166,7 @@ Use this to evaluate a skill before adding it or after making changes.
 **Frontmatter**
 - [ ] `name` matches the directory name
 - [ ] `version` is present
-- [ ] `description` is a single, precise sentence naming the task and when to trigger the skill — vague descriptions cause spurious auto-invocation in tools that support automatic skill selection
+- [ ] `description` names the task and the trigger condition — vague descriptions cause spurious auto-invocation in tools that support automatic skill selection
 
 **Sections** (all must be present)
 - [ ] `## When Not to Use` — excludes clearly inappropriate contexts; at least two concrete exclusions

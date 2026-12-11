@@ -153,7 +153,7 @@ Report findings with: location, problem, consequence, and specific recommended c
 
 ---
 
-## 5. Failure Modes
+## Failure Modes
 
 - Writing for the author's satisfaction rather than the reader's task
 - Over-structuring: applying headers, bullets, and tables where prose serves better

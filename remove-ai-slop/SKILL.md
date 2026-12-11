@@ -369,17 +369,6 @@ Answer briefly with any remaining tells. Then revise to address them.
 
 ---
 
-## Failure Modes
-
-- Replacing one pattern with another AI pattern
-- Meaning drift from over-editing
-- Artificial awkwardness from forced variation
-- Clean but soulless output with no personality
-- Significant inflation removed but specificity not added
-- Passive voice removed but no actor named
-
----
-
 ## Integration
 
 Works in sequence with:
@@ -389,3 +378,14 @@ Works in sequence with:
 3. `speculation-control`: apply alongside this skill when factual rigour and epistemic labelling are also required; this skill removes surface patterns, speculation-control enforces evidentiary discipline
 
 Order of execution: research, draft, this skill, then any review (`feedback` or `research-reviewer`).
+
+---
+
+## Failure Modes
+
+- Replacing one pattern with another AI pattern
+- Meaning drift from over-editing
+- Artificial awkwardness from forced variation
+- Clean but soulless output with no personality
+- Significant inflation removed but specificity not added
+- Passive voice removed but no actor named

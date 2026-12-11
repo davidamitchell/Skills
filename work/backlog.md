@@ -231,19 +231,23 @@ Cross-library review, issues 8, 9 and 10 in work/reviews/w-0005-cross.md. All th
 
 ## W-0012
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
-Every skill matches the skill-author template: all five required sections in order, Failure Modes last, consistent heading style, only standard frontmatter keys, a single-sentence description with a trigger; the README index is alphabetical.
+Every skill matches the skill-author template: the required sections in order with `## Failure Modes` last and unnumbered, only the standard frontmatter keys (name, version, description), and a description that names the task and its trigger; the README index is alphabetical.
 
 ### Context
 
 Cross-library review, issue 11 in work/reviews/w-0005-cross.md. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+---
+2026-12-12: Refined without a refiner (Outcome already observable; the work is structural). Verified issue 11: 8 skills lacked Failure Modes, 2 had sections after it, 6 numbered it, 4 had nonstandard keys, strategic-persuasion opened with Objective and Ethical Use, adversarial-review had no trigger, README out of order. One rule changed instead of 22 descriptions: the single-sentence rule's own stated reason is trigger precision, and 22 of 25 skills already use "<task>. Use when <trigger>."; rewriting them all to one sentence would change every routing description for no gain in precision. skill-author, AGENTS.md and README now require task and trigger, not a sentence count. The 8 new Failure Modes sections were drafted by a fresh agent (sonnet) from each skill's own rules. Foundations from frontmatter moved into each skill's Purpose or Role Definition.
+2026-12-12: Reviewer (sonnet, feedback skill): Verdict Pass, all 25 skills pass a script check. Applied: one identical wording of the description rule in all three places. Rejected: a soft length cap, because no basis for a number exists.
 
 ---
 

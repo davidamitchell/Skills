@@ -2,17 +2,6 @@
 name: remote-client-etiquette
 version: "1.2"
 description: Governs how software behaves as a client of a service it does not own — HTTP APIs, scraped sites, webhooks, third-party SDKs — by obeying server signals (status codes, Retry-After, rate-limit headers, robots.txt) before falling back to bounded backoff. Use when assessing an external service before building against it, or when writing, designing, or reviewing any code that calls an external service or crawls a site.
-theoretical_foundations:
-  - "IETF – RFC 9110 (HTTP Semantics): Retry-After, idempotent methods, conditional requests, User-Agent"
-  - "IETF – RFC 6585 (429 Too Many Requests)"
-  - "IETF – RFC 9309 (Robots Exclusion Protocol)"
-  - "IETF – RFC 9111 (HTTP Caching)"
-  - "IETF – Internet-Draft draft-ietf-httpapi-ratelimit-headers (RateLimit, RateLimit-Policy)"
-  - "IETF – RFC 9413 (Maintaining Robust Protocols): critique of the robustness principle"
-  - "Jon Postel – the robustness principle (RFC 793)"
-  - "Amazon Builders' Library – Timeouts, retries, and backoff with jitter"
-  - "Google SRE Book – Handling Overload; Addressing Cascading Failures (retry budgets)"
-  - "Michael Nygard – Release It! (circuit breaker)"
 ---
 
 # Skill: Remote Client Etiquette
@@ -51,6 +40,19 @@ Output style: state decisions as rules with the reason; name each header or stat
 ## Purpose
 
 A remote service states how much load it accepts through status codes, response headers, robots.txt, and published documentation. A client that uses a fixed delay or blind retries ignores that statement, and the result is bans, retry storms, or wasted time. Apply the same rules in every project, defined once, and consume them through a single outbound-call component.
+
+**Foundations**:
+
+- IETF – RFC 9110 (HTTP Semantics): Retry-After, idempotent methods, conditional requests, User-Agent
+- IETF – RFC 6585 (429 Too Many Requests)
+- IETF – RFC 9309 (Robots Exclusion Protocol)
+- IETF – RFC 9111 (HTTP Caching)
+- IETF – Internet-Draft draft-ietf-httpapi-ratelimit-headers (RateLimit, RateLimit-Policy)
+- IETF – RFC 9413 (Maintaining Robust Protocols): critique of the robustness principle
+- Jon Postel – the robustness principle (RFC 793)
+- Amazon Builders' Library – Timeouts, retries, and backoff with jitter
+- Google SRE Book – Handling Overload; Addressing Cascading Failures (retry budgets)
+- Michael Nygard – Release It! (circuit breaker)
 
 ---
 
@@ -169,7 +171,7 @@ A missing documented rate is not a gap when the service sends signals. When it s
 
 ---
 
-## 7. Failure Modes
+## Failure Modes
 
 - Using a fixed delay and ignoring `Retry-After` or rate-limit headers
 - Reporting a missing documented rate as a gap when the server sends signals, or ignoring a documented quota that decides whether the job fits

@@ -1,6 +1,6 @@
 ---
 name: tdd
-version: "1.0"
+version: "1.1"
 description: Guides implementation of any feature or fix using test-driven development;
   use when writing new production code, fixing bugs, or changing existing behaviour.
 ---
@@ -283,3 +283,17 @@ Before marking work complete:
 - The test pyramid ratio is maintained: the new tests add to the base, not the top
 
 Cannot check all boxes? Return to the first unchecked item and resolve it.
+
+---
+
+## Failure Modes
+
+- Writing production code before a failing test exists, or keeping it as "reference"
+- Skipping VERIFY RED, so the failure message or cause is never checked
+- Treating a test that errors, skips, or passes immediately as a valid failing test
+- Writing a test with no oracle stated in advance, or one derived from reading the implementation
+- Adding features beyond what the current test requires during GREEN
+- Weakening or modifying a test to make it pass or to hide a design problem
+- Accepting a listed rationalization ("too simple to test", "I'll write tests after") instead of restarting from RED
+- Letting new tests add to the top of the pyramid while lower levels lack coverage
+- Running only the new test, not the full suite, at VERIFY GREEN or after a refactoring change

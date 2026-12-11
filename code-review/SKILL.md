@@ -147,7 +147,7 @@ Before finalising, verify:
 
 ---
 
-## 5. Failure Modes
+## Failure Modes
 
 - Flagging style preferences as correctness issues
 - Assigning `Critical` severity to findings without demonstrating a concrete failure path

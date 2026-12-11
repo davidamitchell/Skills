@@ -101,3 +101,16 @@ Rules:
 - Each violation on its own line, indented two spaces, prefixed `VIOLATION: `
 - `OVERALL: PASS` only if all three checks passed; otherwise `OVERALL: FAIL`
 - If the item is a stub (Key Findings not yet populated), write `ITEM_INCOMPLETE` and do not audit
+
+---
+
+## Failure Modes
+
+- Auditing a stub item instead of reporting `ITEM_INCOMPLETE`
+- Editing, rewriting, or committing the item instead of reporting violations
+- Passing a High confidence finding that cites fewer than two independent sources
+- Flagging a conclusion that is already labelled as inference, hypothesis, or speculation
+- Passing a single explanation for a contested phenomenon because the item never mentions alternatives
+- Passing an alternative explanation that is listed but dismissed without reasoning or never engaged with
+- Flagging a missing cross-reference where no related completed item exists or the connection is peripheral
+- Adding checks beyond the three defined, or reporting `OVERALL: PASS` while any check has a violation

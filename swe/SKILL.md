@@ -6,11 +6,6 @@ description: Applies SOLID principles, Fielding's REST architectural constraints
   well-designed, maintainable software. Use when designing software systems, implementing
   code features, making software architecture decisions, or reviewing a code design for principle
   adherence; not for organisations, processes or policy (use system-design).
-theoretical_foundations:
-  - "Robert C. Martin – SOLID principles"
-  - "Roy T. Fielding – Architectural Styles and the Design of Network-based Software Architectures (dissertation, 2000)"
-  - "Gamma, Helm, Johnson, Vlissides – Design Patterns: Elements of Reusable Object-Oriented Software"
-  - "Gregor Hohpe, Bobby Woolf – Enterprise Integration Patterns"
 ---
 
 # Skill: Software Engineering
@@ -52,6 +47,13 @@ theoretical_foundations:
 ## Purpose
 
 Produce software designs and implementations that are maintainable, correct, and built on proven foundations. Every design decision must be traceable to a principle, pattern, or constraint — not to convention alone or familiarity with a single approach.
+
+**Foundations**:
+
+- Robert C. Martin – SOLID principles
+- Roy T. Fielding – Architectural Styles and the Design of Network-based Software Architectures (dissertation, 2000)
+- Gamma, Helm, Johnson, Vlissides – Design Patterns: Elements of Reusable Object-Oriented Software
+- Gregor Hohpe, Bobby Woolf – Enterprise Integration Patterns
 
 ---
 
@@ -315,7 +317,7 @@ Before proceeding to implementation, verify:
 
 ---
 
-## 7. Failure Modes
+## Failure Modes
 
 - Applying SOLID principles as naming conventions rather than as design constraints that shape dependency structure
 - Calling an HTTP JSON API "REST" without implementing the Uniform Interface constraints — particularly the absence of HATEOAS, which couples clients to server URI conventions

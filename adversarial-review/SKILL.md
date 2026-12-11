@@ -3,7 +3,8 @@ name: adversarial-review
 version: "1.1"
 description: Runs a structured adversarial critique process using opposing reviewer roles
   and synthesis to expose hidden risks, weak reasoning, and blind spots in code,
-  plans, documents, strategies, or agent outputs.
+  plans, documents, strategies, or agent outputs. Use when an error would be costly
+  or hard to undo and a single reviewer could share the author's blind spots.
 ---
 
 # Skill: Adversarial Review
@@ -49,6 +50,8 @@ Adversarial review uses structured opposition to improve reliability. Instead of
 
 In practice, teams use adversarial review to break self-review monocultures. The method raises issues standard reviews often miss: latent security exposures, brittle assumptions, edge-case failures, optimistic planning bias, and architectural fragility hidden by surface-level correctness.
 
+---
+
 ## Core Principles
 
 ### Productive Opposition
@@ -71,6 +74,8 @@ Mix reviewer priors, heuristics, and framing styles. Reduce shared blind spots b
 
 Introduce an integrating role that resolves disagreements, records uncertainty, and produces a decision-ready verdict. Preserve minority concerns when unresolved risk remains material.
 
+---
+
 ## Key Mechanisms
 
 Adversarial review commonly starts with independent pass generation. Each reviewer inspects the same artifact from a different attack angle before seeing others' conclusions. This preserves first-order signal and avoids groupthink.
@@ -81,6 +86,8 @@ Pre-mortem framing is a frequent accelerator: ask each reviewer to explain how t
 
 Verdict synthesis typically classifies outcomes into converged defects, contested risks, and accepted trade-offs. Strong syntheses do not erase disagreement; they convert disagreement into actionable decisions with confidence and residual-risk labels.
 
+---
+
 ## When to Use It
 
 Use adversarial review when error cost is asymmetric and downstream correction is expensive: security-sensitive code, architecture commitments, policy documents, launch strategies, and autonomous agent outputs that will trigger real actions.
@@ -88,6 +95,8 @@ Use adversarial review when error cost is asymmetric and downstream correction i
 Use it selectively for low-stakes work where review latency matters more than maximal rigor. The method adds coordination overhead and can over-index on worst-case reasoning if scope and stopping criteria are unclear.
 
 Pair it with complementary patterns when needed: evidence checks (`research-reviewer`, `citation-discipline`), prose refinement (`technical-writer`), and execution-oriented critique (`code-review`).
+
+---
 
 ## Example Usage / Prompts
 
@@ -106,6 +115,8 @@ Pair it with complementary patterns when needed: evidence checks (`research-revi
 ### Agent Output Prompt
 
 "Adversarially review this autonomous agent output before execution. Use separate critics for correctness, safety, and strategic alignment. Force rebuttal on every high-impact claim and return a go/no-go verdict with required revisions."
+
+---
 
 ## Expected Outcomes and Benefits
 

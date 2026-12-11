@@ -1,6 +1,6 @@
 ---
 name: plain-language
-version: "1.0"
+version: "1.1"
 description: Rewrites complex, technical, or dense text so that a non-expert reader
   can understand it without losing accuracy or completeness. Use when asked to simplify
   content, make text more accessible, or adapt specialist material for a general
@@ -120,7 +120,7 @@ After rewriting, check each paragraph against:
 
 ---
 
-## 5. Failure Modes
+## Failure Modes
 
 - Oversimplifying by removing necessary qualifications or conditions
 - Replacing precise technical terms with vague everyday words that lose accuracy

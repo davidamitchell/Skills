@@ -1,6 +1,6 @@
 ---
 name: skill-author
-version: "1.0"
+version: "1.1"
 description: Authors a new SKILL.md file from scratch; scans the existing skill library
   for related skills before drafting to prevent duplication and ensure interoperability,
   then audits those related skills after drafting to add any required cross-references.
@@ -66,13 +66,13 @@ Author the `SKILL.md` file using the required structure below. Every section mus
 ---
 name: <skill-name>
 version: "1.0"
-description: <single precise sentence: what the skill does and when to trigger it>
+description: <what the skill does and when to trigger it, e.g. "... Use when ...">
 ---
 ```
 
 - `name` must match the directory name exactly
 - `version` starts at `"1.0"` for new skills
-- `description` must be a single sentence naming the task and the trigger condition; vague descriptions cause spurious auto-invocation in tools that support automatic skill selection
+- `description` names the task and the trigger condition (for example "Use when ..."); vague descriptions cause spurious auto-invocation in tools that support automatic skill selection
 
 ### Required Sections
 
@@ -117,7 +117,7 @@ Run every item before marking the draft complete. Do not proceed to Step 4 until
 **Frontmatter**
 - [ ] `name` matches the directory name
 - [ ] `version` is present
-- [ ] `description` is a single, precise sentence naming the task and when to trigger the skill
+- [ ] `description` names the task and the trigger condition
 
 **Sections** (all must be present)
 - [ ] `## When Not to Use` — at least two concrete exclusions

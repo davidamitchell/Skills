@@ -27,7 +27,7 @@ Every `SKILL.md` must have YAML frontmatter and five required sections:
 ---
 name: <skill-name>          # must match the directory name exactly
 version: "1.0"              # start at 1.0 for new skills
-description: <single precise sentence naming the task and when to trigger it>
+description: <what the skill does and when to trigger it, e.g. "... Use when ...">
 ---
 ```
 

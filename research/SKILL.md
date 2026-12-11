@@ -265,6 +265,8 @@ Stop only when:
 - Every acronym and initialism is expanded on first use
 - Every non-self-evident domain term is linked to an authoritative definition
 
+---
+
 ## 8. Output Finalisation
 
 Before putting the item under review, run each companion skill's own checklist on the §6 sections. Do not copy or restate those checklists here; the companion skill is the only source of its checks.
@@ -274,3 +276,18 @@ Before putting the item under review, run each companion skill's own checklist o
 3. `remove-ai-slop`: its pre-commit checklist
 
 Fix every failure before continuing. Do not run `peer-reviewer` here: `research-reviewer` runs it once, as part of the final gate.
+
+---
+
+## Failure Modes
+
+- Starting investigation without confirming the question, constraints, output format, and constraint mode
+- Marking a source `[x]` that was not actually read, or citing an unconsulted source as evidence
+- Listing a source with no URL or DOI link
+- Treating a tertiary source as the sole basis for a claim
+- Resolving a conflict between primary sources silently instead of reporting both and stating which is adopted and why
+- Giving one aggregate confidence rating instead of labelling each key finding independently
+- Embedding assumptions or causal leaps in factual prose without an epistemic label
+- Writing an executive summary that describes the report's structure instead of stating the core finding
+- Lowering rigour under a bounded or rapid mode without stating the downgrade
+- Running `peer-reviewer` during finalisation instead of leaving it to `research-reviewer`

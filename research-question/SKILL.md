@@ -1,6 +1,6 @@
 ---
 name: research-question
-version: "1.0"
+version: "1.1"
 description: Validates and scopes a research question before investigation begins. Use when formulating a new research item, reviewing a drafted question for quality, or checking whether a question is ready to hand to the research skill.
 ---
 
@@ -112,3 +112,17 @@ Approach:
 Readiness: READY | NEEDS REVISION
 [If NEEDS REVISION: list each failing test and fix instruction]
 ```
+
+---
+
+## Failure Modes
+
+- Issuing READY for a question that fails any of the five quality tests
+- Leaving a vague topic statement such as "Investigate X" unrewritten
+- Accepting a question with no stated decision or problem it informs
+- Omitting out-of-scope boundaries, so the question would expand without limit
+- Passing a monolithic question with fewer than two atomic sub-questions
+- Leaving leaf sub-questions that fail the Specific or Answerable test
+- Hiding a dependency between sub-questions instead of stating it
+- Starting investigation instead of handing the validated question to `research`
+- Issuing NEEDS REVISION without a concrete fix instruction for each failing test

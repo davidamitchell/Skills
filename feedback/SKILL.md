@@ -164,7 +164,7 @@ Before finalising, verify:
 
 ---
 
-## 6. Failure Modes
+## Failure Modes
 
 - Generating generic encouragement that dilutes the signal of genuine findings
 - Flagging stylistic preferences as structural failures

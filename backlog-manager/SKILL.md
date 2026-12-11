@@ -266,3 +266,16 @@ On session start:
    - Valid statuses
    - Each item contains an Outcome section
 3. Report only if inconsistencies exist
+
+---
+
+## Failure Modes
+
+- Creating a second backlog beside an existing one, or creating the file before the location is confirmed
+- Relying on remembered backlog contents instead of reading the file fresh at session start
+- Marking an item `ready` when its Outcome describes tasks or implementation steps rather than an observable result
+- Changing an item's status without an explicit command
+- Reordering, deleting, or reusing the ID of an existing item
+- Decomposing an added item or inferring scope beyond the supplied text
+- Adding commentary to `List` or `Next` output, or volunteering a prioritisation opinion
+- Rewriting an Outcome during a command other than `Refine`
