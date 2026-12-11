@@ -190,9 +190,9 @@ Cross-library review, issue 7 in work/reviews/w-0005-cross.md. Findings come fro
 
 ## W-0010
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 
 ### Outcome
 
@@ -203,6 +203,7 @@ citation-discipline defers citation placement to the chosen style skill, so it a
 Cross-library review, issue 4 in work/reviews/w-0005-cross.md. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+2026-12-11: Done without a refiner (Outcome already observable; one rule to change). citation-discipline 1.1 defers placement to the chosen style and keeps end-of-sentence only as the default when none is chosen. Self-reviewed: one paragraph, conflict checked by reading both Placement sections.
 
 ---
 

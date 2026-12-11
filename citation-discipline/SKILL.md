@@ -68,7 +68,8 @@ consistently, and integrated into prose without disrupting clarity or flow.
 
 ### Citation Placement
 
-- Place citations at the end of the sentence containing the claim.
+- Follow the placement rule of the citation style in use; when `inline-citation` applies, its Placement section governs.
+- When no style is chosen, place each citation at the end of the sentence containing the claim.
 - If a sentence contains multiple claims, support each individually or split the sentence.
 
 ### Flow
