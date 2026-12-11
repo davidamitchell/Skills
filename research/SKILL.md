@@ -171,7 +171,7 @@ Never mark a source `[x]` unless it was actually read and its claim explicitly e
 
 For every claim:
 
-- Separate **facts**, **inferences**, and **assumptions**.
+- Separate **facts**, **inferences**, and **assumptions**, labelled with the set in `speculation-control` (Epistemic Labels).
 - Make assumptions explicit and justified.
 - Quantify uncertainty using ranges or confidence levels.
 - Avoid narrative glue, causal leaps, or unsupported generalisations.

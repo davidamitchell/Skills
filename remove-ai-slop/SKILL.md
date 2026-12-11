@@ -1,6 +1,6 @@
 ---
 name: remove-ai-slop
-version: "2.0"
+version: "2.1"
 description: Removes generic, formulaic patterns from AI-generated text to produce
   more natural, authentic prose. Targets predictable phrases, structural uniformity,
   false agency, alignment artifacts, and lexical monotony. Use when AI-drafted
@@ -311,13 +311,13 @@ Signs of soulless writing even after slop removal:
 - No acknowledgment of uncertainty or mixed feelings
 - Reads like a press release
 
-How to add voice:
+How to add voice (in factual or research writing, voice comes from rhythm and specificity only; opinions and feelings follow the labels and request rule in `speculation-control`):
 
-- Have opinions. React to facts, not just report them.
+- Where opinion is invited, have opinions and label them. React to facts, not just report them.
 - Vary rhythm. Short punchy sentences. Then longer ones that take their time.
 - Acknowledge complexity. "This is impressive but also kind of unsettling" beats "This is impressive."
 - Use "I" when it fits. First person is honest, not unprofessional.
-- Be specific about feelings. Not "this is concerning" but "there's something unsettling about agents churning away at 3am while nobody's watching."
+- Where feelings are invited, be specific about them. Not "this is concerning" but "there's something unsettling about agents churning away at 3am while nobody's watching." Never invent detail to make a feeling specific.
 
 ---
 

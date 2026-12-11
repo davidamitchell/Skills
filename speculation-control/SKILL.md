@@ -1,6 +1,6 @@
 ---
 name: speculation-control
-version: "1.0"
+version: "1.1"
 description: Enforces strict separation between evidence-based statements and
   speculative, interpretive, or subjective content. All non-factual content must
   be explicitly labeled and grounded in known information. Use when producing
@@ -26,7 +26,7 @@ description: Enforces strict separation between evidence-based statements and
 
 **Output style**:
 
-- Prefix non-factual content with `Speculation:`, `Hypothesis:`, or `Opinion:` as appropriate
+- Label every non-factual statement with one label from Epistemic Labels below
 - Flag any gap in evidence explicitly — do not fill gaps silently
 - Do not mix labeled and unlabeled content within the same sentence
 
@@ -48,10 +48,31 @@ interpretive or subjective material.
 
 ---
 
+## Epistemic Labels
+
+This is the one label set for the library; other skills point here and define none of their own.
+
+| Label | Use when | Needs a request |
+|---|---|---|
+| `[fact]` | A cited, independently verifiable source directly supports the claim (boundary rule in `citation-discipline`) | No |
+| `[inference]` | The claim is reasoned from cited evidence but goes beyond what the source states, including any causal claim no primary source asserts | No |
+| `[assumption]` | The claim is taken as given without evidence because the argument needs it; state why it is reasonable | No |
+| `Hypothesis:` | The claim is proposed for testing; state what would confirm or refute it | No |
+| `Speculation:` | The claim goes beyond what the evidence supports and names no test | Yes |
+| `Opinion:` | The statement is a judgement of value or preference | Yes |
+
+Labelled inference, assumption and hypothesis are the normal tools of analysis and need no request. Unlabelled, each is a failure.
+
+- **Request**: the user's ask, or the question the work answers, explicitly invites speculation or opinion. Record where it does.
+- **Exemption**: a framing section written before the investigation (such as a research item's Context) may hold unlabelled working assumptions and hypotheses where the reviewing skill states the exemption.
+- **Confidence ratings** (such as High, Medium, Low on a finding) grade the strength of a claim; they are not labels and do not replace one.
+
+---
+
 ## Core Principles
 
-1. No speculation is allowed unless explicitly requested and clearly labeled.
-2. No opinion is allowed unless explicitly requested and clearly labeled.
+1. No speculation is allowed unless explicitly requested and labeled `Speculation:`.
+2. No opinion is allowed unless explicitly requested and labeled `Opinion:`.
 3. Interpretive statements must be grounded in evidence and framed as interpretations, not facts.
 4. Subjective language must not be used to mask uncertainty.
 
@@ -62,7 +83,7 @@ interpretive or subjective material.
 ### Speculation
 
 - Speculation may only occur when the user explicitly requests it.
-- All speculative statements must be prefixed: `Speculation:` or `Hypothesis:`.
+- All speculative statements must be prefixed `Speculation:`. A claim with a stated test is a `Hypothesis:` and needs no request.
 - Speculation must follow logically from known information — not be invented.
 
 ### Opinion

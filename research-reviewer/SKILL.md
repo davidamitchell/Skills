@@ -61,7 +61,7 @@ Check the §6 sections (`research` §6 Item Template) for:
 
 Do not flag stubs or "TBD" sections — an incomplete section is not a citation violation.
 
-The labels `[inference]` and `[assumption]` are the accepted convention for epistemic labelling in research items — treat them as compliant with citation discipline for the purpose of distinguishing verified facts from inferences.
+Judge labels against the set in `speculation-control` (Epistemic Labels).
 
 ---
 
@@ -69,12 +69,11 @@ The labels `[inference]` and `[assumption]` are the accepted convention for epis
 
 Check the §6 sections (`research` §6 Item Template) for:
 
-- Speculative statements that are not prefixed with `Speculation:` or `Hypothesis:`, or not labelled `[inference]` or `[assumption]`
-- Opinions or subjective judgments that are not labelled `Opinion:`
+- Statements that carry no label, or the wrong label, from the set in `speculation-control` (Epistemic Labels)
+- `Speculation:` or `Opinion:` where the item's question did not invite them
 - Overconfident language ("clearly", "obviously", "undeniably") unsupported by evidence
 - Evidentiary gaps filled with invented or assumed detail presented as fact
 
-The labels `[inference]` and `[assumption]` in the §6 sections are the accepted convention — treat them as compliant.
 
 ---
 

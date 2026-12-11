@@ -148,19 +148,22 @@ Cross-library review, issues 2, 3, 6 and 12 in work/reviews/w-0005-cross.md; res
 
 ## W-0008
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 
 ### Outcome
 
-speculation-control defines the one set of epistemic labels, with a trigger for each, that permits labelled inference by default; citation-discipline, research, research-reviewer and remove-ai-slop point to it and contain no conflicting rule.
+speculation-control alone defines the label set `[fact]`, `[inference]`, `[assumption]`, `Hypothesis:`, `Speculation:`, `Opinion:`, with a trigger for each and which need a request, and states that labelled inference needs no request; citation-discipline, research, research-reviewer and remove-ai-slop point to it and contain no conflicting rule.
 
 ### Context
 
 Cross-library review, issue 5 in work/reviews/w-0005-cross.md. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+2026-12-11: Refined by a fresh agent; open question was whether to retire `Speculation:` and `Hypothesis:`. Kept both: the Research repo uses `Hypothesis:` 27 times and `Opinion:` 19 times, and a hypothesis with a stated test is distinct from speculation. Hypothesis now needs no request; speculation and opinion do.
+2026-12-11: Done. A fresh reviewer, framed as a writer who must label an item, found four gaps (an undefined request, the unstated Context exemption, confidence ratings read as a second label scheme, and remove-ai-slop's "Have opinions"); all fixed. Known effect: research-reviewer now flags an `Opinion:` the item's question did not invite, which speculation-control already forbade; a few completed Research items (for example the inbox-folder item) may fail on re-review.
 
 ---
 

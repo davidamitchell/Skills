@@ -14,6 +14,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `backlog-worker/SKILL.md` — new skill for autonomous execution of backlog items; selects the next ready item, decomposes it into atomic actions, executes each action using the appropriate sub-skill (swe, tdd, research, code-review, technical-writer, feedback), reviews the output, records learnings as append-only entries, and advances the item to done; includes an ambiguity gate that returns vague items to needing_refinement rather than executing them, and a blocker protocol that stops and records rather than fabricating progress
 
 ### Changed
+- `speculation-control/SKILL.md` 1.1: one Epistemic Labels table for the library (`[fact]`, `[inference]`, `[assumption]`, `Hypothesis:`, `Speculation:`, `Opinion:`) with triggers; labelled inference, assumption and hypothesis need no request; defines request, the framing-section exemption, and confidence ratings as separate from labels (W-0008)
+- `citation-discipline/SKILL.md` 1.1, `research`, `research-reviewer`: point to that table instead of ruling on labels themselves (W-0008)
+- `remove-ai-slop/SKILL.md` 2.1: voice advice on opinions and feelings applies only where they are invited (W-0008)
 - `research/SKILL.md` 1.2: owns the research-item template and statuses (§6); §8 points to each companion checklist instead of copying it and no longer runs peer review (W-0007)
 - `research-reviewer/SKILL.md` 1.1: distinct description as the final gate; the only place `peer-reviewer` runs; a companion skill that cannot load gives `CANNOT_AUDIT` and `OVERALL: FAIL` instead of a pass (W-0007)
 - `peer-reviewer/SKILL.md` 1.1: distinct description as the logic-only check; reads the template from `research` (W-0007)

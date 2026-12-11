@@ -1,6 +1,6 @@
 ---
 name: citation-discipline
-version: "1.0"
+version: "1.1"
 description: Ensures all factual statements are bound to verifiable sources, cited
   precisely at the point of claim, and integrated without disrupting prose flow.
   Use when producing research, reports, or any writing where every assertion must
@@ -100,6 +100,8 @@ consistently, and integrated into prose without disrupting clarity or flow.
 - Before finalizing, re-check each claim–source pair for accuracy, scope, and fidelity to the source.
 
 ### Epistemic Label Boundary
+
+The label set and the trigger for each label are defined in `speculation-control` (Epistemic Labels). This skill owns only the `[fact]` boundary:
 
 - A claim is `[fact]` only when: (a) it is directly supported by the cited source, **and** (b) the source is independently verifiable by the reader. If either condition fails, the label must be `[inference]` — regardless of how confident the source sounds or how indirect the wording is. A source that says "inferred from context" or "based on analysis" does not meet condition (a).
 
