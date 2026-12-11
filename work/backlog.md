@@ -785,7 +785,7 @@ Day-2 audit: 0 of 12 user turns had a prediction before the reply. Cause support
 
 ## W-0042
 
-status: needing_refinement
+status: active
 created: 2026-12-11
 updated: 2026-12-11
 
@@ -798,6 +798,8 @@ A personal plugin in the owner's private repository loads in every cloud session
 Split from the loop and personal-data side quest. The public method names the model location abstractly; the plugin supplies the private location. Critical unknowns to map with `assumption-mapping` first: whether an account can add a plugin from a private repository, and whether plugin hooks run in cloud sessions. A tested plugin draft is in work/reviews/loop-plugin-draft.md.
 
 ### Notes
+
+2026-12-11: Assumption map in work/reviews/w-0042-assumptions.md. Test plugin built in the private repository (marketplace plus a plugin with a session-start marker and a `personal:probe` skill); validated and loaded locally. Waiting on the owner to add it to the account and open a new cloud session on another repository (Test 1 and 2).
 
 2026-12-11: system-design's test run on this setup recommends moving the loop steps and the session-start hook out of the public library into the plugin (removing two writable sources) and keeping the plugin and the model repo separate. Predicts drift between public skills and personal variants.
 

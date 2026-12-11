@@ -1,0 +1,27 @@
+# W-0042 assumption map: personal plugin layer (2026-12-11)
+
+Artefact: a personal plugin in the owner's private repository that adds the loop hooks, the model location and overlay skills on top of the public skills, in any repository. Decision: build it and move the loop out of the public library. Who uses it: the owner, through Claude cloud sessions from the phone app. Observed so far: the plugin's hooks work locally with a plugin directory (this session); account skills sync into sessions (this session's synced folder); docs (second-hand) say account plugins load in new cloud sessions.
+Categories searched: feasibility (platform loading, hooks, repo access, writes), desirability (approval prompts, choosing overlays), viability (token cost per turn, drift upkeep).
+
+| # | Assumption | Category | Evidence | Quadrant |
+|---|---|---|---|---|
+| 1 | The account can add a plugin from a private repository | Feasibility | none | Test first |
+| 2 | An account plugin loads in a new cloud session on any repository | Feasibility | docs, second-hand | Test first |
+| 3 | Plugin hooks run in cloud sessions | Feasibility | local only (nearby condition) | Test first |
+| 4 | A session in another repository can read the model repository at runtime | Feasibility | none | Test first |
+| 5 | That session can push loop updates back without a prompt per session | Feasibility, desirability | none | Test first |
+| 6 | With both loaded, the agent picks the personal overlay over the public skill | Feasibility (effect) | none | Test first |
+| 7 | Loop writes land only in the private repository, never in the repository being worked on | Error spread | none | Test first |
+| 8 | Overlays stay correct as public skills change | Persistence | none; drift predicted | Test if cheap |
+| 9 | Per-turn hook context is worth its tokens | Viability | none | Test if cheap |
+
+Ranked test order: 1, 2, 3 (everything rests on them; one test covers all three), 4 and 7 (silent failure and leak risk), 5, 6.
+
+Test 1 (covers 1, 2, 3, 6 partly): a minimal test plugin in the private repository with a marketplace entry. The owner adds it on the account, then opens a new cloud session on a different repository.
+- Keeps: the session shows the plugin's session-start marker and lists the `personal:` skill.
+- Kills: the account refuses the private repository, or the marker is absent.
+- Prediction: unsure whether a private repository is accepted; if it is, hooks and skills load.
+- If killed: the plugin goes in a public repository holding only generic code, and the model stays private (the plugin must then carry no personal data).
+Test 2 (covers 4, 7): in that session, the marker reports whether the model repository is reachable; the agent then tries to read and write it.
+- Keeps: read and a pushed write succeed without the model repository being added by hand. Kills: either fails or needs a manual step.
+- Prediction: fails without attaching the repository; attaching needs the owner's approval each session.
