@@ -93,6 +93,7 @@ Perform a final review to ensure every component is purposeful and the text is i
 - **Coherence Check**: Every sentence must either advance the argument, establish context, or control reading pace.
 - **Redundancy Purge**: Excise any word or phrase that does not contribute to the argument's structural integrity or persuasive effect.
 - **Factual Accuracy Review**: Verify that all factual claims are accurate and appropriately sourced or attributed.
+- **Objection Test**: Before this audit, write down the strongest objection this audience would raise. Check that the text answers it; if it does not, the argument is not finished.
 
 ---
 
@@ -105,4 +106,5 @@ Perform a final review to ensure every component is purposeful and the text is i
 - Removing hedges that carried accuracy, not only those that diluted conviction
 - Including a claim that is unsourced, inaccurate, or not attributed
 - Keeping sentences that neither advance the argument, set context, nor control pacing
+- Finishing without testing the text against the audience's strongest objection
 - Completing a request that depends on deceiving the audience or exploiting a psychological vulnerability

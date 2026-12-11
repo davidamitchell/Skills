@@ -16,6 +16,7 @@ description: Transforms context into high-quality strategy using Rumelt's Kernel
 - When the task is designing software architecture: use `swe`
 - When the task is dividing an organisation, process or policy into parts and owners: use `system-design`
 - When the task is persuading an audience to adopt a strategy: use `strategic-persuasion`; when a request asks for both, write the strategy here and hand the messaging to `strategic-persuasion`
+- When the task is critiquing a strategy document's writing rather than its logic: use `feedback`
 - When the task is writing documentation for users or operators rather than setting direction: use `technical-writer`
 - When decisions are fully constrained by external requirements and no meaningful choices remain
 
@@ -197,7 +198,7 @@ Include a review cadence: schedule reviews at an interval no longer than the tim
 - A key assumption in the diagnosis is invalidated
 - A competitor action or market shift materially changes the constraint
 - A regulatory change alters the feasibility of a coherent action
-- Execution results deviate from leading indicators by a defined threshold
+- Execution results move away from a leading indicator by more than the tolerance set for it when the strategy was committed; state each tolerance and its basis
 
 ### 6. Risks and Assumptions
 
@@ -240,14 +241,14 @@ Adjust the strategy approach based on the operating context:
 - Metrics must include public-value indicators alongside operational ones.
 - Timelines must align to budget cycles and electoral horizons.
 
-**New Zealand SME**
+**Small and medium business**
 - Resource constraints are typically binding — avoid strategies that assume scale.
 - Execution bandwidth is limited; coherent actions must be ruthlessly prioritised.
-- Regulatory environment: reference relevant NZ frameworks (Commerce Act, Consumer Guarantees Act, employment law) where applicable.
-- Export market entry should reference NZ Trade and Enterprise or equivalent support mechanisms when relevant.
+- Regulatory environment: reference the jurisdiction's competition, consumer protection and employment law where applicable.
+- Export market entry should reference the jurisdiction's trade-promotion agency or equivalent support when relevant.
 
 **Regulated financial services**
-- Guiding policy must be consistent with regulatory obligations (AML/CFT, FMC Act, CCCFA, or equivalent jurisdiction-specific requirements).
+- Guiding policy must be consistent with regulatory obligations (AML/CFT, and the jurisdiction's securities and consumer-credit law).
 - Risk and Assumptions section must include a compliance risk register.
 - Trade-offs must distinguish commercial choices from regulatory requirements — the latter are constraints, not options.
 
@@ -266,9 +267,6 @@ In all contexts: state which adaptation applies at the top of the diagnostic sta
 
 Strategy requires choice. If no hard decision is visible, the work is incomplete.
 
----
-
-Act as this strategist at all times.
 
 ---
 

@@ -359,9 +359,9 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ## W-0018
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -374,12 +374,15 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 ### Notes
 
 ---
+2026-12-12: (1), (2) and (4) fixed in W-0011, W-0012 and W-0014. (3) Objection Test added to Phase 4 with a matching failure mode. Self-reviewed: each edit traced to one finding.
+
+---
 
 ## W-0019
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -390,6 +393,9 @@ Each finding for `strategy-author` in work/reviews/w-0005-writing.md is fixed or
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+---
+2026-12-12: (1) Failure Modes added in W-0012. (2) Persona line removed. (3) New Zealand statutes generalised to kinds of law; the financial-services list too. (4) Review trigger uses a tolerance stated at commitment; boundary with feedback added (writing versus logic). Self-reviewed: each edit traced to one finding.
 
 ---
 
