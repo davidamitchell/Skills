@@ -930,3 +930,21 @@ Found during W-0014.
 2026-12-12: Closed by W-0026: the Overview that held the uncited D3 claim was removed when the skill was rewritten as steps.
 
 ---
+
+## W-0045
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+A documented answer to whether the personal plugin needs to know which harness or agent it runs under, with a decision: either it behaves differently per harness (and which differences), or it does not need to. Every harness the owner works in is covered, each with what the plugin can observe there (repositories, memory folders, hooks, reply tools) and what that means for the loop and the model.
+
+### Context
+
+Discovery item, raised by the owner. Every plugin failure on 2026-12-12 came from an assumption about the harness: every repo-less session was treated as a project chat, the project chat was told to skip the loop, and enforcement depends on which reply tools and memory tools exist. Harnesses seen so far: a project's chat, project threads, a normal claude.ai chat outside a project, cloud coding sessions, and GitHub Copilot agents working Dead-Catalogue (which do not load the plugin). Related: W-0041 (loop reliability), W-0042 (plugin).
+
+### Notes
+
+---
