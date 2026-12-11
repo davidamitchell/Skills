@@ -740,7 +740,7 @@ Design agreed in W-0037; reviews in work/reviews/w-0037-*.md.
 
 ## W-0040
 
-status: ready
+status: done
 created: 2026-12-11
 updated: 2026-12-11
 
@@ -753,6 +753,8 @@ A `system-design` skill exists and passes the skill-author checklist: a Cynefin 
 Design agreed in W-0037; reviews in work/reviews/w-0037-*.md.
 
 ### Notes
+
+2026-12-11: Done. Drafted through skill-author; checklist passed. Routing test and a live case (the layering setup) by fresh agents; swe narrowed to software; eight friction points fixed. Notes in work/reviews/w-0040-test-run.md. W-0037's three skills are complete.
 
 ---
 
@@ -796,5 +798,7 @@ A personal plugin in the owner's private repository loads in every cloud session
 Split from the loop and personal-data side quest. The public method names the model location abstractly; the plugin supplies the private location. Critical unknowns to map with `assumption-mapping` first: whether an account can add a plugin from a private repository, and whether plugin hooks run in cloud sessions. A tested plugin draft is in work/reviews/loop-plugin-draft.md.
 
 ### Notes
+
+2026-12-11: system-design's test run on this setup recommends moving the loop steps and the session-start hook out of the public library into the plugin (removing two writable sources) and keeping the plugin and the model repo separate. Predicts drift between public skills and personal variants.
 
 ---

@@ -31,6 +31,7 @@ a specific task to a high standard. Skills are format-compatible with the
 | [technical-writer](technical-writer/SKILL.md) | Clear, accurate technical documentation for developers, operators, or end users; covers READMEs, API references, guides, runbooks, and architecture docs |
 | [skill-author](skill-author/SKILL.md) | Authors a new SKILL.md file; scans existing skills for duplication and interoperability before drafting, then audits related skills for cross-references after drafting |
 | [swe](swe/SKILL.md) | Software engineering grounded in SOLID principles, Fielding's REST constraints, Gang of Four design patterns, and Enterprise Integration Patterns; emphasises planning, design, and iterative improvement |
+| [system-design](system-design/SKILL.md) | Divides an organisation, process, service or policy into parts, owners, contracts and information after judging whether the problem is ordered enough to design; SOLID carried beyond code with stated mappings |
 | [system-model](system-model/SKILL.md) | Models the stocks, flows, feedback loops, delays and information flows behind a recurring or counter-intuitive outcome, ranks leverage points, and predicts an intervention's delayed and second-order effects |
 | [tdd](tdd/SKILL.md) | Test-driven development using Red-Green-Refactor; enforces test-first discipline, testing pyramid balance, and systematic test design principles for any feature, fix, or behaviour change |
 
@@ -123,6 +124,8 @@ Skills/
 ├── skill-author/
 │   └── SKILL.md
 ├── swe/
+│   └── SKILL.md
+├── system-design/
 │   └── SKILL.md
 ├── system-model/
 │   └── SKILL.md

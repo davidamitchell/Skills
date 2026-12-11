@@ -3,9 +3,9 @@ name: swe
 version: "1.0"
 description: Applies SOLID principles, Fielding's REST architectural constraints,
   Gang of Four design patterns, and Enterprise Integration Patterns to produce
-  well-designed, maintainable software. Use when designing systems, implementing
-  features, making architectural decisions, or reviewing a design for principle
-  adherence.
+  well-designed, maintainable software. Use when designing software systems, implementing
+  code features, making software architecture decisions, or reviewing a code design for principle
+  adherence; not for organisations, processes or policy (use system-design).
 theoretical_foundations:
   - "Robert C. Martin – SOLID principles"
   - "Roy T. Fielding – Architectural Styles and the Design of Network-based Software Architectures (dissertation, 2000)"
@@ -20,6 +20,7 @@ theoretical_foundations:
 - When the task is to review existing code rather than design or write new code — use code-review instead
 - When the task is to produce documentation for an audience — use technical-writer instead
 - When the problem domain is not yet understood well enough to begin design — use research first to gather evidence, then return to this skill
+- When the system being divided is an organisation, process, service or policy rather than software: use system-design, which carries these principles outside code
 - When the only task is writing prose strategy without a software implementation context — use strategy-author instead
 
 ---

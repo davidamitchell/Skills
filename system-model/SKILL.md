@@ -37,7 +37,7 @@ description: Builds a falsifiable model of the stocks, flows, feedback loops, de
 
 **Input**: An observed outcome, the history of attempts to change it, available evidence, and optionally a proposed intervention  
 **Output**: A model (boundary, stocks, flows, loops with polarity, delays, information flows), leverage points ranked by depth, predictions the model makes, and the unknown links that would change it  
-**Composability**: Use `research-question` and `research` to settle unknown links; feed the model's diagnosis to `strategy-author`; send the assumptions behind an intervention to `assumption-mapping`; turn interventions and checks into items with `backlog-manager` for `backlog-worker`
+**Composability**: Use `research-question` and `research` to settle unknown links; feed the model's diagnosis to `strategy-author`; send the assumptions behind an intervention to `assumption-mapping`; pass a model to `system-design` when the fix is a change of structure; turn interventions and checks into items with `backlog-manager` for `backlog-worker`
 
 ---
 

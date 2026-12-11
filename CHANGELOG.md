@@ -6,6 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- `system-design/SKILL.md`: judges the Cynefin domain first (starts in disorder; complex problems are probed, not designed), models entities and systems of record, divides by actor of change, applies the other SOLID principles outside code only with a stated mapping and limit, and predicts which parts each change touches; tested on a live case and a routing test
 - `system-model/SKILL.md`: models stocks, flows, loops with polarity, delays and information flows behind a recurring or counter-intuitive outcome; ranks leverage points by depth; predicts delayed and second-order effects with a refuting observation; tested on a live case and a routing test
 - `assumption-mapping/SKILL.md`: extracts the assumptions an artefact depends on (present, effective, persistent; how far its errors spread), places them by importance against evidence (only observed behaviour counts), and designs tests with success criteria fixed in advance and thresholds derived from the decision; tested twice by fresh agents on a live design
 - `remote-client-etiquette/SKILL.md` — new skill for client behaviour toward services the author does not own; authority order (server signals, own floor, bounded backoff), the robustness principle applied fail-safe, RFC 9110/6585/9309 rules, bounded retries, offline test cases, and an outbound-call review checklist; removes the need to re-derive polite-fetching rules in each repository
@@ -13,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `backlog-worker/SKILL.md` — new skill for autonomous execution of backlog items; selects the next ready item, decomposes it into atomic actions, executes each action using the appropriate sub-skill (swe, tdd, research, code-review, technical-writer, feedback), reviews the output, records learnings as append-only entries, and advances the item to done; includes an ambiguity gate that returns vague items to needing_refinement rather than executing them, and a blocker protocol that stops and records rather than fabricating progress
 
 ### Changed
+- `swe`: description and When Not to Use narrowed to software, pointing non-software design to `system-design`
 - `strategy-author`, `swe`, `assumption-mapping`: point to `system-model`
 - `strategy-author`, `swe`, `adversarial-review`, `feedback`: point to `assumption-mapping` for assumption extraction and testing
 - `backlog-manager/SKILL.md` 1.1: no absolute path; finds the backlog at the location the consuming repository names, else `work/backlog.md` at its root, else asks; creates a file only when the location is confirmed
