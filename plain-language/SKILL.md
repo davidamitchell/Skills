@@ -12,8 +12,8 @@ description: Rewrites complex, technical, or dense text so that a non-expert rea
 ## When Not to Use
 
 - When the audience is already expert and technical precision is more important than accessibility — use technical-writer instead
-- When the goal is to remove words for concision without changing register — plain language changes vocabulary and structure, not just length
-- When legal, regulatory, or contractual language must be preserved verbatim — note the constraints and flag sections that cannot be simplified
+- When the goal is to remove words for concision without changing register: use `remove-ai-slop`, since plain language changes vocabulary and structure, not just length
+- When legal, regulatory, or contractual language must be preserved verbatim: leave it unchanged; add a plain summary beside it only if the user asks
 
 ---
 
@@ -111,9 +111,9 @@ When a section cannot be simplified without losing material accuracy:
 
 ## 4. Review Protocol
 
-After rewriting, check each paragraph against:
+Before rewriting, write down what the reader must be able to do or decide after reading. After rewriting, check each paragraph against:
 
-1. **Readability**: Would the target audience understand this on first read without re-reading?
+1. **Readability**: Could a reader in the target audience do or decide that from this paragraph alone, on one reading? Where possible, have a fresh reader who has not seen the source state it back.
 2. **Completeness**: Is everything from the source present, even if expressed differently?
 3. **Accuracy**: Has any meaning shifted, narrowed, or expanded relative to the original?
 4. **Consistency**: Are the same concepts referred to by the same plain-language term throughout?

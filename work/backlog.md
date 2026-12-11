@@ -317,9 +317,9 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ## W-0016
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -330,6 +330,9 @@ Each finding for `plain-language` in work/reviews/w-0005-writing.md is fixed or 
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+---
+2026-12-12: No refiner needed. (1) 25 words: given its GOV.UK basis in W-0014. (2) Readability now checks against the reader's task, written before rewriting, with a fresh reader where available. (3) The verbatim-text exclusion no longer carries a usage instruction for this skill. (4) Concision exclusion names remove-ai-slop. Self-reviewed: each edit is the finding's own proposed fix.
 
 ---
 
