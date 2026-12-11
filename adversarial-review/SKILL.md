@@ -1,6 +1,6 @@
 ---
 name: adversarial-review
-version: "1.1"
+version: "1.2"
 description: Runs a structured adversarial critique process using opposing reviewer roles
   and synthesis to expose hidden risks, weak reasoning, and blind spots in code,
   plans, documents, strategies, or agent outputs. Use when an error would be costly
@@ -44,57 +44,63 @@ description: Runs a structured adversarial critique process using opposing revie
 
 ---
 
-## Overview
+## 1. Set Up the Review
 
-Adversarial review uses structured opposition to improve reliability. Instead of relying on one reviewer's internal self-check, it separates roles so one perspective advances a proposal while one or more independent perspectives actively challenge it. Research on multi-agent debate patterns, including debate-style frameworks such as D3 and adversarial review panel designs, shows that explicit disagreement can improve factuality, expose reasoning gaps, and reduce error cascades that appear when models mirror their own assumptions.
-
-In practice, teams use adversarial review to break self-review monocultures. The method raises issues standard reviews often miss: latent security exposures, brittle assumptions, edge-case failures, optimistic planning bias, and architectural fragility hidden by surface-level correctness.
-
----
-
-## Core Principles
-
-### Productive Opposition
-
-Create real argumentative tension. Require one role to attack assumptions, threat models, and boundary cases while another defends intent and constraints. Treat disagreement as signal generation, not interpersonal conflict.
-
-### Role Specialization
-
-Assign distinct critical lenses instead of generic "reviewer" roles. Separate perspectives such as security, correctness, operations, user harm, economics, or governance. Increase coverage by preventing one lens from dominating the review.
-
-### Iterative Rebuttal
-
-Run rebuttal rounds, where critiques are answered and then re-challenged, until a round produces no critique that would change the verdict or the user's budget runs out; state which stopped it. Improve result quality through pressure-tested claims rather than first-pass objections.
-
-### Diversity of Reasoning
-
-Mix reviewer priors, heuristics, and framing styles. Reduce shared blind spots by avoiding single-model or single-prompt convergence.
-
-### Judge-Level Synthesis
-
-Introduce an integrating role that resolves disagreements, records uncertainty, and produces a decision-ready verdict. Preserve minority concerns when unresolved risk remains material.
+1. Confirm the artifact, the failure costs that matter, and the constraints from the Interaction Protocol.
+2. Assign one critic role per failure cost that matters (for example security, correctness, operations, user harm, economics, governance), and one advocate role that defends the artifact's intent and constraints.
+3. Spend critics by expected value: before adding a role, predict what it will find; add it only when that prediction is uncertain or a miss would be costly.
+4. Vary the critics' framing, information and, where available, model, so they do not share one blind spot. Never give a critic the other critics' findings or your own expected verdict.
 
 ---
 
-## Key Mechanisms
+## 2. Run Independent Passes
 
-Adversarial review commonly starts with independent pass generation. Each reviewer inspects the same artifact from a different attack angle before seeing others' conclusions. This preserves first-order signal and avoids groupthink.
-
-Debate loops then compare claims, counterclaims, and rebuttals. Some implementations use fixed rounds; others stop when new evidence falls below a usefulness threshold. Both approaches can work when evidence traceability remains explicit.
-
-Pre-mortem framing is a frequent accelerator: ask each reviewer to explain how the artifact fails in production, in governance, or under adversarial use. This shifts attention from "is this acceptable?" to "how does this break?"
-
-Verdict synthesis typically classifies outcomes into converged defects, contested risks, and accepted trade-offs. Strong syntheses do not erase disagreement; they convert disagreement into actionable decisions with confidence and residual-risk labels.
+1. Have each critic inspect the artifact alone, from its own role, before seeing any other critique.
+2. Frame each pass as a pre-mortem: "Explain how this fails in use, in operation, or under adversarial use."
+3. Require every critique to point to its evidence: a location in the artifact, a stated assumption, or a named failure pattern.
 
 ---
 
-## When to Use It
+## 3. Run Rebuttal Rounds
 
-Use adversarial review when error cost is asymmetric and downstream correction is expensive: security-sensitive code, architecture commitments, policy documents, launch strategies, and autonomous agent outputs that will trigger real actions.
+1. Have the advocate answer each critique with evidence, or concede it.
+2. Have the critic re-challenge or accept the answer.
+3. Repeat until a round produces no critique that would change the verdict, or the user's budget runs out. State which one stopped the review.
 
-Use it selectively for low-stakes work where review latency matters more than maximal rigor. The method adds coordination overhead and can over-index on worst-case reasoning if scope and stopping criteria are unclear.
+---
 
-Pair it with complementary patterns when needed: evidence checks (`research-reviewer`, `citation-discipline`), prose refinement (`technical-writer`), and execution-oriented critique (`code-review`).
+## 4. Synthesise
+
+1. Sort the outcomes into converged defects (all sides agree), contested risks (still disputed), and accepted trade-offs (a known cost the constraints justify).
+2. Grade each converged defect with the priorities in `feedback` and apply its Verdict Rule. A contested risk blocks only if a critic shows it would make the work fail its purpose.
+3. Keep a minority concern in the output when its unresolved risk is material, even if the synthesis does not adopt it.
+
+---
+
+## 5. Output Format
+
+```
+## Adversarial Review: [artifact]
+
+Roles: [advocate; each critic and its lens; how they were varied]
+Stopped by: [no verdict-changing critique | budget]
+
+### Converged defects
+- [Priority] [defect]; [evidence]; [required change]
+
+### Contested risks
+- [risk]; [critic's case] / [advocate's case]; [what would settle it]
+
+### Accepted trade-offs
+- [trade-off]; [constraint that justifies it]
+
+### Synthesis
+Confidence: [level and why]
+Residual risk: [what remains]
+Highest-leverage revisions: [list]
+
+Verdict: Pass | Fail
+```
 
 ---
 
@@ -118,14 +124,6 @@ Pair it with complementary patterns when needed: evidence checks (`research-revi
 
 ---
 
-## Expected Outcomes and Benefits
-
-Expect higher defect discovery in edge conditions, stronger justification quality, clearer uncertainty disclosure, and fewer unchallenged assumptions. Teams typically observe better calibration of confidence because synthesis roles must reconcile disagreement explicitly instead of collapsing to consensus language.
-
-Expect improved resilience against hallucination and echo-chamber effects when reviewers are independent, role-specialized, and required to cite why they disagree. The method does not guarantee correctness, but it consistently improves decision quality by making hidden failure paths visible before commitment.
-
----
-
 ## Failure Modes
 
 - Simulating disagreement without true role separation, producing cosmetic debate and low signal
@@ -134,3 +132,4 @@ Expect improved resilience against hallucination and echo-chamber effects when r
 - Omitting uncertainty and residual-risk reporting in the final verdict
 - Giving a go/no-go in prose without the `Verdict: Pass` or `Verdict: Fail` line the Verdict Rule requires
 - Running adversarial review on low-stakes tasks where overhead exceeds the value of deeper critique
+- Showing a critic the other critiques or the expected verdict before its independent pass

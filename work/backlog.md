@@ -528,9 +528,9 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ## W-0026
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -541,6 +541,7 @@ Each finding for `adversarial-review` in work/reviews/w-0005-engineering.md is f
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+2026-12-12: Rewritten as five imperative steps with an output format; stopping rule from W-0014 kept; critics spent by expected value; the D3 claim removed with the essay (closes W-0044); trigger added in W-0012; the "use it selectively for low-stakes work" line removed with its section.
 
 ---
 
@@ -897,7 +898,7 @@ Owner report, 2026-12-11: when assessing a new API, an agent searched documentat
 
 ## W-0044
 
-status: needing_refinement
+status: done
 created: 2026-12-12
 updated: 2026-12-12
 
@@ -910,5 +911,6 @@ Every claim about research in adversarial-review names its source or is removed,
 Found during W-0014.
 
 ### Notes
+2026-12-12: Closed by W-0026: the Overview that held the uncited D3 claim was removed when the skill was rewritten as steps.
 
 ---
