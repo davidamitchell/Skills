@@ -131,7 +131,7 @@ If a constraint is deliberately violated, name the lost property and justify the
 - Use HTTP methods according to their defined semantics: GET is safe and idempotent; PUT and DELETE are idempotent; POST is neither safe nor idempotent.
 - Implement HATEOAS where independent client evolution matters. Document explicitly when HATEOAS is absent and state the coupling this creates.
 - Use media types to describe representations. Do not rely on URI patterns to communicate semantics.
-- When the code consumes an HTTP service it does not own, load remote-client-etiquette before designing the client and state in the design how the client learns its limits: which server signals it reads, and the fallback floor when there are none. Do not restate those rules here.
+- When the code consumes an HTTP service it does not own, load remote-client-etiquette before designing the client and state in the design how the client learns its limits: which server signals set the pacing, which documented quotas bound the job, and the floor used when the service sends no signal. Do not restate those rules here.
 - Distinguish between an HTTP API and a RESTful API. An HTTP API uses HTTP as a transport; a RESTful API satisfies all applicable Fielding constraints. Both are valid choices for different contexts — but conflating them hides the trade-offs.
 
 ---

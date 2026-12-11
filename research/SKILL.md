@@ -86,8 +86,6 @@ Label every key finding with its confidence level in the synthesis output. Do no
 
 If MCP tools (web search, file access, database connectors) are available, use them to extend the evidence base. Refer to the project's AGENTS.md § MCP Configuration for the list of configured tools and their scope. When no external tools are available, state this at the start of the output and note that findings are limited to training-data knowledge with a knowledge cutoff.
 
-When the research assesses an HTTP service, apply the Assessing a Service rule in `remote-client-etiquette`: report the limiting signals the service sends, not a rate-limit number, and never list that number as an open question.
-
 ---
 
 ## Output Calibration

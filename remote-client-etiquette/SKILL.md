@@ -1,7 +1,7 @@
 ---
 name: remote-client-etiquette
 version: "1.1"
-description: Governs how software behaves as a client of a service it does not own — HTTP APIs, scraped sites, webhooks, third-party SDKs — by obeying server signals (status codes, Retry-After, rate-limit headers, robots.txt) before falling back to bounded backoff. Use when writing, designing, or reviewing any code that calls an external service or crawls a site.
+description: Governs how software behaves as a client of a service it does not own — HTTP APIs, scraped sites, webhooks, third-party SDKs — by obeying server signals (status codes, Retry-After, rate-limit headers, robots.txt) before falling back to bounded backoff. Use when assessing an external service before building against it, or when writing, designing, or reviewing any code that calls an external service or crawls a site.
 theoretical_foundations:
   - "IETF – RFC 9110 (HTTP Semantics): Retry-After, idempotent methods, conditional requests, User-Agent"
   - "IETF – RFC 6585 (429 Too Many Requests)"
@@ -31,7 +31,7 @@ theoretical_foundations:
 
 Before starting, establish:
 
-1. Who owns the remote service, and does it publish terms or an official API? Prefer the official API to scraping. Do not look for a pacing number: the server states its limits at run time. Record only contractual caps in the terms (a daily quota, a storage cap) as terms, not as pacing.
+1. Who owns the remote service, and does it publish terms, quotas or an official API? Prefer the official API to scraping. Pacing follows the server's run-time signals; record documented limits and quotas as planning inputs (does the job fit, how long will it take) and as a floor where the server sends no signal.
 2. Is the operation safe to repeat (idempotent), or does it carry an idempotency key?
 3. Is the caller interactive (a user is waiting) or batch (a job can wait minutes)?
 4. Which existing component already performs outbound calls? Extend it; do not add a second one.
@@ -136,7 +136,12 @@ Specify these cases as offline tests with a mock transport and an injectable clo
 
 ### Assessing a Service
 
-When assessing an HTTP service before building against it, report which signals it sends: status codes used for limiting (429, 503), `Retry-After`, and any rate-limit headers (`RateLimit-*`, `X-RateLimit-*`, or its own names), observed from real responses where possible. Do not list "what is the rate limit" as an open question; a client built to read the signals needs no number. A service that sends no signal gets the local floor and bounded backoff.
+When assessing a service before building against it, report two things separately:
+
+1. **Signals**: the status codes it uses for limiting (429, 503, or others such as 403), `Retry-After`, and any rate-limit headers (`RateLimit-*`, `X-RateLimit-*`, or its own names), observed from real responses where possible. These set the pacing.
+2. **Documented terms**: quotas, caps, concurrency limits and secondary limits the service publishes. These decide whether the planned job fits and how long it takes, and set the floor where no signal is sent.
+
+A missing documented rate is not a gap when the service sends signals. When it sends neither signals nor documented limits, say so, start at the local floor, and treat any ban or challenge as a stop.
 
 ---
 
@@ -151,7 +156,7 @@ When assessing an HTTP service before building against it, report which signals 
 - [ ] Retries are limited by attempts, deadline, and budget, at one layer, for idempotent calls only
 - [ ] Waits are capped and fail loudly
 - [ ] Tests run offline with an injected clock
-- [ ] Every hard-coded rate figure is either the local fallback floor behind server signals or a contractual cap recorded as a term
+- [ ] Every hard-coded rate figure is the local floor, a documented limit used where the server sends no signal, or a quota used for planning; none replaces a server signal
 
 ---
 
@@ -167,7 +172,7 @@ When assessing an HTTP service before building against it, report which signals 
 ## 7. Failure Modes
 
 - Using a fixed delay and ignoring `Retry-After` or rate-limit headers
-- Searching documentation for a rate-limit number, or reporting its absence as a gap, instead of listing the signals the server sends
+- Reporting a missing documented rate as a gap when the server sends signals, or ignoring a documented quota that decides whether the job fits
 - Treating a malformed `Retry-After` as zero, so the client retries immediately
 - Retrying every 4xx, or retrying a POST that may already have taken effect
 - Retrying at the SDK, the client, and the job layer at once, multiplying load

@@ -828,8 +828,6 @@ Split from the loop and personal-data side quest. The public method names the mo
 
 ---
 
----
-
 ## W-0043
 
 status: done
@@ -838,13 +836,12 @@ updated: 2026-12-11
 
 ### Outcome
 
-An agent assessing or building against an HTTP service learns its limits from server signals: remote-client-etiquette says to report the signals a service sends instead of a rate-limit number; research and swe route API assessment and client design to it; code-review flags a hard-coded rate figure that is neither the fallback floor nor a contractual cap.
+An agent assessing or building against an external service paces by the server's run-time signals and uses documented limits and quotas only for planning and as a floor where no signal is sent: remote-client-etiquette states this, its description triggers on assessing a service, and swe requires the client design to name both.
 
 ### Context
 
-Owner report, 2026-12-11: when assessing a new API, an agent searched documentation for "the rate limit" and listed "per-second rate" as an open gap, although remote-client-etiquette already said to obey server signals. The rule existed but nothing routed discovery to it.
+Owner report, 2026-12-11: when assessing a new API, an agent searched documentation for "the rate limit" and listed "per-second rate" as an open gap, although remote-client-etiquette already said to obey server signals. The owner's suggested changes were to swe, research and code-review.
 
 ### Notes
 
-2026-12-11: Done. remote-client-etiquette 1.1 adds Assessing a Service, a checklist line and a failure mode; research points API assessment to it; swe 1.1 requires stating how the client learns its limits; code-review flags unbacked rate figures as High. The fallback floor and contractual caps are exempt so the check does not contradict the etiquette's own floor. Self-reviewed: each edit is a pointer or a check against rules the etiquette already defines.
-
+2026-12-11: First pass edited etiquette, swe, research and code-review as suggested. The owner asked to validate the claim and the placement. Checked: (1) the claim "the limit is not a number to look up" overstates; a fresh agent with web search and my own reading agree that signals set pacing, but documented quotas decide feasibility (a daily cap is learned only by exhausting it), some services send weak or no signals (GitHub secondary limits: Retry-After only if present, else wait a minute; ban risk), and some answer with 403 or a challenge instead of 429. (2) The etiquette's own Interaction Protocol asked "does it publish limits", which invited the lookup. (3) The miss was routing: the etiquette's description named writing, designing and reviewing code, not assessing a service, so discovery never loaded it. Placement: the fix belongs in the etiquette (rule and description trigger). A research-skill line would be a special case in a general skill, and a code-review line would restate the etiquette checklist, so both were removed; swe keeps one line because the design must name its limit sources.
