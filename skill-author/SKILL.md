@@ -4,7 +4,8 @@ version: "1.1"
 description: Authors a new SKILL.md file from scratch; scans the existing skill library
   for related skills before drafting to prevent duplication and ensure interoperability,
   then audits those related skills after drafting to add any required cross-references.
-  Use when creating a new skill or auditing an existing one for library fit.
+  Use when creating a new skill, or when auditing an existing skill for library fit
+  (Step 3 and Step 4 applied to the existing file).
 ---
 
 # Skill: Skill Authoring
@@ -119,10 +120,19 @@ Run every item before marking the draft complete. Do not proceed to Step 4 until
 - [ ] `version` is present
 - [ ] `description` names the task and the trigger condition
 
-**Sections** (all must be present)
+**Sections** (all must be present, in this order)
 - [ ] `## When Not to Use` — one concrete exclusion per adjacent skill or wrongly attracted request
 - [ ] `## Interaction Protocol` — clarifying questions and output style specified
 - [ ] `## Inputs and Outputs` — input type, output type, and Composability line present; Composability names at least one related skill
+- [ ] At least one operational section defining the behaviour
+- [ ] `## Failure Modes` — last, unnumbered, each a specific observable mistake
+
+**Trigger check**
+- [ ] Write the requests that should trigger this skill and the nearby requests that should trigger a neighbouring skill instead; read only the descriptions and confirm each request lands on the right skill. Sharpen whichever description misroutes one.
+
+**Library records**
+- [ ] README skills index row added in alphabetical order, and the directory added to the structure tree
+- [ ] CHANGELOG entry added under `[Unreleased] > Added` (or `Changed` for an existing skill)
 
 **Instruction quality**
 - [ ] All instructions written as imperatives
@@ -139,7 +149,7 @@ Run every item before marking the draft complete. Do not proceed to Step 4 until
 
 ## Step 4 — Post-Draft Related-Skill Audit
 
-After the new skill passes the quality checklist, return to every related skill identified in Step 1 and audit it for required updates.
+After the new skill passes the quality checklist, return to every related skill identified in Step 1 and audit it for required updates. To audit an existing skill, treat it as the draft: run Step 1's scan, the Step 3 checklist, and this step.
 
 For each related skill, check:
 

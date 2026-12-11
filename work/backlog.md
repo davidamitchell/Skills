@@ -548,9 +548,9 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ## W-0027
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -561,6 +561,7 @@ Each finding for `skill-author` in work/reviews/w-0005-engineering.md is fixed o
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+2026-12-12: (1) Resolved by W-0012's rule change. (2) Auditing an existing skill is now defined (Steps 1, 3, 4 on the file). (3) Checklist lists the operational section and Failure Modes. (4) Trigger check and README/CHANGELOG items added. Self-reviewed: each edit traced to one finding.
 
 ---
 
