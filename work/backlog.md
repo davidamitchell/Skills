@@ -106,19 +106,22 @@ Follows the backlog-worker 2.0 and backlog-manager 1.1 changes.
 
 ## W-0006
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 
 ### Outcome
 
-backlog-worker asks backlog-manager only for changes backlog-manager defines a command for (including returning an item to needing_refinement, scoping an Outcome, and adding Notes), and backlog-worker defines the format of a learnings record entry.
+Every change `backlog-worker` asks `backlog-manager` for matches a command `backlog-manager` defines, including returning an item to needing_refinement and recording a reason or blocker in an item's Notes; and `backlog-worker` gives the learnings entry as named fields in a fixed order.
 
 ### Context
 
 Cross-library review, issues 1 and 12 in work/reviews/w-0005-cross.md. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+2026-12-11: Refined by a fresh agent against backlog-worker 2.0 and backlog-manager 1.1. Scoping an Outcome and adding items already map to Refine and Add; setting active and done map to Start and Complete. Open: no command sets needing_refinement or appends to Notes, and the learnings entry names fields without an order. Decision taken: add the two commands to backlog-manager rather than remove those steps from backlog-worker, because a returned item and a recorded blocker are both needed for the stop conditions to leave a trace.
+2026-12-11: Done. backlog-manager 1.2 adds Return and Note; backlog-worker 2.1 uses them and gives the learnings entry fixed fields (Prediction, Actual, Cause, Change). A fresh reviewer mapped every backlog-worker request to a command; its one wording finding was fixed.
 
 ---
 

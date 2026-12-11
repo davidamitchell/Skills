@@ -1,6 +1,6 @@
 ---
 name: backlog-manager
-version: "1.1"
+version: "1.2"
 description: Manages an outcome-focused backlog stored in a single markdown backlog file. Handles
   command-driven operations to add, refine, list, start, complete, and archive work
   items. Each item is tracked with a status, creation date, and a clear observable
@@ -37,7 +37,7 @@ description: Manages an outcome-focused backlog stored in a single markdown back
 
 ## Inputs and Outputs
 
-**Input**: A command string (`Add`, `Refine`, `List`, `Next`, `Start`, `Complete`, `Archive`) with an optional item ID and description  
+**Input**: A command string (`Add`, `Refine`, `Return`, `Note`, `List`, `Next`, `Start`, `Complete`, `Archive`) with an optional item ID and description  
 **Output**: Confirmation of action and/or formatted item(s) from the backlog file  
 **Composability**: Use alongside `strategy-author` (to derive outcomes from strategy) or `research` (to inform item context); use `backlog-worker` to execute ready items and advance them to done
 
@@ -218,6 +218,29 @@ Action:
 
 - Change status to `archived`
 - Update `updated` date
+
+---
+
+### Return W-XXXX: <reason>
+
+Action:
+
+- Change status to `needing_refinement`
+- Append the reason to Notes as a dated line
+- Update `updated` date
+
+Apply to a ready or active item whose Outcome cannot yet be met as written.
+
+---
+
+### Note W-XXXX: <text>
+
+Action:
+
+- Append the text to Notes as a dated line
+- Update `updated` date
+
+Do not change status, Outcome or Context.
 
 ---
 
