@@ -1,6 +1,6 @@
 ---
 name: research-question
-version: "1.0"
+version: "1.1"
 description: Validates and scopes a research question before investigation begins. Use when formulating a new research item, reviewing a drafted question for quality, or checking whether a question is ready to hand to the research skill.
 ---
 
@@ -43,8 +43,8 @@ A research question is ready when it passes all five tests:
 | **Specific** | Names the subject, the comparison or evaluation, and the context | "Investigate X", "What about Y", vague topic statements |
 | **Answerable** | Can be resolved with evidence available in principle | Requires future events, unobtainable data, or pure opinion |
 | **Scoped** | Has explicit in-scope and out-of-scope boundaries | No scope defined; would expand infinitely |
-| **Motivated** | States what decision or problem the answer informs | No stated purpose; investigating for its own sake |
-| **Decomposable** | Can be broken into at least two atomic sub-questions | Monolithic; cannot be subdivided |
+| **Motivated** | States what decision or problem the answer informs, and which answer would change that decision | No stated purpose, or no answer would change anything; investigating for its own sake |
+| **Decomposable** | Already atomic (one evidence-based claim answers it), or splits into atomic sub-questions | Compound but left unsplit |
 
 If any test fails, the question needs revision before investigation begins.
 
@@ -52,13 +52,11 @@ If any test fails, the question needs revision before investigation begins.
 
 ## 2. Question Rewriting
 
-If the question fails the Specific test, rewrite it using this pattern:
-
-> "What is the [best / most appropriate / correct] [X] for [purpose] given [constraints]?"
+If the question fails the Specific test, rewrite it so it names the thing studied, the purpose, the constraints, and what would count as an answer. Use a comparative frame ("Which [X] best meets [criterion] for [purpose] given [constraints]?") only when the user has a choice to make, and then name the criterion; otherwise ask what is true or how something works ("How does [X] behave under [conditions]?").
 
 Examples:
 - Weak: "Investigate memory management for agents"
-- Strong: "What is the most operationally practical memory architecture for a single-owner research agent running in GitHub Actions, given a constraint of no persistent server and a corpus under 500 items?"
+- Strong: "What is the most operationally practical memory architecture for a single-owner research agent running in GitHub Actions, given a constraint of no persistent server and a corpus of a stated, bounded size?"
 
 If the question fails the Scoped test, add explicit boundaries:
 - **In scope**: list the specific aspects, technologies, or contexts that are in scope
@@ -112,3 +110,17 @@ Approach:
 Readiness: READY | NEEDS REVISION
 [If NEEDS REVISION: list each failing test and fix instruction]
 ```
+
+---
+
+## Failure Modes
+
+- Issuing READY for a question that fails any of the five quality tests
+- Leaving a vague topic statement such as "Investigate X" unrewritten
+- Accepting a question with no stated decision or problem it informs
+- Omitting out-of-scope boundaries, so the question would expand without limit
+- Passing a compound question that has not been split into atomic sub-questions
+- Leaving leaf sub-questions that fail the Specific or Answerable test
+- Hiding a dependency between sub-questions instead of stating it
+- Starting investigation instead of handing the validated question to `research`
+- Issuing NEEDS REVISION without a concrete fix instruction for each failing test

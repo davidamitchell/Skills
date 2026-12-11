@@ -1,18 +1,7 @@
 ---
 name: remote-client-etiquette
-version: "1.0"
-description: Governs how software behaves as a client of a service it does not own — HTTP APIs, scraped sites, webhooks, third-party SDKs — by obeying server signals (status codes, Retry-After, rate-limit headers, robots.txt) before falling back to bounded backoff. Use when writing, designing, or reviewing any code that calls an external service or crawls a site.
-theoretical_foundations:
-  - "IETF – RFC 9110 (HTTP Semantics): Retry-After, idempotent methods, conditional requests, User-Agent"
-  - "IETF – RFC 6585 (429 Too Many Requests)"
-  - "IETF – RFC 9309 (Robots Exclusion Protocol)"
-  - "IETF – RFC 9111 (HTTP Caching)"
-  - "IETF – Internet-Draft draft-ietf-httpapi-ratelimit-headers (RateLimit, RateLimit-Policy)"
-  - "IETF – RFC 9413 (Maintaining Robust Protocols): critique of the robustness principle"
-  - "Jon Postel – the robustness principle (RFC 793)"
-  - "Amazon Builders' Library – Timeouts, retries, and backoff with jitter"
-  - "Google SRE Book – Handling Overload; Addressing Cascading Failures (retry budgets)"
-  - "Michael Nygard – Release It! (circuit breaker)"
+version: "1.2"
+description: Governs how software behaves as a client of a service it does not own — HTTP APIs, scraped sites, webhooks, third-party SDKs — by obeying server signals (status codes, Retry-After, rate-limit headers, robots.txt) before falling back to bounded backoff. Use when assessing an external service before building against it, or when writing, designing, or reviewing any code that calls an external service or crawls a site.
 ---
 
 # Skill: Remote Client Etiquette
@@ -31,12 +20,12 @@ theoretical_foundations:
 
 Before starting, establish:
 
-1. Who owns the remote service, and does it publish limits, terms, or an official API? Prefer the official API to scraping.
+1. Who owns the remote service, and does it publish terms, quotas or an official API? Prefer the official API to scraping. Pacing follows the server's run-time signals; record documented limits and quotas as planning inputs (does the job fit, how long will it take) and as a floor where the server sends no signal.
 2. Is the operation safe to repeat (idempotent), or does it carry an idempotency key?
 3. Is the caller interactive (a user is waiting) or batch (a job can wait minutes)?
 4. Which existing component already performs outbound calls? Extend it; do not add a second one.
 
-Output style: state decisions as rules with the reason; name each header or status code exactly; record any decision that changes load on a third party in the project's decision log.
+Output style: state decisions as rules with the reason; name each header or status code exactly; record any decision that changes load on a third party with `adr`.
 
 ---
 
@@ -51,6 +40,19 @@ Output style: state decisions as rules with the reason; name each header or stat
 ## Purpose
 
 A remote service states how much load it accepts through status codes, response headers, robots.txt, and published documentation. A client that uses a fixed delay or blind retries ignores that statement, and the result is bans, retry storms, or wasted time. Apply the same rules in every project, defined once, and consume them through a single outbound-call component.
+
+**Foundations**:
+
+- IETF – RFC 9110 (HTTP Semantics): Retry-After, idempotent methods, conditional requests, User-Agent
+- IETF – RFC 6585 (429 Too Many Requests)
+- IETF – RFC 9309 (Robots Exclusion Protocol)
+- IETF – RFC 9111 (HTTP Caching)
+- IETF – Internet-Draft draft-ietf-httpapi-ratelimit-headers (RateLimit, RateLimit-Policy)
+- IETF – RFC 9413 (Maintaining Robust Protocols): critique of the robustness principle
+- Jon Postel – the robustness principle (RFC 793)
+- Amazon Builders' Library – Timeouts, retries, and backoff with jitter
+- Google SRE Book – Handling Overload; Addressing Cascading Failures (retry budgets)
+- Michael Nygard – Release It! (circuit breaker)
 
 ---
 
@@ -83,14 +85,14 @@ Postel's rule (be conservative in what you send, liberal in what you accept) hol
 
 - Identify the client: set `User-Agent` with product name, version, and contact.
 - Prefer the published API and its limits over scraping HTML.
-- Fetch robots.txt per host and obey it. A 4xx response means no restrictions; a 5xx response or unreachable file means treat the host as disallowed (RFC 9309). Cache it for no more than 24 hours. Honour `Crawl-delay` when present; it is non-standard but can only slow the client.
+- When crawling or scraping pages (not when calling a documented API), fetch robots.txt per host and obey it. A 4xx response means no restrictions; a 5xx response or unreachable file means treat the host as disallowed (RFC 9309). Cache it for no more than 24 hours unless the file is unreachable (RFC 9309 §2.4). Honour `Crawl-delay` when present; it is non-standard but can only slow the client.
 - Re-check robots.txt after each redirect to a new host.
 
 ### 3.2 Reduce the number of calls
 
 - Cache successful responses only; store body, status, and headers. Never cache errors.
 - Use conditional requests (`If-None-Match` with `ETag`, `If-Modified-Since`) and honour `Cache-Control`.
-- Limit concurrency per host; default to one request at a time for scraped sites.
+- Limit concurrency per host. For a scraped site that states no limit, send one request at a time, the lowest load possible, and raise concurrency only while latency and error rate stay level.
 - Ignore rate-limit headers on responses served from cache; they describe an earlier moment.
 
 ### 3.3 Read every response
@@ -100,19 +102,19 @@ Read status and headers before the body. Then:
 | Condition | Action |
 |---|---|
 | 429 or 503 with `Retry-After` | Wait at least that long; add jitter on top, never subtract |
-| Rate-limit headers report remaining quota of 0 | Wait until the stated reset (seconds from now, or epoch time when the value is a large timestamp) |
-| Rate-limit headers report low remaining quota | Slow down before the limit is hit |
+| Rate-limit headers report remaining quota of 0 | Wait until the stated reset (read the value as seconds from now unless the header's specification or the service's documentation says it is an epoch time; a value larger than the current epoch time in seconds can only be an epoch time) |
+| Rate-limit headers report remaining quota that, at the current rate, runs out before the reset | Lower the rate so the remaining quota lasts until the reset |
 | 429, 500, 502, 503, 504, or transport error with no usable header | Retry with capped exponential backoff and full jitter |
 | Any other 4xx | Do not retry; fail with the status |
-| 3xx | Follow up to a fixed hop limit; stop on loops |
+| 3xx | Follow up to a configured hop limit; stop on loops (RFC 9110 §15.4) |
 
 ### 3.4 Bound every retry
 
 - Retry only idempotent operations, or operations protected by an idempotency key. Never retry a non-idempotent call that may have succeeded.
-- Set three limits together: attempts per request (about 3 to 5), a total deadline, and a shared retry budget across the client (for example, retries at most a tenth of requests).
+- Set three limits together: attempts per request, a total deadline, and a shared retry budget across the client. Without a better basis, use Google's defaults: up to three attempts per request and retries at most 10% of requests (Google SRE Book, ch. 21, Handling Overload); fewer when the backoff delays would not fit inside the deadline.
 - Retry at one layer only. Where an SDK or proxy already retries, disable the other layer to avoid multiplication.
-- Cap any server-requested wait. When the wait exceeds the cap (for example five minutes in a batch job), stop and report the reason instead of holding the job open.
-- After repeated consecutive failures from one host, open a circuit: stop calling, report, and probe again after a cool-off.
+- Cap any server-requested wait. Set the cap to the time left in the caller's deadline. When the wait exceeds it, stop and report the reason instead of holding the job open.
+- After repeated consecutive failures from one host, open a circuit: stop calling, report, and probe again after a cool-off. Set the failure count and cool-off in configuration and record their basis with `adr`, as for the hop limit and concurrency.
 
 ### 3.5 Record what the server sends
 
@@ -134,6 +136,15 @@ Specify these cases as offline tests with a mock transport and an injectable clo
 - Only successful responses are cached
 - Non-idempotent methods are not retried
 
+### Assessing a Service
+
+When assessing a service before building against it, report two things separately:
+
+1. **Signals**: the status codes it uses for limiting (429, 503, or others such as 403), `Retry-After`, and any rate-limit headers (`RateLimit-*`, `X-RateLimit-*`, or its own names), observed from real responses where possible. These set the pacing.
+2. **Documented terms**: quotas, caps, concurrency limits and secondary limits the service publishes. These decide whether the planned job fits and how long it takes, and set the floor where no signal is sent.
+
+A missing documented rate is not a gap when the service sends signals. When it sends neither signals nor documented limits, say so, start at the local floor, and treat any ban or challenge as a stop.
+
 ---
 
 ## 5. Review Checklist for Outbound Calls
@@ -147,6 +158,7 @@ Specify these cases as offline tests with a mock transport and an injectable clo
 - [ ] Retries are limited by attempts, deadline, and budget, at one layer, for idempotent calls only
 - [ ] Waits are capped and fail loudly
 - [ ] Tests run offline with an injected clock
+- [ ] Every hard-coded rate figure is the local floor, a documented limit used where the server sends no signal, or a quota used for planning; none replaces a server signal
 
 ---
 
@@ -159,9 +171,10 @@ Specify these cases as offline tests with a mock transport and an injectable clo
 
 ---
 
-## 7. Failure Modes
+## Failure Modes
 
 - Using a fixed delay and ignoring `Retry-After` or rate-limit headers
+- Reporting a missing documented rate as a gap when the server sends signals, or ignoring a documented quota that decides whether the job fits
 - Treating a malformed `Retry-After` as zero, so the client retries immediately
 - Retrying every 4xx, or retrying a POST that may already have taken effect
 - Retrying at the SDK, the client, and the job layer at once, multiplying load

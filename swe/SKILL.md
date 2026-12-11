@@ -1,16 +1,11 @@
 ---
 name: swe
-version: "1.0"
+version: "1.2"
 description: Applies SOLID principles, Fielding's REST architectural constraints,
   Gang of Four design patterns, and Enterprise Integration Patterns to produce
   well-designed, maintainable software. Use when designing software systems, implementing
   code features, making software architecture decisions, or reviewing a code design for principle
   adherence; not for organisations, processes or policy (use system-design).
-theoretical_foundations:
-  - "Robert C. Martin – SOLID principles"
-  - "Roy T. Fielding – Architectural Styles and the Design of Network-based Software Architectures (dissertation, 2000)"
-  - "Gamma, Helm, Johnson, Vlissides – Design Patterns: Elements of Reusable Object-Oriented Software"
-  - "Gregor Hohpe, Bobby Woolf – Enterprise Integration Patterns"
 ---
 
 # Skill: Software Engineering
@@ -45,7 +40,7 @@ theoretical_foundations:
 
 **Input**: Problem description, system context, requirements, existing design, or implementation for review  
 **Output**: Designs, implementations, or architectural decisions grounded in established principles; explicit trade-offs and rationale  
-**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use technical-writer to document the resulting architecture; use system-model when a defect or delivery problem keeps recurring after fixes; use assumption-mapping to test load-bearing assumptions before committing to a direction; use strategy-author to translate architectural decisions into strategic options; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
+**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use technical-writer to document the resulting architecture; use system-model when a defect or delivery problem keeps recurring after fixes; use assumption-mapping to test load-bearing assumptions before committing to a direction; use `tdd` to implement the design test-first; use `adr` to record each significant architectural decision; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
 
 ---
 
@@ -53,11 +48,18 @@ theoretical_foundations:
 
 Produce software designs and implementations that are maintainable, correct, and built on proven foundations. Every design decision must be traceable to a principle, pattern, or constraint — not to convention alone or familiarity with a single approach.
 
+**Foundations**:
+
+- Robert C. Martin – SOLID principles
+- Roy T. Fielding – Architectural Styles and the Design of Network-based Software Architectures (dissertation, 2000)
+- Gamma, Helm, Johnson, Vlissides – Design Patterns: Elements of Reusable Object-Oriented Software
+- Gregor Hohpe, Bobby Woolf – Enterprise Integration Patterns
+
 ---
 
 ## 1. SOLID Principles
 
-Apply all five principles to every design. Surface violations explicitly rather than silently working around them.
+Check every design against all five principles, with depth proportional to its scope and irreversibility (as in 6.2). Surface violations explicitly rather than silently working around them.
 
 ### 1.1 Single Responsibility Principle (SRP)
 
@@ -131,7 +133,7 @@ If a constraint is deliberately violated, name the lost property and justify the
 - Use HTTP methods according to their defined semantics: GET is safe and idempotent; PUT and DELETE are idempotent; POST is neither safe nor idempotent.
 - Implement HATEOAS where independent client evolution matters. Document explicitly when HATEOAS is absent and state the coupling this creates.
 - Use media types to describe representations. Do not rely on URI patterns to communicate semantics.
-- When the code consumes an HTTP service it does not own, apply remote-client-etiquette for pacing, retry, caching, and robots.txt; do not restate those rules here.
+- When the code consumes an HTTP service it does not own, load remote-client-etiquette before designing the client and state in the design how the client learns its limits: which server signals set the pacing, which documented quotas bound the job, and the floor used when the service sends no signal. Do not restate those rules here.
 - Distinguish between an HTTP API and a RESTful API. An HTTP API uses HTTP as a transport; a RESTful API satisfies all applicable Fielding constraints. Both are valid choices for different contexts — but conflating them hides the trade-offs.
 
 ---
@@ -235,7 +237,7 @@ Choose the integration style before selecting patterns:
 - *Content Enricher*: Adds data to a message from an external source before forwarding.
 - *Content Filter*: Removes fields from a message that downstream components do not need.
 - *Normalizer*: Routes messages of different formats through translators to produce a single canonical form.
-- *Canonical Data Model*: Defines a data format independent of any single application. All producers and consumers translate to and from the canonical model. Use when more than two systems exchange the same type of data; it eliminates the n² translator problem.
+- *Canonical Data Model*: Defines a data format independent of any single application. All producers and consumers translate to and from the canonical model. Use when point-to-point translators would outnumber canonical ones: n systems need n(n-1) directional translators against 2n canonical ones which first happens at four systems.
 
 **Messaging Endpoints**
 
@@ -249,7 +251,7 @@ Choose the integration style before selecting patterns:
 
 - Define the message exchange requirement first: fire-and-forget, request-reply, or event notification. Pattern selection follows from this.
 - Prefer Event Message over Command Message when the sender should not dictate receiver behaviour.
-- Use Canonical Data Model when more than two systems exchange the same type of data.
+- Use Canonical Data Model when point-to-point translators would outnumber canonical ones (four or more systems).
 - Use Idempotent Receiver whenever duplicate message delivery is possible — assume it is always possible in messaging systems.
 - Always route undeliverable or unprocessable messages to a Dead Letter Channel. Silent discard is never acceptable.
 - Use Guaranteed Delivery when message loss has business consequences.
@@ -264,7 +266,7 @@ Every non-trivial problem is incompletely understood at the start. Design for re
 
 - State explicitly what is known, what is assumed, and what is unknown at the start of each design session.
 - Identify load-bearing assumptions: if an assumption is wrong, the design changes significantly. These require testing before committing to an architectural direction; use `assumption-mapping` to extract, place and test them.
-- After each iteration, record what changed and why. This produces a decision log that explains the design, not just a solution that implements it.
+- After each iteration, record what changed and why. Record each significant decision with `adr`, so the design is explained, not only implemented.
 
 ### 5.2 Feedback Loops
 
@@ -276,7 +278,7 @@ Every non-trivial problem is incompletely understood at the start. Design for re
 
 - After each significant implementation, evaluate: what did the design get wrong, and why?
 - Prefer small, reversible changes over large irreversible ones. Large irreversible changes require proportionally stronger evidence.
-- Define "done" in terms of observed outcomes, not completed tasks. A feature is done when its intended effect is confirmed in production, not when code is merged.
+- Define "done" in terms of observed outcomes, not completed tasks. A feature is done when its intended effect is observed, by a named observation and a named person or check that confirms it. Until then, report it as "merged, unconfirmed", not as done.
 
 ---
 
@@ -301,7 +303,7 @@ Produce design artefacts proportional to the scope and irreversibility of the de
 - **Interface definitions** before implementation — define the contract before coding to it; interfaces express intent that implementations must honour
 - **Sequence diagrams** for non-trivial interactions between components — state transitions and timing constraints are easiest to reason about before code exists
 - **Data models** when structure is non-trivial or shared across multiple components
-- **Decision log** for each significant architectural choice: options considered, criteria applied, and rationale; include what was explicitly rejected and why
+- **Decision records** for each significant architectural choice, written with `adr`: options considered, criteria applied, rationale, and what was rejected and why
 
 ### 6.3 Design Review
 
@@ -315,7 +317,7 @@ Before proceeding to implementation, verify:
 
 ---
 
-## 7. Failure Modes
+## Failure Modes
 
 - Applying SOLID principles as naming conventions rather than as design constraints that shape dependency structure
 - Calling an HTTP JSON API "REST" without implementing the Uniform Interface constraints — particularly the absence of HATEOAS, which couples clients to server URI conventions

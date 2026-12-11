@@ -1,6 +1,6 @@
 ---
 name: inline-citation
-version: "1.0"
+version: "1.1"
 description: Formats hyperlinked inline citations as Author (Year) anchors placed
   immediately after the claim they support. Use when writing blog posts, technical
   documentation, internal knowledge bases, or web-published research summaries that
@@ -30,7 +30,7 @@ description: Formats hyperlinked inline citations as Author (Year) anchors place
 
 **Output style**:
 
-- Every factual claim carries an inline citation in the canonical form: `<a href="URL">Author (Year)</a>`
+- Every factual claim carries an inline citation in the canonical form: `<a href="URL">Author (Year)</a>` for HTML output, or the target format's own link syntax (in Markdown, `[Author (Year)](URL)`)
 - Flag any claim that cannot be sourced with `[SOURCE NEEDED]`
 - Do not silently omit citations for hard-to-source claims — surface them
 
@@ -55,7 +55,7 @@ description: Formats hyperlinked inline citations as Author (Year) anchors place
 ### Examples
 
 ```html
-<a href="https://www.nber.org/papers/w31161">Brynjolfsson (2023)</a>
+<a href="https://www.nber.org/papers/w31161">Brynjolfsson et al. (2023)</a>
 <a href="https://www.iea.org/reports/oil-market-report-march-2024">IEA (2024)</a>
 ```
 
@@ -68,11 +68,11 @@ description: Formats hyperlinked inline citations as Author (Year) anchors place
 
 Correct:
 
-> AI adoption improves productivity <a href="…">Brynjolfsson (2023)</a>.
+> Access to an AI assistant raised customer-support agents' issues resolved per hour by 14% in one firm's rollout <a href="…">Brynjolfsson et al. (2023)</a>.
 
 Incorrect:
 
-> AI adoption improves productivity. <a href="…">Brynjolfsson (2023)</a>
+> Access to an AI assistant raised customer-support agents' issues resolved per hour by 14% in one firm's rollout. <a href="…">Brynjolfsson et al. (2023)</a>
 
 ---
 
@@ -80,7 +80,8 @@ Incorrect:
 
 - Use the surname for individual authors: `Smith (2022)`
 - Use the organisation name when no clear individual author is identified: `IEA (2024)`
-- Use `et al.` for three or more authors: `Smith et al. (2021)`
+- Name both authors for two authors, joined by "and": `Smith and Jones (2021)`
+- Use `et al.` for three or more authors (APA 7th edition; follow the publication's own style where it names one): `Smith et al. (2021)`
 - Never use generic labels such as "Source" or "Reference"
 
 ---
@@ -146,6 +147,7 @@ If included:
 |---|---|
 | No named author | `<a href="…">World Bank (2023)</a>` |
 | No date available | `<a href="…">UNESCO (n.d.)</a>` |
+| Two authors | `<a href="…">Smith and Jones (2021)</a>` |
 | Three or more authors | `<a href="…">Smith et al. (2021)</a>` |
 | Organisation as author | `<a href="…">IEA (2024)</a>` |
 

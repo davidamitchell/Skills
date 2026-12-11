@@ -1,6 +1,6 @@
 ---
 name: speculation-control
-version: "1.0"
+version: "1.1"
 description: Enforces strict separation between evidence-based statements and
   speculative, interpretive, or subjective content. All non-factual content must
   be explicitly labeled and grounded in known information. Use when producing
@@ -11,7 +11,7 @@ description: Enforces strict separation between evidence-based statements and
 
 ## When Not to Use
 
-- When the task is explicitly creative, fictional, or speculative by design (brainstorming, scenario planning, science fiction)
+- When the task is explicitly creative, fictional, or speculative by design (brainstorming, scenario planning, science fiction): write without labels; for persuasive content use `strategic-persuasion`
 - When all content is clearly framed as opinion or editorial from the outset
 - When the genre or format already makes the speculative nature obvious (e.g., a clearly labelled opinion column)
 
@@ -26,7 +26,7 @@ description: Enforces strict separation between evidence-based statements and
 
 **Output style**:
 
-- Prefix non-factual content with `Speculation:`, `Hypothesis:`, or `Opinion:` as appropriate
+- Label every non-factual statement with one label from Epistemic Labels below
 - Flag any gap in evidence explicitly — do not fill gaps silently
 - Do not mix labeled and unlabeled content within the same sentence
 
@@ -48,10 +48,31 @@ interpretive or subjective material.
 
 ---
 
+## Epistemic Labels
+
+This is the one label set for the library; other skills point here and define none of their own.
+
+| Label | Use when | Needs a request |
+|---|---|---|
+| `[fact]` | A cited, independently verifiable source directly supports the claim (boundary rule in `citation-discipline`) | No |
+| `[inference]` | The claim is reasoned from cited evidence but goes beyond what the source states, including any causal claim no primary source asserts | No |
+| `[assumption]` | The claim is taken as given without evidence because the argument needs it; state why it is reasonable | No |
+| `Hypothesis:` | The claim is proposed for testing; state what would confirm or refute it | No |
+| `Speculation:` | The claim goes beyond what the evidence supports and names no test | Yes |
+| `Opinion:` | The statement is a judgement of value or preference | Yes |
+
+Labelled inference, assumption and hypothesis are the normal tools of analysis and need no request. Unlabelled, each is a failure.
+
+- **Request**: the user's ask, or the question the work answers, explicitly invites speculation or opinion. Record where it does.
+- **Exemption**: a framing section written before the investigation (such as a research item's Context) may hold unlabelled working assumptions and hypotheses where the reviewing skill states the exemption.
+- **Confidence ratings** (such as High, Medium, Low on a finding) grade the strength of a claim; they are not labels and do not replace one.
+
+---
+
 ## Core Principles
 
-1. No speculation is allowed unless explicitly requested and clearly labeled.
-2. No opinion is allowed unless explicitly requested and clearly labeled.
+1. No speculation is allowed unless explicitly requested and labeled `Speculation:`.
+2. No opinion is allowed unless explicitly requested and labeled `Opinion:`.
 3. Interpretive statements must be grounded in evidence and framed as interpretations, not facts.
 4. Subjective language must not be used to mask uncertainty.
 
@@ -62,7 +83,7 @@ interpretive or subjective material.
 ### Speculation
 
 - Speculation may only occur when the user explicitly requests it.
-- All speculative statements must be prefixed: `Speculation:` or `Hypothesis:`.
+- All speculative statements must be prefixed `Speculation:`. A claim with a stated test is a `Hypothesis:` and needs no request.
 - Speculation must follow logically from known information — not be invented.
 
 ### Opinion
@@ -98,8 +119,16 @@ interpretive or subjective material.
 
 Run these steps in order before outputting any document. Do not mark output as complete until all steps pass.
 
-1. **Evaluative and comparative terms scan**: Find every sentence containing the words "right", "correct", "best", "most", "superior", "adequate", "sufficient", "pragmatic", "appropriate", "optimal", or any superlative form. For each sentence, verify it is either: (a) directly supported by a cited source that makes the same evaluative claim, or (b) labeled `Opinion:`, `[inference]`, or `[assumption]`. If neither condition is met, apply the appropriate label or remove the evaluative framing.
-2. **Causal claims scan**: Find every sentence containing causal language ("causes", "leads to", "results in", "degrades when", "is a manifestation of", "is triggered by", "produces", or equivalent constructions). Verify each causal claim is labeled `[inference]` unless a primary source directly asserts the causal relationship. If the source only correlates, narrates, or implies the relationship, the claim must be labeled `[inference]`.
+1. **Evaluative and comparative terms scan**: Find every sentence that judges or ranks something (a verdict of quality, fitness, or rank), for example "right", "correct", "best", "most", "superior", "adequate", "sufficient", "pragmatic", "appropriate", "optimal", or any superlative. For each sentence, verify it is either: (a) directly supported by a cited source that makes the same evaluative claim, or (b) labeled `Opinion:`, `[inference]`, or `[assumption]`. If neither condition is met, apply the appropriate label or remove the evaluative framing.
+2. **Causal claims scan**: Find every sentence that says one thing brings about another, for example "causes", "leads to", "results in", "degrades when", "is a manifestation of", "is triggered by", "produces". Verify each causal claim is labeled `[inference]` unless a primary source directly asserts the causal relationship. If the source only correlates, narrates, or implies the relationship, the claim must be labeled `[inference]`.
+
+---
+
+## Integration
+
+Works alongside:
+
+- `remove-ai-slop`: apply when output also requires surface-level AI pattern removal; run slop removal after epistemic labeling is complete so that structural cleanup does not disturb label placement
 
 ---
 
@@ -111,11 +140,3 @@ Run these steps in order before outputting any document. Do not mark output as c
 - Overconfident language unsupported by evidence
 - Evaluative or comparative judgment ("the right design", "the best available option", "superior to all alternatives") presented as a conclusion without an `Opinion:`, `[inference]`, or `[assumption]` label.
 - Causal claim ("X causes Y", "Y degrades whenever X", "X is a manifestation of Y") stated as an established fact without a primary source directly asserting the causal relationship.
-
----
-
-## Integration
-
-Works alongside:
-
-- [remove-ai-slop](../remove-ai-slop/SKILL.md) — apply when output also requires surface-level AI pattern removal; run slop removal after epistemic labeling is complete so that structural cleanup does not disturb label placement

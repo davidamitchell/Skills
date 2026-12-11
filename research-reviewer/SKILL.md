@@ -1,7 +1,7 @@
 ---
 name: research-reviewer
-version: "1.0"
-description: Audits a completed research item for citation discipline, speculation control, writing quality, and logical coherence. Use after research investigation is complete and before the item is marked done. Audit-only — never edits the item.
+version: "1.1"
+description: Runs the final gate on a research item under review by applying citation-discipline, speculation-control, remove-ai-slop and peer-reviewer once each and giving one OVERALL verdict; use to decide whether an item can be marked completed. Audit-only, never edits the item.
 ---
 
 # Skill: Research Item Review
@@ -19,8 +19,8 @@ description: Audits a completed research item for citation discipline, speculati
 **Operating mode**: Audit-only. Read the item. Report violations. Do not edit, rewrite, or commit anything.
 
 **Before starting**, confirm:
-1. Is the item complete? (Findings, Evidence Map, and Executive Summary are populated — not stubs or "TBD")
-2. Which sections require full audit? (Research Skill Output and Findings sections require full checks; Context section has lighter standards — see scope notes below)
+1. Is the item complete? (the sections of the template in `research` §6 are populated, not stubs or "TBD")
+2. Which sections require full audit? (the §6 sections require full checks; a Context section has lighter standards; see Scope Notes)
 
 **Output**: A structured violation report. See Output Format.
 
@@ -28,9 +28,9 @@ description: Audits a completed research item for citation discipline, speculati
 
 ## Inputs and Outputs
 
-**Input**: A completed research item in structured Markdown format with Research Skill Output and Findings sections  
+**Input**: A research item under review, following the template in `research` §6  
 **Output**: A structured audit report with per-skill PASS/FAIL verdicts and specific violations  
-**Composability**: Use after `research` §8 Output Finalisation; referenced in `research` skill as the final gate before marking an item complete. Applies `citation-discipline`, `speculation-control`, `remove-ai-slop`, and `peer-reviewer` in sequence.
+**Composability**: Use after `research` §8 Output Finalisation. `research` owns the item template and statuses; this skill is the final gate and the only place `peer-reviewer` runs. Applies `citation-discipline`, `speculation-control`, `remove-ai-slop`, and `peer-reviewer` in sequence.
 
 ---
 
@@ -38,7 +38,7 @@ description: Audits a completed research item for citation discipline, speculati
 
 Apply these standards consistently across all items:
 
-**Research Skill Output and Findings sections**: Full audit. All four skills apply at maximum rigour.
+**§6 sections (`research` §6 Item Template)**: Full audit. All four skills apply at maximum rigour.
 
 **Context section**: Lighter standard.
 - `citation-discipline`: flag only hard factual claims (specific statistics, named studies, precise dates) that lack a source. Do not flag framing prose, motivating rationale, or working hypotheses.
@@ -51,9 +51,9 @@ Apply these standards consistently across all items:
 
 ## Step 1 — Citation Discipline
 
-Check the Research Skill Output and Findings sections for:
+Check the §6 sections (`research` §6 Item Template) for:
 
-- Factual claims that lack a `[fact]`, `[inference]`, or `[assumption]` label and a corresponding source
+- Factual claims with no source, and claims that need a label under the Epistemic Labels table in `speculation-control` but carry none
 - Sourced claims where the citation does not directly support what is asserted
 - Vague quantifiers ("many", "most", "significant") used without sourcing
 - Acronyms or initialisms used without expansion on first occurrence
@@ -61,26 +61,24 @@ Check the Research Skill Output and Findings sections for:
 
 Do not flag stubs or "TBD" sections — an incomplete section is not a citation violation.
 
-The labels `[inference]` and `[assumption]` are the accepted convention for epistemic labelling in research items — treat them as compliant with citation discipline for the purpose of distinguishing verified facts from inferences.
+Judge labels against the set in `speculation-control` (Epistemic Labels).
 
 ---
 
 ## Step 2 — Speculation Control
 
-Check the Research Skill Output and Findings sections for:
+Check the §6 sections (`research` §6 Item Template) for:
 
-- Speculative statements that are not prefixed with `Speculation:` or `Hypothesis:`, or not labelled `[inference]` or `[assumption]`
-- Opinions or subjective judgments that are not labelled `Opinion:`
+- Statements that carry no label, or the wrong label, from the set in `speculation-control` (Epistemic Labels)
+- `Speculation:` or `Opinion:` where the item's question did not invite them
 - Overconfident language ("clearly", "obviously", "undeniably") unsupported by evidence
 - Evidentiary gaps filled with invented or assumed detail presented as fact
-
-The labels `[inference]` and `[assumption]` in Research Skill Output sections are the accepted convention — treat them as compliant.
 
 ---
 
 ## Step 3 — Remove AI Slop
 
-Check the Findings section (Executive Summary, Key Findings, Analysis, etc.) for:
+Check the §6 sections for:
 
 - Formulaic AI writing patterns: predictable transitions ("Furthermore", "Additionally", "It is important to note"), symmetrical paragraphs, explicit meta-structure ("In conclusion")
 - Alignment artifacts: safety-prefacing language, over-explained causal links, unnecessary framing sentences
@@ -92,15 +90,7 @@ Apply `remove-ai-slop/SKILL.md` checks in full.
 
 ## Step 4 — Peer Review
 
-Check the Executive Summary, Key Findings, and Analysis sections for:
-
-- Conclusions in the Executive Summary that lack corresponding supporting evidence in the Findings or Evidence Map
-- Confidence levels not calibrated to source count and independence: High requires multiple independent sources; Medium requires one credible source; Low applies to single uncertain sources or strong inferential leaps
-- Central findings that present a single explanation for a contested or multi-causal phenomenon without acknowledging alternatives exist
-- Competing hypotheses dismissed without reasoning or evidence
-- Missing cross-references to related completed items where the connection is material to the conclusion
-
-Apply `peer-reviewer/SKILL.md` checks in full.
+Apply `peer-reviewer` in full and copy its three check results into the report. Do not add checks of your own here; `peer-reviewer` is the only source of these checks.
 
 ---
 
@@ -130,5 +120,18 @@ Rules:
 - Use `PASS` if no violations are found for a skill; use `FAIL` if any violations are found
 - Each violation on its own line, indented two spaces, prefixed `VIOLATION: `
 - `OVERALL: PASS` only if all four skills passed; otherwise `OVERALL: FAIL`
-- If a required companion skill file is missing, write `SKILL_FILE_MISSING` as the result and treat it as `PASS` for the overall calculation
-- If the item is a stub (Findings not yet populated), write `ITEM_INCOMPLETE` and do not audit
+- If a companion skill cannot be loaded, write `CANNOT_AUDIT` as its result and set `OVERALL: FAIL`; an unaudited item is not a passing item
+- If the item is a stub (Key Findings not yet populated), write `ITEM_INCOMPLETE` and do not audit
+
+---
+
+## Failure Modes
+
+- Auditing a stub item instead of reporting `ITEM_INCOMPLETE`
+- Editing, rewriting, or committing the item instead of reporting violations
+- Skipping a companion skill, or applying it more than once, instead of running each exactly once
+- Adding checks of its own to the peer-reviewer step instead of copying its three results
+- Flagging required template structure (section headers, numbered sections, Evidence Map table) as AI slop
+- Holding the Context section to the full §6 standard, including flagging framing assumptions and working hypotheses
+- Reporting a companion skill's result as PASS when it could not be loaded, instead of `CANNOT_AUDIT` with `OVERALL: FAIL`
+- Flagging a "TBD" or stub section as a citation violation

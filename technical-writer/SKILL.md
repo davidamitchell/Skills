@@ -1,6 +1,6 @@
 ---
 name: technical-writer
-version: "1.0"
+version: "1.1"
 description: Produces clear, accurate technical documentation structured for its
   intended audience — developers, operators, or end users. Covers READMEs, API
   references, guides, runbooks, and architecture documents. Use when asked to write,
@@ -13,7 +13,9 @@ description: Produces clear, accurate technical documentation structured for its
 
 - When the task is to write persuasive, marketing, or editorial content — use strategic-persuasion instead
 - When the content is internal analysis or strategy rather than externally consumable documentation — use strategy-author instead
-- When the audience is a single person in a conversational context — structured documentation is unnecessary overhead
+- When the task is recording one decision with its context, alternatives and consequences: use `adr`
+- When the task is to simplify existing expert text for non-experts rather than write documentation: use `plain-language`
+- When the audience is a single person in a conversational context: answer in plain prose, since structured documentation is unnecessary overhead (use `plain-language` if the reader is a non-expert)
 
 ---
 
@@ -92,7 +94,7 @@ Apply the appropriate structure for the document type:
 
 - Trigger: when to use this runbook
 - Scope: what systems are affected
-- Steps: numbered, with commands that can be copied verbatim
+- Steps: numbered, with commands that can be copied verbatim, each preceded by the output it should produce
 - Verification: how to confirm each step succeeded
 - Rollback: what to do if a step fails
 - Owner and review date
@@ -103,7 +105,7 @@ Apply the appropriate structure for the document type:
 - Key components and their responsibilities
 - Data flows between components (describe or diagram)
 - Dependencies, interfaces, and integration points
-- Key design decisions and their rationale
+- Key design decisions, each summarised in one line with a link to its record (write the records with `adr`)
 - Known constraints and limitations
 
 ---
@@ -119,7 +121,7 @@ Apply the appropriate structure for the document type:
 
 ### Accuracy
 
-- Every instruction must be tested or verified against the actual system.
+- Every instruction must be tested or verified against the actual system. When the system cannot be reached, mark the instruction unverified and give the output it is expected to produce, so the first reader who runs it can confirm or correct it.
 - Version-pin all command examples where the output is version-sensitive.
 - Mark content that may become stale (e.g., version numbers, URLs) for periodic review.
 
@@ -151,7 +153,7 @@ Report findings with: location, problem, consequence, and specific recommended c
 
 ---
 
-## 5. Failure Modes
+## Failure Modes
 
 - Writing for the author's satisfaction rather than the reader's task
 - Over-structuring: applying headers, bullets, and tables where prose serves better

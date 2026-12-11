@@ -1,6 +1,6 @@
 ---
 name: backlog-manager
-version: "1.1"
+version: "1.2"
 description: Manages an outcome-focused backlog stored in a single markdown backlog file. Handles
   command-driven operations to add, refine, list, start, complete, and archive work
   items. Each item is tracked with a status, creation date, and a clear observable
@@ -37,9 +37,9 @@ description: Manages an outcome-focused backlog stored in a single markdown back
 
 ## Inputs and Outputs
 
-**Input**: A command string (`Add`, `Refine`, `List`, `Next`, `Start`, `Complete`, `Archive`) with an optional item ID and description  
+**Input**: A command string (`Add`, `Refine`, `Return`, `Note`, `List`, `Next`, `Start`, `Complete`, `Archive`) with an optional item ID and description  
 **Output**: Confirmation of action and/or formatted item(s) from the backlog file  
-**Composability**: Use alongside `strategy-author` (to derive outcomes from strategy) or `research` (to inform item context); use `backlog-worker` to execute ready items and advance them to done
+**Composability**: Receive items from `strategy-author`, `system-design`, `system-model` and `assumption-mapping`, each supplying one Outcome and Context per item; use `research` to inform item context; use `backlog-worker` to execute ready items and advance them to done
 
 ---
 
@@ -147,6 +147,7 @@ If an added item does not meet this standard, it must default to `status: needin
 
 ```
 Add: <title or description>
+Add: Outcome: <outcome> Context: <context>
 ```
 
 Action:
@@ -155,10 +156,10 @@ Action:
 - Create new item at end of file
 - Set `status: needing_refinement`
 - Set `created` and `updated` to today
-- Convert input into a clear outcome statement if possible
+- When the caller supplies an Outcome and Context, keep both verbatim; otherwise convert the input into a clear outcome statement if possible
 - If clarity is insufficient, preserve the original text under Notes and leave Outcome minimal
 
-Do not decompose. Do not infer scope beyond the text.
+One Add creates one item. A skill handing over several items (for example `strategy-author`'s committed actions, or probes from `system-design`) calls Add once per item in the order it supplies. Do not decompose. Do not infer scope beyond the text.
 
 ---
 
@@ -221,6 +222,29 @@ Action:
 
 ---
 
+### Return W-XXXX: <reason>
+
+Action:
+
+- Change status to `needing_refinement`
+- Append the reason to Notes as a dated line
+- Update `updated` date
+
+Apply to a ready or active item whose Outcome cannot yet be met as written.
+
+---
+
+### Note W-XXXX: <text>
+
+Action:
+
+- Append the text to Notes as a dated line
+- Update `updated` date
+
+Do not change status, Outcome or Context.
+
+---
+
 ## 6. Constraints
 
 - No deletion
@@ -243,3 +267,16 @@ On session start:
    - Valid statuses
    - Each item contains an Outcome section
 3. Report only if inconsistencies exist
+
+---
+
+## Failure Modes
+
+- Creating a second backlog beside an existing one, or creating the file before the location is confirmed
+- Relying on remembered backlog contents instead of reading the file fresh at session start
+- Marking an item `ready` when its Outcome describes tasks or implementation steps rather than an observable result
+- Changing an item's status without an explicit command
+- Reordering, deleting, or reusing the ID of an existing item
+- Decomposing an added item or inferring scope beyond the supplied text
+- Adding commentary to `List` or `Next` output, or volunteering a prioritisation opinion
+- Rewriting an Outcome during a command other than `Refine`

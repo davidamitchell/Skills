@@ -1,6 +1,6 @@
 ---
 name: research
-version: "1.1"
+version: "1.3"
 description: Performs rigorous, evidence-driven research using recursive decomposition,
   iterative verification loops, and disciplined reasoning. Use when asked to research
   a topic, investigate a question, or gather and synthesize evidence into structured
@@ -38,7 +38,7 @@ description: Performs rigorous, evidence-driven research using recursive decompo
 
 **Input**: Research question or topic, with optional scope constraints and source preferences  
 **Output**: Structured findings containing executive summary, key findings, evidence map, assumptions, analysis, risks, and open questions  
-**Composability**: Use before strategy-author (to ground strategy in evidence); use alongside citation-discipline (to bind every claim to a source) and speculation-control (to label all non-factual content) for full epistemic rigour; both skills apply throughout the investigation and synthesis phases
+**Composability**: Use after `research-question`, which validates and scopes the question before investigation starts; use before strategy-author (to ground strategy in evidence); use alongside citation-discipline (to bind every claim to a source) and speculation-control (to label all non-factual content) for full epistemic rigour; both skills apply throughout the investigation and synthesis phases
 
 ---
 
@@ -84,7 +84,7 @@ Label every key finding with its confidence level in the synthesis output. Do no
 
 ## Tool Awareness
 
-If MCP tools (web search, file access, database connectors) are available, use them to extend the evidence base. Refer to the project's AGENTS.md § MCP Configuration for the list of configured tools and their scope. When no external tools are available, state this at the start of the output and note that findings are limited to training-data knowledge with a knowledge cutoff.
+If MCP tools (web search, file access, database connectors) are available, use them to extend the evidence base. Refer to the consuming project's instructions for the list of configured tools and their scope. When no external tools are available, state this at the start of the output and note that findings are limited to training-data knowledge with a knowledge cutoff.
 
 ---
 
@@ -104,7 +104,7 @@ In all modes: label inferences, state confidence levels, and surface unresolved 
 
 - Restate the research question.
 - Identify scope, constraints, definitions, and required outputs.
-- Search `completed` and `reviewing` research items for prior related work. If a completed or reviewing item is directly relevant, cite it as prior art in the evidence map and note where its findings apply or conflict with the current investigation.
+- Search research items that are under review or completed (see §6 Item Template and Statuses) for prior related work. If such an item is directly relevant, cite it as prior art in the evidence map and note where its findings apply or conflict with the current investigation.
 
 ---
 
@@ -134,7 +134,9 @@ function RESEARCH(question):
 
 ## 2. Investigation Loop
 
-For each atomic question, run an iterative evidence-gathering loop:
+For each atomic question, first write the answer you expect and the evidence that would refute it. After the loop, record in the §2 output whether the prediction held and, on a miss, which belief was wrong. A miss is information about the starting assumptions, not an error to hide.
+
+Then run an iterative evidence-gathering loop:
 
 ```
 loop until evidence_sufficient or limits_reached:
@@ -146,6 +148,8 @@ loop until evidence_sufficient or limits_reached:
   identify contradictions
   update evidence map
 ```
+
+`limits_reached` means the constraint mode's budget is spent, or a full round of searching added no new independent source. When it ends the loop before the evidence is sufficient, say so and lower the claim's confidence.
 
 ### Evidence sufficiency criteria
 
@@ -163,7 +167,7 @@ Every source in the evidence map must carry one of two marks:
 
 Never mark a source `[x]` unless it was actually read and its claim explicitly extracted. List all `[ ]` sources in a separate "Identified but not consulted" section in the evidence map. Do not cite an unconsulted source as evidence for any claim.
 
-**Every source entry must include a URL** — use `[Display Name](https://url)` or a bare `https://url`. Sources listed as plain text without a link are incomplete; the published site cannot render them as clickable links and claims cannot be independently verified. If a source is a book or paywalled paper, link to the best available public reference (DOI, publisher page, arXiv, Google Scholar, or WorldCat).
+**Every source entry must include a URL** — use `[Display Name](https://url)` or a bare `https://url`. Sources listed as plain text without a link are incomplete; a reader cannot follow them and claims cannot be independently verified. If a source is a book or paywalled paper, link to the best available public reference (DOI, publisher page, arXiv, Google Scholar, or WorldCat).
 
 ---
 
@@ -171,7 +175,7 @@ Never mark a source `[x]` unless it was actually read and its claim explicitly e
 
 For every claim:
 
-- Separate **facts**, **inferences**, and **assumptions**.
+- Separate **facts**, **inferences**, and **assumptions**, labelled with the set in `speculation-control` (Epistemic Labels).
 - Make assumptions explicit and justified.
 - Quantify uncertainty using ranges or confidence levels.
 - Avoid narrative glue, causal leaps, or unsupported generalisations.
@@ -183,7 +187,7 @@ For every claim:
 After drafting findings, run a self-consistency cycle:
 
 ```
-loop until no contradictions remain:
+loop until a full pass finds no new contradiction:
   scan for internal inconsistencies
   scan for unsupported leaps
   scan for ambiguous terms
@@ -200,10 +204,10 @@ If contradictions cannot be resolved, present competing interpretations.
 
 ## 5. Depth & Breadth Expansion Loop
 
-Re-evaluate findings through multiple analytical lenses:
+Re-evaluate findings through each analytical lens the question's causes or stakeholders make relevant (for example technical, economic, regulatory, historical, behavioural). Name any lens skipped and why.
 
 ```
-for lens in [technical, economic, regulatory, historical, behavioural]:
+for lens in relevant_lenses:
   re-evaluate findings through lens
   add new insights or constraints
 ```
@@ -214,13 +218,20 @@ for lens in [technical, economic, regulatory, historical, behavioural]:
 
 Produce a structured output containing:
 
-- Executive summary
-- Key findings
-- Evidence map
+- Executive Summary
+- Key Findings
+- Evidence Map
 - Assumptions
 - Analysis
-- Risks, gaps, uncertainties
-- Open questions
+- Risks, Gaps, and Uncertainties
+- Open Questions
+
+### Item Template and Statuses
+
+This skill owns the research-item template and lifecycle; companion skills refer here rather than define their own.
+
+- **Template**: the seven sections above, with these names, in that order, plus a Sources section listing every cited source with its URL or DOI. A Context section written before the investigation may precede them.
+- **Statuses**: an item is *in progress* while §0 to §8 run, *under review* once §8 passes and `research-reviewer` is auditing, and *completed* once `research-reviewer` reports `OVERALL: PASS`. Return an item under review to in progress on `OVERALL: FAIL`. Use the consuming project's status names for these three states where it defines them.
 
 ### Output Quality
 
@@ -258,43 +269,30 @@ Stop only when:
 - Every acronym and initialism is expanded on first use
 - Every non-self-evident domain term is linked to an authoritative definition
 
+---
+
 ## 8. Output Finalisation
 
-Before marking output complete, run all four companion skill pre-output checks in order. Do not output until all four pass.
+Before putting the item under review, run each companion skill's own checklist on the §6 sections. Do not copy or restate those checklists here; the companion skill is the only source of its checks.
 
-### 8.1 Citation-discipline pre-output checklist
+1. `citation-discipline`: its pre-output checklist
+2. `speculation-control`: its pre-output scan
+3. `remove-ai-slop`: its pre-commit checklist
 
-Apply the full pre-output checklist from `citation-discipline/SKILL.md`:
+Fix every failure before continuing. Do not run `peer-reviewer` here: `research-reviewer` runs it once, as part of the final gate.
 
-- **Acronym scan** — every acronym and initialism expanded on first use
-- **Citation check** — every factual claim has a URL or DOI; no bare assertions
-- **Source URL check** — every source entry in the evidence map and `## Sources` section includes a URL; plain-text source entries without a link are incomplete
-- **Web-search-synthesis prohibition** — no claim attributed to "multiple sources" without naming each source explicitly
-- **Primary-source requirement** — secondary sources traced to their primary source where accessible
-- **Scope-match check** — no source cited for a claim outside its stated scope
-- **Epistemic label audit** — every inference labelled as inference; every assumption labelled as assumption
+---
 
-### 8.2 Speculation-control pre-output scan
+## Failure Modes
 
-Apply the full pre-output scan from `speculation-control/SKILL.md`:
-
-- **Evaluative/comparative terms scan** — terms such as "better", "worse", "significant", "major", "leading", "important" must be anchored to a stated criterion or removed
-- **Causal claims scan** — every "X causes Y" or "X leads to Y" statement must cite a source or be explicitly labelled as inference
-
-### 8.3 Remove-ai-slop pre-commit scan
-
-Apply the mandatory pre-commit scan from `remove-ai-slop/SKILL.md`. All five checks must pass:
-
-1. **Enumeration-and-convergence** — no sentence matching "N independent [sources/fields] — X, Y, Z — converge on..." (or close variants); rewrite to state the point directly
-2. **Symmetrical contrast** — no "Higher X requires... Lower X requires... The design sits at..." scaffolding; state the design choice directly
-3. **Near-verbatim repetition** — no claim restated in substance across multiple sections with only surface word substitution
-4. **Over-explained causality** — no narration of the obvious ("directly supporting the claim", "which demonstrates the point"); let evidence speak
-5. **Repeated sentence-opening pattern** — no three or more consecutive paragraphs opening with the same syntactic structure
-
-### 8.4 Peer-review pre-output check
-
-Apply the checks from `peer-reviewer/SKILL.md`. All three checks must pass:
-
-1. **Logical coherence and evidence sufficiency** — every conclusion in the Executive Summary is traceable to evidence in the Findings or Evidence Map; confidence levels are calibrated to source count and independence per the Confidence Calibration table above (High = multiple independent sources, Medium = one credible source, Low = single or uncertain source / strong inferential leap)
-2. **Alternative explanations** — at least one major competing hypothesis or alternative interpretation is addressed for any contested or multi-causal finding; alternatives are either integrated or excluded with stated reasoning
-3. **Cross-item integration** — any conclusion that depends on, contradicts, or extends a related completed item includes a cross-reference to that item
+- Starting investigation without confirming the question, constraints, output format, and constraint mode
+- Marking a source `[x]` that was not actually read, or citing an unconsulted source as evidence
+- Listing a source with no URL or DOI link
+- Treating a tertiary source as the sole basis for a claim
+- Resolving a conflict between primary sources silently instead of reporting both and stating which is adopted and why
+- Giving one aggregate confidence rating instead of labelling each key finding independently
+- Embedding assumptions or causal leaps in factual prose without an epistemic label
+- Writing an executive summary that describes the report's structure instead of stating the core finding
+- Lowering rigour under a bounded or rapid mode without stating the downgrade
+- Investigating an atomic question without first stating the expected answer and its refuter
+- Running `peer-reviewer` during finalisation instead of leaving it to `research-reviewer`

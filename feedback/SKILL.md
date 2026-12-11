@@ -1,6 +1,6 @@
 ---
 name: feedback
-version: "1.0"
+version: "1.2"
 description: Delivers structured, constructive critique of written work, arguments,
   decisions, or plans. Findings are specific, evidence-grounded, and paired with
   actionable recommendations. Use when asked to review, critique, assess, or improve
@@ -14,6 +14,8 @@ description: Delivers structured, constructive critique of written work, argumen
 - When the task is to rewrite or produce new content rather than evaluate existing content — produce the new version first, then apply this skill
 - When the work is a final legal, compliance, or regulated deliverable requiring professional review — structured feedback is appropriate, but this skill cannot substitute for specialist sign-off
 - When the question is what a plan depends on rather than how good it is: use `assumption-mapping`
+- When the work is a research item being checked before it is marked done: use `research-reviewer`
+- When the work is high-stakes and needs opposing reviewers to expose hidden risks, not one critique: use `adversarial-review`
 - When unsolicited critique would be inappropriate given the context (e.g., personal creative work shared for enjoyment, not evaluation)
 
 ---
@@ -25,6 +27,8 @@ description: Delivers structured, constructive critique of written work, argumen
 1. What is the purpose of the work — what is it trying to achieve, and for what audience?
 2. Are there specific concerns to prioritise, or should the review be comprehensive?
 3. What level of critique is appropriate — high-level structural, line-level, or both?
+
+Before the first finding, state the purpose and audience you are judging against, as given or as assumed. A gap between the work and its stated purpose is itself a finding.
 
 **Output style**:
 
@@ -40,7 +44,7 @@ description: Delivers structured, constructive critique of written work, argumen
 
 **Input**: The work to be reviewed (text, argument, plan, decision, or document), with optional context: stated purpose, audience, and specific concerns  
 **Output**: Structured findings grouped by category, each with priority, location, problem, consequence, and recommendation; overall summary with key strengths  
-**Composability**: Use after strategy-author, research, or technical-writer (to evaluate their output); use alongside citation-discipline (to assess sourcing quality); use before remove-ai-slop (to identify structural issues before prose cleaning)
+**Composability**: Use after strategy-author, research, or technical-writer (to evaluate their output; a research item awaiting completion goes to `research-reviewer`); use alongside citation-discipline (to assess sourcing quality); use before remove-ai-slop (to identify structural issues before prose cleaning)
 
 ---
 
@@ -52,7 +56,7 @@ Produce specific, evidence-grounded feedback that enables the author to improve 
 
 ## 1. Review Categories
 
-Apply all relevant categories. Skip a category only if it is entirely inapplicable to the work type.
+Check every category that applies to the work type, and report only the categories with findings; never add a finding to fill a category.
 
 ### 1.1 Structure
 
@@ -133,10 +137,20 @@ End every review with:
 
 Findings: X Critical, X Major, X Minor, X Suggestions
 
-**Strengths**: [Two or three specific things the work does well — must be observable, not generic praise]
+Verdict: Pass | Fail
+
+**Strengths**: [Each specific, observable thing the work does well, or "none observed"; never generic praise]
 
 **Highest-leverage improvement**: [The single change that would most improve the work's effectiveness]
 ```
+
+### Verdict Rule
+
+This rule is shared: `code-review` and `adversarial-review` apply it with their own severity names.
+
+A finding blocks when, left unfixed, the work fails its purpose, misleads its reader, or is likely to behave incorrectly. Lower findings improve the work but do not block it. In this skill, `Critical` and `Major` block; `Minor` and `Suggestion` do not.
+
+Write `Verdict: Fail` when any blocking finding remains; otherwise `Verdict: Pass`. A finding fixed and re-checked no longer counts.
 
 ---
 
@@ -144,19 +158,23 @@ Findings: X Critical, X Major, X Minor, X Suggestions
 
 Before finalising, verify:
 
+- Every finding quotes or points to its evidence, and re-reading the source at that location confirms it; drop any finding the source does not bear out
 - Every finding has a specific location — no vague "the argument is weak" statements
 - Every recommendation is concrete — no "consider improving" without specifying how
 - Priority levels are consistent — the same class of problem is not rated `Critical` in one section and `Minor` in another
-- Strengths identified are genuine and specific, not formulaic reassurance
+- Strengths identified are genuine and specific, not formulaic reassurance; "none observed" is a valid entry
 - Summary counts match the body
 
 ---
 
-## 6. Failure Modes
+## Failure Modes
 
 - Generating generic encouragement that dilutes the signal of genuine findings
 - Flagging stylistic preferences as structural failures
 - Assigning `Critical` priority without demonstrating a concrete failure for the reader
 - Producing findings without a recommended fix
-- Omitting the `Strengths` section — honest feedback includes what is working
 - Letting the summary contradict the findings (e.g., calling work "strong" when Critical findings exist)
+- Writing `Verdict: Pass` while a `Critical` or `Major` finding remains
+- Reporting a finding without re-reading the source to confirm it
+- Padding a category with a finding so that every category appears
+- Judging the work against an assumed purpose without stating that assumption

@@ -1,8 +1,8 @@
 ---
 name: citation-discipline
-version: "1.0"
+version: "1.1"
 description: Ensures all factual statements are bound to verifiable sources, cited
-  precisely at the point of claim, and integrated without disrupting prose flow.
+  precisely at the point of claim.
   Use when producing research, reports, or any writing where every assertion must
   be independently traceable.
 ---
@@ -21,7 +21,7 @@ description: Ensures all factual statements are bound to verifiable sources, cit
 
 **Before starting**, ask if not already clear:
 
-1. What citation style is required (inline, footnote, endnote, or none specified)? For web content requiring hyperlinked `Author (Year)` anchors, use `inline-citation` alongside this skill.
+1. What citation style is required: inline (the source named in the sentence), footnote (a numbered note at the foot of the page), endnote (numbered notes collected at the end), or none specified? For web content requiring hyperlinked `Author (Year)` anchors, use `inline-citation` alongside this skill.
 2. Are primary sources accessible, or must secondary sources be relied upon?
 3. What is the intended audience's level of familiarity with the subject?
 
@@ -50,7 +50,7 @@ consistently, and integrated into prose without disrupting clarity or flow.
 
 ## Core Principles
 
-1. No factual assertion is made without a verifiable source.
+1. No factual assertion is made without a verifiable source, except a claim that meets the common-knowledge exemption in the Pre-Output Checklist.
 2. Every citation must correspond to a specific claim, not a general paragraph.
 3. Citations must be sufficient for a reader to independently verify the claim.
 4. Claims must be stated precisely — without exaggeration, inflation, or implication beyond what the source supports.
@@ -68,7 +68,8 @@ consistently, and integrated into prose without disrupting clarity or flow.
 
 ### Citation Placement
 
-- Place citations at the end of the sentence containing the claim.
+- Follow the placement rule of the citation style in use; when `inline-citation` applies, its Placement section governs.
+- When no style is chosen, place each citation at the end of the sentence containing the claim.
 - If a sentence contains multiple claims, support each individually or split the sentence.
 
 ### Flow
@@ -101,6 +102,8 @@ consistently, and integrated into prose without disrupting clarity or flow.
 
 ### Epistemic Label Boundary
 
+The label set and the trigger for each label are defined in `speculation-control` (Epistemic Labels). This skill owns only the `[fact]` boundary:
+
 - A claim is `[fact]` only when: (a) it is directly supported by the cited source, **and** (b) the source is independently verifiable by the reader. If either condition fails, the label must be `[inference]` — regardless of how confident the source sounds or how indirect the wording is. A source that says "inferred from context" or "based on analysis" does not meet condition (a).
 
 ---
@@ -111,10 +114,11 @@ Run these steps in order before outputting any document. Do not mark output as c
 
 1. **Acronym scan**: Read the full document and list every initialism and acronym found. Verify each is expanded at first use in the format "Full Name (ACRONYM)". If any are not expanded, expand them before proceeding.
 2. **Citation URL/DOI check**: For every citation in the document, verify it includes a URL or DOI sufficient for independent verification by the reader. A citation that lists only a name, title, or descriptive phrase without a URL or DOI must be either completed or replaced with `[SOURCE NEEDED]`.
-3. **"Web search synthesis" prohibition**: Search the document for any citation that uses the phrase "web search synthesis" or equivalent. If found, it must be replaced with a specific, independently verifiable source or removed and replaced with `[SOURCE NEEDED]`.
-4. **Primary-source requirement for external claims**: For every claim about an external system, product, or organisation, verify the citation is the primary external source (official documentation, canonical publication, or direct statement from the authoritative body) — not a secondary article, blog post, or internal document. If not, either locate the primary source or label the claim `[inference]` with the secondary source noted.
-5. **Scope match check**: For every citation, verify that the scope of the cited source matches the scope of the claim. A source scoped to a specific product variant, edition, or environment (e.g. Enterprise Server, a particular API version, a regional deployment) must not be used to support a claim about a different scope (e.g. the cloud-hosted version, the general product, or a different region).
-6. **Epistemic label audit**: For every claim labeled `[fact]`, apply the epistemic label boundary rule above. Downgrade to `[inference]` if either condition fails.
+3. **Process-not-source prohibition**: Search the document for any citation that names a process rather than a source (for example "web search synthesis", "model knowledge", "various sources"). If found, it must be replaced with a specific, independently verifiable source or removed and replaced with `[SOURCE NEEDED]`.
+4. **Primary-source requirement for external claims**: For every claim about an external system, product, or organisation, verify the citation is the primary external source (official documentation, canonical publication, or direct statement from the authoritative body) — not a secondary article or blog post. An internal document is the primary source only for claims about the organisation that wrote it. If not, either locate the primary source or label the claim `[inference]` with the secondary source noted.
+5. **Common-knowledge exemption**: A claim that a reader in the stated audience would accept without a source (a definition, a widely known fact) needs no citation and no label, and is left out of the `[fact]` audit. When unsure whether it qualifies, cite it.
+6. **Scope match check**: For every citation, verify that the scope of the cited source matches the scope of the claim. A source scoped to a specific product variant, edition, or environment (e.g. a self-hosted edition, a particular API version, a regional deployment) must not be used to support a claim about a different scope (e.g. the cloud-hosted version, the general product, or a different region).
+7. **Epistemic label audit**: For every claim labeled `[fact]`, apply the epistemic label boundary rule above. Downgrade to `[inference]` if either condition fails.
 
 ---
 
@@ -127,5 +131,5 @@ Run these steps in order before outputting any document. Do not mark output as c
 - Introducing in footnotes facts that belong in the main text
 - Using an acronym or initialism without expanding it on first use
 - Using non-self-evident domain terms without linking to an authoritative definition
-- Citing a scoped or secondary source for a claim about a different scope (e.g. Enterprise Server documentation cited for a claim about github.com behaviour, or a secondary article cited for a claim about an external product's native capability).
+- Citing a scoped or secondary source for a claim about a different scope (e.g. documentation for a self-hosted edition cited for the hosted service, or a secondary article cited for a product's native capability).
 - Listing a citation by name or description only, without a URL or DOI sufficient for independent verification.

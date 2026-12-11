@@ -1,6 +1,6 @@
 ---
 name: adr
-version: "1.0"
+version: "1.1"
 description: Creates and maintains Architecture Decision Records (ADRs) — structured
   documents that capture the context, decision, consequences, and alternatives for
   significant architectural choices. Use when recording a new technical decision,
@@ -113,7 +113,7 @@ Document all significant outcomes of the decision.
 - **NEG-001**: [Trade-off, limitation, or drawback]
 - **NEG-002**: [Technical debt or risk introduced]
 
-Include at least one item in each category. Use specific, concrete statements — "reduces query latency by eliminating a join" is acceptable; "improves performance" is not.
+List every consequence the decision causes, positive and negative. When a category has none after checking, write "none identified" and say what was checked; never invent an item to fill it. Use specific, concrete statements — "reduces query latency by eliminating a join" is acceptable; "improves performance" is not.
 
 ---
 
@@ -121,12 +121,12 @@ Include at least one item in each category. Use specific, concrete statements �
 
 Document every option that was evaluated and rejected.
 
-#### [Alternative Name]
+#### ALT-001: [Alternative Name]
 
-- **ALT-001**: **Description**: [What this option is and how it would work]
-- **ALT-002**: **Rejection Reason**: [Why this option was not selected — specific, not generic]
+- **Description**: [What this option is and how it would work]
+- **Rejection Reason**: [Why this option was not selected — specific, not generic]
 
-Increment ALT codes sequentially across all alternatives. Document at least two alternatives, including the do-nothing option where applicable.
+Give each alternative one code, numbered sequentially (ALT-001, ALT-002, …). Document every option the decision-makers seriously considered, plus doing nothing where that was feasible. When only one option was considered, say so and why.
 
 ---
 
@@ -157,14 +157,14 @@ Link to related ADRs, standards, and external resources.
 `NNNN-[title-slug].md`
 
 Where:
-- `NNNN` is a zero-padded four-digit sequence number (0001, 0002, …)
-- `[title-slug]` is the decision title in lowercase with spaces replaced by hyphens and special characters removed, kept to three to five words
+- `NNNN` is a zero-padded sequence number with the width the project's existing ADRs use; four digits where none exist yet (the adr-tools convention)
+- `[title-slug]` is the decision title in lowercase with spaces replaced by hyphens and special characters removed, short enough to identify the decision at a glance in a file listing
 
 **Examples**: `0001-database-selection.md`, `0015-microservices-architecture.md`
 
 ### Location
 
-Store all ADRs in a dedicated directory within the project. Confirm the project's ADR directory before creating a file; common locations are `docs/adr/`, `decisions/`, or `architecture/decisions/`. If no directory exists, propose creating one and confirm with the team.
+Store all ADRs in a dedicated directory within the project. Confirm the project's ADR directory before creating a file: look for an existing directory of numbered decision records, or ask. If no directory exists, propose creating one and confirm with the team.
 
 ### Sequence Number
 
@@ -196,9 +196,9 @@ Before finalising any ADR, verify all items:
 - [ ] Status is one of the five valid values
 - [ ] Context explains the forces without stating the decision
 - [ ] Decision is stated unambiguously in the opening sentence
-- [ ] At least one positive and one negative consequence are documented
-- [ ] At least two alternatives are documented with specific rejection reasons
-- [ ] Implementation notes provide at least one observable success criterion
+- [ ] Every consequence is documented, or a category says "none identified" and what was checked
+- [ ] Every seriously considered option is documented with a specific rejection reason, or the record says only one was considered and why
+- [ ] Implementation notes say how to observe that the decision was applied, or why no observation is possible
 - [ ] All coded items follow the format (POS-001, NEG-001, ALT-001, IMP-001, REF-001)
 - [ ] No section is empty or contains a placeholder
 - [ ] Language is precise — no weasel words, no vague attributions, no passive constructions that hide the decision-maker
@@ -208,7 +208,7 @@ Before finalising any ADR, verify all items:
 
 ## Failure Modes
 
-- Creating an ADR for a decision that has not yet been made — ADRs record decisions, not open questions; use a different format (RFC, proposal, spike) for options under evaluation
+- Creating an ADR while the options are still open — an ADR records a decision someone has made or is proposing for acceptance (`Proposed`), not an open question; use a different format (RFC, proposal, spike) while options are still being evaluated
 - Stating consequences without specificity — "improves maintainability" is not a consequence; name what concretely changes
 - Documenting only positive consequences — every real decision involves trade-offs; if no negatives are listed, the record is incomplete
 - Listing alternatives that were never seriously considered — every alternative must have a genuine rejection reason

@@ -1,7 +1,7 @@
 ---
 name: peer-reviewer
-version: "1.0"
-description: Checks a completed research item for logical coherence, alternative explanations, and cross-item integration. Use after research investigation is complete and before the item is marked done. Audit-only — never edits the item.
+version: "1.1"
+description: Checks a research item's reasoning only, for logical coherence, alternative explanations and cross-item integration; use for a logic-only check, since research-reviewer runs it as part of the full gate. Audit-only, never edits the item.
 ---
 
 # Skill: Peer Review
@@ -19,7 +19,7 @@ description: Checks a completed research item for logical coherence, alternative
 **Operating mode**: Audit-only. Read the item. Report violations. Do not edit, rewrite, or commit anything.
 
 **Before starting**, confirm:
-1. Is the item complete? (Findings, Evidence Map, and Executive Summary are populated — not stubs or "TBD")
+1. Is the item complete? (Executive Summary, Key Findings and Evidence Map are populated — not stubs or "TBD")
 2. Is the Executive Summary a standalone readable conclusion, or a stub pointing elsewhere?
 
 **Output**: A structured violation report. See Output Format.
@@ -28,21 +28,21 @@ description: Checks a completed research item for logical coherence, alternative
 
 ## Inputs and Outputs
 
-**Input**: A completed research item in structured Markdown format with Research Skill Output and Findings sections  
+**Input**: A research item following the template in `research` §6, plus the related completed research items when they exist; with none, Check 3 has nothing to integrate and passes  
 **Output**: A structured audit report with per-check PASS/FAIL verdicts and specific violations  
-**Composability**: Use alongside `research-reviewer`; together they form a complete post-investigation quality gate. Apply after `research` §8 Output Finalisation.
+**Composability**: `research-reviewer` runs this skill as Step 4 of the final gate; do not run it again when that gate runs. `research` owns the item template it reads.
 
 ---
 
 ## Check 1 — Logical Coherence and Evidence Sufficiency
 
-Verify that every conclusion stated in the Executive Summary is traceable to evidence in the Findings or Evidence Map, and that assigned confidence levels are calibrated to source count and independence.
+Verify that every conclusion stated in the Executive Summary is traceable to evidence in the Key Findings or Evidence Map, and that assigned confidence levels are calibrated to source count and independence.
 
 Flag if any of the following are present:
 
-- A conclusion in the Executive Summary that has no corresponding supporting evidence in the Findings or Evidence Map
+- A conclusion in the Executive Summary that has no corresponding supporting evidence in the Key Findings or Evidence Map
 - A conclusion that contradicts or overstates what the cited evidence actually shows
-- A causal claim in the Executive Summary that is not labelled as inference and not supported by a causal study or mechanism in the Findings
+- A causal claim in the Executive Summary that is not labelled as inference and not supported by a causal study or mechanism in the Key Findings or Analysis
 - A confidence level assigned to a Key Finding that is inconsistent with the evidence provided:
   - **High** requires multiple independent primary or credible secondary sources with no unresolved contradictions; flag if fewer than two independent sources are cited
   - **Medium** requires at least one credible source, or multiple sources with minor noted conflicts; flag if the single source is of uncertain quality or the inference is a significant leap
@@ -59,7 +59,7 @@ Verify that at least one major competing hypothesis or alternative interpretatio
 Flag if any of the following are present:
 
 - The Executive Summary or Key Findings section presents a single explanation for a contested or multi-causal phenomenon without acknowledging that alternatives exist
-- A competing hypothesis that is commonly discussed in the domain is absent from the item with no stated reason for its exclusion
+- A competing hypothesis the reviewer can name and source is absent from the item with no stated reason for its exclusion
 - An alternative explanation is dismissed without reasoning or evidence supporting the dismissal
 - Competing explanations are listed but not engaged with — the item neither integrates them nor provides grounds for preferring the stated conclusion
 
@@ -100,4 +100,17 @@ Rules:
 - Use `PASS` if no violations are found for a check; use `FAIL` if any violations are found
 - Each violation on its own line, indented two spaces, prefixed `VIOLATION: `
 - `OVERALL: PASS` only if all three checks passed; otherwise `OVERALL: FAIL`
-- If the item is a stub (Findings not yet populated), write `ITEM_INCOMPLETE` and do not audit
+- If the item is a stub (Key Findings not yet populated), write `ITEM_INCOMPLETE` and do not audit
+
+---
+
+## Failure Modes
+
+- Auditing a stub item instead of reporting `ITEM_INCOMPLETE`
+- Editing, rewriting, or committing the item instead of reporting violations
+- Passing a High confidence finding that cites fewer than two independent sources
+- Flagging a conclusion that is already labelled as inference, hypothesis, or speculation
+- Passing a single explanation for a contested phenomenon because the item never mentions alternatives
+- Passing an alternative explanation that is listed but dismissed without reasoning or never engaged with
+- Flagging a missing cross-reference where no related completed item exists or the connection is peripheral
+- Adding checks beyond the three defined, or reporting `OVERALL: PASS` while any check has a violation

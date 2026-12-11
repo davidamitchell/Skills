@@ -1,6 +1,6 @@
 ---
 name: tdd
-version: "1.0"
+version: "1.1"
 description: Guides implementation of any feature or fix using test-driven development;
   use when writing new production code, fixing bugs, or changing existing behaviour.
 ---
@@ -9,7 +9,7 @@ description: Guides implementation of any feature or fix using test-driven devel
 
 ## When Not to Use
 
-- When the work is a throwaway spike or prototype that will be deleted before merging — confirm with your partner before treating any code as throwaway
+- When the work is a throwaway spike or prototype that will be deleted before merging — confirm with the user before treating any code as throwaway
 - When writing configuration, migrations, or generated code that has no testable logic of its own — generated code that contains conditional logic is not exempt
 - When the existing codebase has no test infrastructure at all and establishing it is out of scope — in that case, stop and flag the gap rather than silently skipping tests
 
@@ -157,7 +157,7 @@ Structure the test suite as a pyramid: many fast, focused unit tests at the base
 ### Unit Tests (base — majority)
 
 - Test a single unit of logic in isolation
-- Run in milliseconds; the full suite must run in seconds
+- Run fast enough that the whole unit suite can run after every change without breaking the Red-Green-Refactor rhythm
 - Cover the normal path, all boundary conditions, and all error paths
 - Do not cross process, network, or filesystem boundaries unless the boundary is the unit under test
 
@@ -206,7 +206,7 @@ Sources of strong oracles:
 
 ### Partition Testing
 
-Divide the input domain into equivalence classes — sets of inputs expected to trigger the same behaviour. Select at least one test per class. Tests within a class are redundant; tests across classes are not.
+Divide the input domain into equivalence classes — sets of inputs expected to trigger the same behaviour. Select at least one test per class (equivalence partitioning, Myers, The Art of Software Testing). Tests within a class are redundant; tests across classes are not.
 
 Required partitions to cover for any input:
 
@@ -247,7 +247,7 @@ Two tests that test the same behaviour under the same conditions are redundant. 
 
 | Rationalization | Response |
 |---|---|
-| "Too simple to test" | Simple code breaks. The test takes less than a minute. |
+| "Too simple to test" | Simple code breaks, and a test for simple code is quick to write. |
 | "I'll write tests after" | Tests written after pass immediately. A passing test that was never red proves nothing. |
 | "I already manually tested it" | Manual testing is ad-hoc, unrepeatable, and leaves no record. It is not equivalent to an automated test. |
 | "Tests after achieve the same goals" | Tests-after answer "what does this do?" Tests-first answer "what should this do?" They are not the same question. |
@@ -273,13 +273,27 @@ Stop and restart from Step 1 (Red) if any of the following are true:
 
 Before marking work complete:
 
-- Every new function or method has at least one test
+- Every behaviour a new function or method is specified to have has a test
 - Every test was observed to fail before the corresponding code was written
 - Every failure was for the expected reason (missing feature, not a defect in the test)
 - All tests pass
-- The test suite covers: normal path, at least one boundary, at least one error path
+- The test suite covers every equivalence class, the boundaries of each class, and every error condition the code can raise
 - Tests use real code for the unit under test; mocks are used only for external or uncontrollable dependencies
 - Each test is independent: it passes in isolation and in any order
 - The test pyramid ratio is maintained: the new tests add to the base, not the top
 
 Cannot check all boxes? Return to the first unchecked item and resolve it.
+
+---
+
+## Failure Modes
+
+- Writing production code before a failing test exists, or keeping it as "reference"
+- Skipping VERIFY RED, so the failure message or cause is never checked
+- Treating a test that errors, skips, or passes immediately as a valid failing test
+- Writing a test with no oracle stated in advance, or one derived from reading the implementation
+- Adding features beyond what the current test requires during GREEN
+- Weakening or modifying a test to make it pass or to hide a design problem
+- Accepting a listed rationalization ("too simple to test", "I'll write tests after") instead of restarting from RED
+- Letting new tests add to the top of the pyramid while lower levels lack coverage
+- Running only the new test, not the full suite, at VERIFY GREEN or after a refactoring change

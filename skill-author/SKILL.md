@@ -1,10 +1,11 @@
 ---
 name: skill-author
-version: "1.0"
+version: "1.1"
 description: Authors a new SKILL.md file from scratch; scans the existing skill library
   for related skills before drafting to prevent duplication and ensure interoperability,
   then audits those related skills after drafting to add any required cross-references.
-  Use when creating a new skill or auditing an existing one for library fit.
+  Use when creating a new skill, or when auditing an existing skill for library fit
+  (Step 3 and Step 4 applied to the existing file).
 ---
 
 # Skill: Skill Authoring
@@ -66,13 +67,13 @@ Author the `SKILL.md` file using the required structure below. Every section mus
 ---
 name: <skill-name>
 version: "1.0"
-description: <single precise sentence: what the skill does and when to trigger it>
+description: <what the skill does and when to trigger it, e.g. "... Use when ...">
 ---
 ```
 
 - `name` must match the directory name exactly
 - `version` starts at `"1.0"` for new skills
-- `description` must be a single sentence naming the task and the trigger condition; vague descriptions cause spurious auto-invocation in tools that support automatic skill selection
+- `description` names the task and the trigger condition (for example "Use when ..."); vague descriptions cause spurious auto-invocation in tools that support automatic skill selection
 
 ### Required Sections
 
@@ -80,7 +81,7 @@ Every skill must contain all five sections in this order:
 
 #### `## When Not to Use`
 
-List at least two concrete exclusion conditions. Each exclusion must name a specific situation — not a generic disclaimer. Direct the reader to an alternative skill where one exists.
+List one exclusion for each adjacent skill found in Step 1 and for each request the description could wrongly attract. Each exclusion must name a specific situation — not a generic disclaimer. Direct the reader to an alternative skill where one exists.
 
 #### `## Interaction Protocol`
 
@@ -117,12 +118,21 @@ Run every item before marking the draft complete. Do not proceed to Step 4 until
 **Frontmatter**
 - [ ] `name` matches the directory name
 - [ ] `version` is present
-- [ ] `description` is a single, precise sentence naming the task and when to trigger the skill
+- [ ] `description` names the task and the trigger condition
 
-**Sections** (all must be present)
-- [ ] `## When Not to Use` — at least two concrete exclusions
+**Sections** (all must be present, in this order)
+- [ ] `## When Not to Use` — one concrete exclusion per adjacent skill or wrongly attracted request
 - [ ] `## Interaction Protocol` — clarifying questions and output style specified
 - [ ] `## Inputs and Outputs` — input type, output type, and Composability line present; Composability names at least one related skill
+- [ ] At least one operational section defining the behaviour
+- [ ] `## Failure Modes` — last, unnumbered, each a specific observable mistake
+
+**Trigger check**
+- [ ] Write the requests that should trigger this skill and the nearby requests that should trigger a neighbouring skill instead; read only the descriptions and confirm each request lands on the right skill. Sharpen whichever description misroutes one.
+
+**Library records**
+- [ ] README skills index row added in alphabetical order, and the directory added to the structure tree
+- [ ] CHANGELOG entry added under `[Unreleased] > Added` (or `Changed` for an existing skill)
 
 **Instruction quality**
 - [ ] All instructions written as imperatives
@@ -139,7 +149,7 @@ Run every item before marking the draft complete. Do not proceed to Step 4 until
 
 ## Step 4 — Post-Draft Related-Skill Audit
 
-After the new skill passes the quality checklist, return to every related skill identified in Step 1 and audit it for required updates.
+After the new skill passes the quality checklist, return to every related skill identified in Step 1 and audit it for required updates. To audit an existing skill, treat it as the draft: run Step 1's scan, the Step 3 checklist, and this step.
 
 For each related skill, check:
 

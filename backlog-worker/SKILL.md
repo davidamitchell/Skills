@@ -1,6 +1,6 @@
 ---
 name: backlog-worker
-version: "2.0"
+version: "2.1"
 description: Executes one backlog item at a time by predicting before each step, checking the result against the prediction, using independent reviewers, and recording only the prediction gaps it learns from. Use when asked to work the backlog, execute the next item, or make autonomous progress on defined work.
 ---
 
@@ -77,7 +77,7 @@ Write a checklist. Each step states:
 2. The sub-skill it uses, if any
 3. The prediction: the observable state after the step, and the most likely way it fails
 
-If you cannot write a checklist whose predictions are observable, give the item to a fresh agent as in Step 3. If that agent cannot either, return the item to needing refinement through `backlog-manager`, record why in its Notes, and stop.
+If you cannot write a checklist whose predictions are observable, give the item to a fresh agent as in Step 3. If that agent cannot either, return it with `backlog-manager Return`, giving why as the reason, and stop.
 
 Once the checklist exists, ask `backlog-manager` to set the item active. Write the start line.
 
@@ -91,15 +91,15 @@ For each step:
 2. Compare the result with the prediction.
 3. On a match, continue. On a gap, stop the step, state the gap in one sentence, and name which model was wrong: the user's intent, a skill or tool, a file, or the environment. Correct that understanding before retrying. Never adapt silently.
 
-Resolve unknowns from the repository, existing research, or a `research` sub-agent before asking the user. Stop at the first blocker that none of those can resolve; record it in the item's Notes.
+Resolve unknowns from the repository, existing research, or a `research` sub-agent before asking the user. Stop at the first blocker that none of those can resolve; record it with `backlog-manager Note`.
 
 ---
 
 ## 6. Review Independently
 
 1. Run any deterministic checks that exist (tests, builds, linters) and treat their results as evidence.
-2. Decide by Step 1 whether a fresh reviewer is worth spawning. It usually is when the change spans several files, alters behaviour no check covers, or is outward-facing. Give it only the Outcome and the produced work, not your notes or reasoning. Apply `code-review` for code and `feedback` for other work through that reviewer.
-3. Fix findings. Have a fix re-checked when it changes more than the finding named. Add any finding you cannot fix in this session to the backlog through `backlog-manager`.
+2. Decide by Step 1 whether a fresh reviewer is worth spawning. It usually is when the change spans several files, alters behaviour no check covers, or is outward-facing. Give it only the Outcome and the produced work, not your notes or reasoning. Apply `code-review` for code and `feedback` for other work through that reviewer, or `adversarial-review` when the item is irreversible or outward-facing.
+3. Fix findings. Have a fix re-checked when it changes more than the finding named. The review passes when the reviewer's verdict under the Verdict Rule in `feedback` is `Pass`. Add any finding you cannot fix in this session to the backlog through `backlog-manager`.
 
 When no fresh reviewer runs, label the result "self-reviewed" in the end report and say why.
 
@@ -107,7 +107,13 @@ When no fresh reviewer runs, label the result "self-reviewed" in the end report 
 
 ## 7. Record and Close
 
-1. Append to the learnings record one entry per prediction gap that changed the plan or cost a retry: the prediction, what happened, the cause, and the change to the system that would prevent it (skill text, partner skill, project instructions, or environment). Mark a gap with no system change as open. Record nothing when every prediction held.
+1. Append to the learnings record one entry per prediction gap that changed the plan or cost a retry, with these fields in this order:
+   - **Prediction**: what was expected
+   - **Actual**: what happened
+   - **Cause**: which model was wrong (user intent, skill or tool, file, environment) and how
+   - **Change**: the change to the system that would prevent it (skill text, partner skill, project instructions, or environment), or `open` when none was made
+
+   Record nothing when every prediction held.
 2. Add discovered work to the backlog through `backlog-manager`. Do not rewrite other items.
 3. When the review passes and the Outcome is met, ask `backlog-manager` to mark the item done.
 4. Commit only under the conditions in the Interaction Protocol. Otherwise list what is ready to commit in the end report.

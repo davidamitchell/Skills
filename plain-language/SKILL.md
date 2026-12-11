@@ -1,6 +1,6 @@
 ---
 name: plain-language
-version: "1.0"
+version: "1.1"
 description: Rewrites complex, technical, or dense text so that a non-expert reader
   can understand it without losing accuracy or completeness. Use when asked to simplify
   content, make text more accessible, or adapt specialist material for a general
@@ -12,8 +12,8 @@ description: Rewrites complex, technical, or dense text so that a non-expert rea
 ## When Not to Use
 
 - When the audience is already expert and technical precision is more important than accessibility — use technical-writer instead
-- When the goal is to remove words for concision without changing register — plain language changes vocabulary and structure, not just length
-- When legal, regulatory, or contractual language must be preserved verbatim — note the constraints and flag sections that cannot be simplified
+- When the goal is to remove words for concision without changing register: use `remove-ai-slop`, since plain language changes vocabulary and structure, not just length
+- When legal, regulatory, or contractual language must be preserved verbatim: leave it unchanged; add a plain summary beside it only if the user asks
 
 ---
 
@@ -73,7 +73,7 @@ Apply the following in sequence:
 
 ### 2.2 Sentence Structure
 
-- Break sentences longer than 25 words into shorter ones where the logic allows it.
+- Break a sentence longer than 25 words into shorter ones where the logic allows it (the GOV.UK content design limit); the limit is a ceiling, not a target.
 - Move the main clause to the front: "If the server is unavailable, the request fails" not "In cases where server availability cannot be confirmed, the request will fail to complete".
 - Eliminate embedded clauses that interrupt the main point.
 - Use active voice: "The system validates the token" not "The token is validated by the system".
@@ -111,16 +111,16 @@ When a section cannot be simplified without losing material accuracy:
 
 ## 4. Review Protocol
 
-After rewriting, check each paragraph against:
+Before rewriting, write down what the reader must be able to do or decide after reading. After rewriting, check each paragraph against:
 
-1. **Readability**: Would the target audience understand this on first read without re-reading?
+1. **Readability**: Could a reader in the target audience do or decide that from this paragraph alone, on one reading? Where possible, have a fresh reader who has not seen the source state it back.
 2. **Completeness**: Is everything from the source present, even if expressed differently?
 3. **Accuracy**: Has any meaning shifted, narrowed, or expanded relative to the original?
 4. **Consistency**: Are the same concepts referred to by the same plain-language term throughout?
 
 ---
 
-## 5. Failure Modes
+## Failure Modes
 
 - Oversimplifying by removing necessary qualifications or conditions
 - Replacing precise technical terms with vague everyday words that lose accuracy

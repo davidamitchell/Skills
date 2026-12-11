@@ -1,6 +1,6 @@
 ---
 name: code-review
-version: "1.1"
+version: "1.3"
 description: Performs systematic, multi-dimensional code review covering correctness,
   security, performance, maintainability, and style. Produces actionable, prioritised
   findings with evidence-based recommendations. Use when asked to review code, audit
@@ -12,7 +12,7 @@ description: Performs systematic, multi-dimensional code review covering correct
 ## When Not to Use
 
 - When the task is exploratory prototyping and code quality standards have been explicitly deferred
-- When the request is to write or refactor code rather than evaluate existing code — use a separate authoring pass first, then apply this skill
+- When the request is to write or refactor code rather than evaluate existing code: use `swe` or `tdd` first, then apply this skill
 - When a superficial style-only lint pass is sufficient — this skill performs deep multi-dimensional review, not surface formatting
 
 ---
@@ -39,7 +39,7 @@ description: Performs systematic, multi-dimensional code review covering correct
 
 **Input**: Source code (any language), with optional context: purpose, language/framework, prior review notes, specific concerns  
 **Output**: Structured findings grouped by dimension, each with severity, location, problem statement, consequence, and recommendation; overall summary  
-**Composability**: Use after research (to understand the problem domain); use before strategy-author (to translate findings into architectural decisions); combine with citation-discipline when recommending standards or citing specifications
+**Composability**: Use after research (to understand the problem domain); use `adr` to record any architectural decision the findings lead to; use `adversarial-review` after this skill when the cost of a missed flaw is high; apply the outbound-call checklist in `remote-client-etiquette` when the code calls a service the team does not own; combine with citation-discipline when recommending standards or citing specifications
 
 ---
 
@@ -51,7 +51,7 @@ Produce rigorous, evidence-based code review that identifies real problems and p
 
 ## 1. Review Dimensions
 
-Apply all dimensions in sequence. Do not skip a dimension because no issues are expected.
+Check every dimension in sequence. Spend depth by the code's purpose and risk, and record a dimension with no findings in one line rather than skipping it.
 
 ### 1.1 Correctness
 
@@ -59,9 +59,9 @@ Apply all dimensions in sequence. Do not skip a dimension because no issues are 
 - Are there logic errors, off-by-one errors, or incorrect conditions?
 - Are edge cases and boundary conditions handled?
 - Is error handling present, appropriate, and complete?
-- For every `except` (or equivalent catch) clause, verify the caught type exists in the library's published exception hierarchy; catching a type outside that hierarchy is a defect.
-- Verify that no `except` clause catches a parent type that masks more specific errors when a narrower type is available.
-- Flag any `except Exception` (or language-equivalent catch-all) that lacks explicit written justification at the call site explaining why no narrower type is appropriate.
+- For every catch clause, verify the caught type exists in the library's published exception hierarchy; catching a type outside that hierarchy is a defect.
+- Verify that no catch clause catches a parent type that masks more specific errors when a narrower type is available.
+- Flag any catch-all clause (one that catches the language's base error type) that lacks explicit written justification at the call site explaining why no narrower type is appropriate.
 - Are there race conditions or concurrency hazards if the code runs in a concurrent context?
 - Are external assumptions (API contracts, data formats, invariants) explicitly validated?
 - For outbound calls to services the team does not own, apply the review checklist in remote-client-etiquette (server signals obeyed, bounded retries, capped waits).
@@ -74,7 +74,7 @@ Apply all dimensions in sequence. Do not skip a dimension because no issues are 
 - Are cryptographic operations using approved, current algorithms and libraries?
 - Are there injection risks (SQL, command, template, path traversal)?
 - Is error output safe — does it avoid leaking internal state, stack traces, or sensitive data?
-- Are dependencies at known-safe versions?
+- Does any dependency version appear in the ecosystem's vulnerability advisory database?
 
 ### 1.3 Performance
 
@@ -113,6 +113,10 @@ Assign each finding one of the following:
 | `Low` | Minor issue with limited practical impact; style or convention violation with a clear rationale for change |
 | `Info` | Observation or suggestion that does not represent a defect; context for the author |
 
+### Verdict
+
+Apply the Verdict Rule in `feedback`. In this skill, `Critical` and `High` block; `Medium`, `Low` and `Info` do not. End the review with `Verdict: Pass` or `Verdict: Fail` after the totals by severity.
+
 ---
 
 ## 3. Finding Format
@@ -139,10 +143,11 @@ Before finalising, verify:
 - Severity levels are consistent — a `Critical` finding in one section is not treated as `Low` elsewhere for the same class of issue
 - No dimension has been omitted
 - Summary counts match the body
+- The verdict follows the Verdict Rule: `Fail` while any `Critical` or `High` finding remains
 
 ---
 
-## 5. Failure Modes
+## Failure Modes
 
 - Flagging style preferences as correctness issues
 - Assigning `Critical` severity to findings without demonstrating a concrete failure path

@@ -27,13 +27,13 @@ Every `SKILL.md` must have YAML frontmatter and five required sections:
 ---
 name: <skill-name>          # must match the directory name exactly
 version: "1.0"              # start at 1.0 for new skills
-description: <single precise sentence naming the task and when to trigger it>
+description: <what the skill does and when to trigger it, e.g. "... Use when ...">
 ---
 ```
 
 Required sections (in order):
 
-1. `## When Not to Use` — at least two concrete exclusion conditions; direct the reader to an alternative skill where one exists
+1. `## When Not to Use` — one concrete exclusion per adjacent skill or request the description could wrongly attract; direct the reader to an alternative skill where one exists
 2. `## Interaction Protocol` — clarifying questions to ask before starting; output style constraints
 3. `## Inputs and Outputs` — `**Input**`, `**Output**`, and `**Composability**` lines; Composability must name at least one other skill in this library
 4. One or more operational sections defining the actual behaviour
