@@ -28,6 +28,8 @@ description: Delivers structured, constructive critique of written work, argumen
 2. Are there specific concerns to prioritise, or should the review be comprehensive?
 3. What level of critique is appropriate — high-level structural, line-level, or both?
 
+Before the first finding, state the purpose and audience you are judging against, as given or as assumed. A gap between the work and its stated purpose is itself a finding.
+
 **Output style**:
 
 - Group findings by category (Structure, Argument/Logic, Clarity, Accuracy, Completeness, Style)
@@ -54,7 +56,7 @@ Produce specific, evidence-grounded feedback that enables the author to improve 
 
 ## 1. Review Categories
 
-Apply all relevant categories. Skip a category only if it is entirely inapplicable to the work type.
+Check every category that applies to the work type, and report only the categories with findings; never add a finding to fill a category.
 
 ### 1.1 Structure
 
@@ -156,10 +158,11 @@ Write `Verdict: Fail` when any blocking finding remains; otherwise `Verdict: Pas
 
 Before finalising, verify:
 
+- Every finding quotes or points to its evidence, and re-reading the source at that location confirms it; drop any finding the source does not bear out
 - Every finding has a specific location — no vague "the argument is weak" statements
 - Every recommendation is concrete — no "consider improving" without specifying how
 - Priority levels are consistent — the same class of problem is not rated `Critical` in one section and `Minor` in another
-- Strengths identified are genuine and specific, not formulaic reassurance
+- Strengths identified are genuine and specific, not formulaic reassurance; "none observed" is a valid entry
 - Summary counts match the body
 
 ---
@@ -170,6 +173,8 @@ Before finalising, verify:
 - Flagging stylistic preferences as structural failures
 - Assigning `Critical` priority without demonstrating a concrete failure for the reader
 - Producing findings without a recommended fix
-- Omitting the `Strengths` section — honest feedback includes what is working
 - Letting the summary contradict the findings (e.g., calling work "strong" when Critical findings exist)
 - Writing `Verdict: Pass` while a `Critical` or `Major` finding remains
+- Reporting a finding without re-reading the source to confirm it
+- Padding a category with a finding so that every category appears
+- Judging the work against an assumed purpose without stating that assumption

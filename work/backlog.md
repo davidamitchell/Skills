@@ -296,9 +296,9 @@ Core check across clusters; see work/reviews/w-0005-writing.md, w-0005-engineeri
 
 ## W-0015
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -309,6 +309,9 @@ Each finding for `feedback` in work/reviews/w-0005-writing.md is fixed or reject
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+---
+2026-12-12: Outcome already observable; no refiner. All four findings checked against the text and fixed: (1) findings confirmed by re-reading the source, (2) only categories with findings reported, (3) strengths count removed in W-0014 and the "Omitting Strengths" failure mode dropped, (4) the assumed purpose and audience stated first, and a mismatch is a finding. Self-reviewed: four local edits each matching one finding's own proposed fix; no reviewer, since an error is cheap to undo and the next review of any item exercises this skill.
 
 ---
 
