@@ -28,7 +28,7 @@ description: Checks a research item's reasoning only, for logical coherence, alt
 
 ## Inputs and Outputs
 
-**Input**: A research item following the template in `research` §6  
+**Input**: A research item following the template in `research` §6, plus the related completed research items when they exist (without them, Check 3 reports that it could not run)  
 **Output**: A structured audit report with per-check PASS/FAIL verdicts and specific violations  
 **Composability**: `research-reviewer` runs this skill as Step 4 of the final gate; do not run it again when that gate runs. `research` owns the item template it reads.
 
@@ -59,7 +59,7 @@ Verify that at least one major competing hypothesis or alternative interpretatio
 Flag if any of the following are present:
 
 - The Executive Summary or Key Findings section presents a single explanation for a contested or multi-causal phenomenon without acknowledging that alternatives exist
-- A competing hypothesis that is commonly discussed in the domain is absent from the item with no stated reason for its exclusion
+- A competing hypothesis the reviewer can name and source is absent from the item with no stated reason for its exclusion
 - An alternative explanation is dismissed without reasoning or evidence supporting the dismissal
 - Competing explanations are listed but not engaged with — the item neither integrates them nor provides grounds for preferring the stated conclusion
 

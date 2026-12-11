@@ -53,7 +53,7 @@ Apply these standards consistently across all items:
 
 Check the §6 sections (`research` §6 Item Template) for:
 
-- Factual claims that lack a `[fact]`, `[inference]`, or `[assumption]` label and a corresponding source
+- Factual claims with no source, and claims that need a label under the Epistemic Labels table in `speculation-control` but carry none
 - Sourced claims where the citation does not directly support what is asserted
 - Vague quantifiers ("many", "most", "significant") used without sourcing
 - Acronyms or initialisms used without expansion on first occurrence

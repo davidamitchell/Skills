@@ -11,7 +11,7 @@ description: Enforces strict separation between evidence-based statements and
 
 ## When Not to Use
 
-- When the task is explicitly creative, fictional, or speculative by design (brainstorming, scenario planning, science fiction)
+- When the task is explicitly creative, fictional, or speculative by design (brainstorming, scenario planning, science fiction): write without labels; for persuasive content use `strategic-persuasion`
 - When all content is clearly framed as opinion or editorial from the outset
 - When the genre or format already makes the speculative nature obvious (e.g., a clearly labelled opinion column)
 
@@ -119,8 +119,8 @@ Labelled inference, assumption and hypothesis are the normal tools of analysis a
 
 Run these steps in order before outputting any document. Do not mark output as complete until all steps pass.
 
-1. **Evaluative and comparative terms scan**: Find every sentence containing the words "right", "correct", "best", "most", "superior", "adequate", "sufficient", "pragmatic", "appropriate", "optimal", or any superlative form. For each sentence, verify it is either: (a) directly supported by a cited source that makes the same evaluative claim, or (b) labeled `Opinion:`, `[inference]`, or `[assumption]`. If neither condition is met, apply the appropriate label or remove the evaluative framing.
-2. **Causal claims scan**: Find every sentence containing causal language ("causes", "leads to", "results in", "degrades when", "is a manifestation of", "is triggered by", "produces", or equivalent constructions). Verify each causal claim is labeled `[inference]` unless a primary source directly asserts the causal relationship. If the source only correlates, narrates, or implies the relationship, the claim must be labeled `[inference]`.
+1. **Evaluative and comparative terms scan**: Find every sentence that judges or ranks something (a verdict of quality, fitness, or rank), for example "right", "correct", "best", "most", "superior", "adequate", "sufficient", "pragmatic", "appropriate", "optimal", or any superlative. For each sentence, verify it is either: (a) directly supported by a cited source that makes the same evaluative claim, or (b) labeled `Opinion:`, `[inference]`, or `[assumption]`. If neither condition is met, apply the appropriate label or remove the evaluative framing.
+2. **Causal claims scan**: Find every sentence that says one thing brings about another, for example "causes", "leads to", "results in", "degrades when", "is a manifestation of", "is triggered by", "produces". Verify each causal claim is labeled `[inference]` unless a primary source directly asserts the causal relationship. If the source only correlates, narrates, or implies the relationship, the claim must be labeled `[inference]`.
 
 ---
 
@@ -128,7 +128,7 @@ Run these steps in order before outputting any document. Do not mark output as c
 
 Works alongside:
 
-- [remove-ai-slop](../remove-ai-slop/SKILL.md) — apply when output also requires surface-level AI pattern removal; run slop removal after epistemic labeling is complete so that structural cleanup does not disturb label placement
+- `remove-ai-slop`: apply when output also requires surface-level AI pattern removal; run slop removal after epistemic labeling is complete so that structural cleanup does not disturb label placement
 
 ---
 

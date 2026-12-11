@@ -605,9 +605,9 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ## W-0030
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -618,14 +618,15 @@ Each finding for `research-reviewer` in work/reviews/w-0005-research.md is fixed
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+2026-12-12: (1) Fixed in W-0007 (CANNOT_AUDIT). (2) Labels now follow the speculation-control table. (3) Fixed in W-0007. (4) Failure Modes in W-0012; the template is research's (W-0007).
 
 ---
 
 ## W-0031
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -636,14 +637,15 @@ Each finding for `peer-reviewer` in work/reviews/w-0005-research.md is fixed or 
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+2026-12-12: (1) W-0012. (2) W-0007. (3) Related completed items added to Input; Check 3 reports when it could not run. (4) Alternative must be named and sourced by the reviewer.
 
 ---
 
 ## W-0032
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -654,14 +656,15 @@ Each finding for `citation-discipline` in work/reviews/w-0005-research.md is fix
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+2026-12-12: (1) Prose-flow promise dropped from the description (placement is governed by the chosen style since W-0010). (2) Styles defined. (3) Common-knowledge exemption; internal documents primary for their own organisation. (4) Patches generalised to the class they stand for.
 
 ---
 
 ## W-0033
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -672,14 +675,15 @@ Each finding for `inline-citation` in work/reviews/w-0005-research.md is fixed o
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+2026-12-12: (1) Target format's link syntax allowed. (2) Two-author rule (APA 7). (3) Example now states what the source measured (Brynjolfsson et al. 2023: 14% more issues resolved per hour). (4) n/a.
 
 ---
 
 ## W-0034
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -690,6 +694,7 @@ Each finding for `speculation-control` in work/reviews/w-0005-research.md is fix
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+2026-12-12: (1)(2) Fixed in W-0008. (3) Scans defined by class with words as examples. (4) Creative-work exclusion says to write without labels, persuasion to strategic-persuasion.
 
 ---
 
