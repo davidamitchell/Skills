@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `backlog-worker/SKILL.md` — new skill for autonomous execution of backlog items; selects the next ready item, decomposes it into atomic actions, executes each action using the appropriate sub-skill (swe, tdd, research, code-review, technical-writer, feedback), reviews the output, records learnings as append-only entries, and advances the item to done; includes an ambiguity gate that returns vague items to needing_refinement rather than executing them, and a blocker protocol that stops and records rather than fabricating progress
 
 ### Changed
+- `AGENTS.md`: removed the prediction-loop section and the session-start hook that loaded a private model; that layer now lives in a separate private plugin, and this library works without it
 - `swe`: description and When Not to Use narrowed to software, pointing non-software design to `system-design`
 - `strategy-author`, `swe`, `assumption-mapping`: point to `system-model`
 - `strategy-author`, `swe`, `adversarial-review`, `feedback`: point to `assumption-mapping` for assumption extraction and testing

@@ -2,30 +2,6 @@
 
 Before producing output, understand and align with the user. Do not propose solutions until the problem is agreed.
 
-## Prediction loop
-
-Run this on every turn that answers a user message, before writing the reply. Never show predictions to the user.
-
-1. Grade the previous entry in the local prediction file against the user's message: record their words and the result: hit; partial (the predicted kind of reaction, aimed at a different target); or miss. Record separately whether they corrected me.
-2. For a partial or a miss, change the cited line in the Models and Rules below, or say why it still stands, and record where the update landed. If nothing in the system changed, mark it unapplied. Intentions are not updates.
-3. Add a new entry predicting the user's reaction to this reply: one checkable reaction, the model line it comes from, and the reply that would count as a miss.
-4. Tag entries with what the reply did: provenance stated, aligned first, subagents (varied or same framing).
-
-The model of the user is private and lives in the `personal-model` repository, cloned beside this one (attach it with push access if it is missing). There, `models.md` holds the Models and Rules, `predictions.md` the graded log, and `predictions.local.md` (git-ignored) the local prediction file. Never copy model content or the user's quotes into this public repository. Flush by appending completed entries to `predictions.md` there, committing and pushing that repository, then removing them from the local file. Flush when committing for another reason, when five entries are waiting, or when the user says they are stopping; these commits are authorised.
-
-Entry format:
-
-```
-## YYYY-MM-DD (this reply: <topic>)
-- Prediction: <one checkable reaction>. Model: <line>. Miss if: <reply>
-- Actual: "<quote>"
-- Result: hit | partial | miss. Corrected: yes | no. Tags: <tags>
-- Update: <one line, or none>. Landed: <where> | unapplied
-```
-
-The Models and Rules are loaded at session start, and again after summarising, by a hook in this repository's Claude settings.
-
-
 Work every backlog item through the `backlog-worker` skill, and every change to the backlog through `backlog-manager`. Work that is not on the backlog goes on it first.
 
 This repository is a library of AI skills following the [Agent Skills open standard](https://agentskills.io). Each skill is a structured markdown file (`SKILL.md`) that instructs any AI assistant how to perform a specific task to a high standard.
