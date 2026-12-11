@@ -835,7 +835,7 @@ Design agreed in W-0037; reviews in work/reviews/w-0037-*.md.
 
 status: active
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 
 ### Outcome
 
@@ -853,6 +853,7 @@ Day-2 audit: 0 of 12 user turns had a prediction before the reply. Cause support
 
 2026-12-11: system-model's test run predicts that inlining removes the drop at restart but decay returns in long skill-heavy sessions, and that a hook check alone produces perfunctory predictions. The audit for this item should look for both.
 2026-12-11: Audit of a project-thread session (plugin 0.1.1 then 0.1.2): the loop lapsed on 2 of 6 replies. Cause: the plugin's prompt hook skipped every project-thread message, because threads wrap a person's message in `<wake>`; no reminder appeared and the stop check never armed. Fixed in plugin 0.1.3 (private repository, PR open). The audit for done must include a project-thread session.
+2026-12-12: Project-thread session on plugin 0.1.12 to 0.1.14: every user-written turn got a graded entry and a new prediction before the reply (4 of 4 so far); coordinator relays were correctly not treated as user turns. Self-observed, so it does not count as the independent audit Done requires.
 
 ---
 
@@ -861,7 +862,7 @@ Day-2 audit: 0 of 12 user turns had a prediction before the reply. Cause support
 
 status: active
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 
 ### Outcome
 
@@ -885,8 +886,10 @@ Split from the loop and personal-data side quest. The public method names the mo
 2026-12-11: 0.1.0 live: all files sync, overlay listed, but auto mode refused the attach the hook asked for (a user-asked attach passes). Owner accepted one confirmation per session; 0.1.1 asks for it. This session, resumed on 0.1.0, ran the loop hooks. Remaining for done: a session where the owner confirms once and the loop runs; the overlay picked when working a backlog item.
 2026-12-11: In a project-thread session the overlay `personal:backlog-worker` was picked to work a backlog item (the thread was told to use it), and the model repository was already attached by the project, so no confirmation was needed. Loop hooks did not fire there; see W-0041.
 2026-12-11: Owner: which skills change and how often should be found by use, not declared ("tension, friction, resolution"). Plugin 0.1.4 lets a prediction gap land in a skill (overlay directly, public skill by pull request), types each landing, and prints a tally at session start. The three-rate guess is held as a conjecture in the private model.
+2026-12-12: Overlay personal:backlog-worker picked and followed for W-0011 to W-0036 in a project thread; two lessons landed in it (standing instruction to continue; batch review of self-reviewed items) and shipped as 0.1.13 and 0.1.14. Remaining for done: a fresh session confirms 0.1.14 loaded after the marketplace update.
 
 ---
+
 
 ## W-0043
 
