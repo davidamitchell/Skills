@@ -827,3 +827,24 @@ Split from the loop and personal-data side quest. The public method names the mo
 2026-12-11: Owner: which skills change and how often should be found by use, not declared ("tension, friction, resolution"). Plugin 0.1.4 lets a prediction gap land in a skill (overlay directly, public skill by pull request), types each landing, and prints a tally at session start. The three-rate guess is held as a conjecture in the private model.
 
 ---
+
+---
+
+## W-0043
+
+status: done
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+An agent assessing or building against an HTTP service learns its limits from server signals: remote-client-etiquette says to report the signals a service sends instead of a rate-limit number; research and swe route API assessment and client design to it; code-review flags a hard-coded rate figure that is neither the fallback floor nor a contractual cap.
+
+### Context
+
+Owner report, 2026-12-11: when assessing a new API, an agent searched documentation for "the rate limit" and listed "per-second rate" as an open gap, although remote-client-etiquette already said to obey server signals. The rule existed but nothing routed discovery to it.
+
+### Notes
+
+2026-12-11: Done. remote-client-etiquette 1.1 adds Assessing a Service, a checklist line and a failure mode; research points API assessment to it; swe 1.1 requires stating how the client learns its limits; code-review flags unbacked rate figures as High. The fallback floor and contractual caps are exempt so the check does not contradict the etiquette's own floor. Self-reviewed: each edit is a pointer or a check against rules the etiquette already defines.
+

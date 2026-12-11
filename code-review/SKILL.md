@@ -64,7 +64,7 @@ Apply all dimensions in sequence. Do not skip a dimension because no issues are 
 - Flag any `except Exception` (or language-equivalent catch-all) that lacks explicit written justification at the call site explaining why no narrower type is appropriate.
 - Are there race conditions or concurrency hazards if the code runs in a concurrent context?
 - Are external assumptions (API contracts, data formats, invariants) explicitly validated?
-- For outbound calls to services the team does not own, apply the review checklist in remote-client-etiquette (server signals obeyed, bounded retries, capped waits).
+- For outbound calls to services the team does not own, apply the review checklist in remote-client-etiquette (server signals obeyed, bounded retries, capped waits). Flag as `High` any hard-coded rate figure used as pacing that is neither the fallback floor behind server signals nor a contractual cap recorded as a term.
 
 ### 1.2 Security
 

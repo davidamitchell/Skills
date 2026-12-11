@@ -1,6 +1,6 @@
 ---
 name: remote-client-etiquette
-version: "1.0"
+version: "1.1"
 description: Governs how software behaves as a client of a service it does not own — HTTP APIs, scraped sites, webhooks, third-party SDKs — by obeying server signals (status codes, Retry-After, rate-limit headers, robots.txt) before falling back to bounded backoff. Use when writing, designing, or reviewing any code that calls an external service or crawls a site.
 theoretical_foundations:
   - "IETF – RFC 9110 (HTTP Semantics): Retry-After, idempotent methods, conditional requests, User-Agent"
@@ -31,7 +31,7 @@ theoretical_foundations:
 
 Before starting, establish:
 
-1. Who owns the remote service, and does it publish limits, terms, or an official API? Prefer the official API to scraping.
+1. Who owns the remote service, and does it publish terms or an official API? Prefer the official API to scraping. Do not look for a pacing number: the server states its limits at run time. Record only contractual caps in the terms (a daily quota, a storage cap) as terms, not as pacing.
 2. Is the operation safe to repeat (idempotent), or does it carry an idempotency key?
 3. Is the caller interactive (a user is waiting) or batch (a job can wait minutes)?
 4. Which existing component already performs outbound calls? Extend it; do not add a second one.
@@ -134,6 +134,10 @@ Specify these cases as offline tests with a mock transport and an injectable clo
 - Only successful responses are cached
 - Non-idempotent methods are not retried
 
+### Assessing a Service
+
+When assessing an HTTP service before building against it, report which signals it sends: status codes used for limiting (429, 503), `Retry-After`, and any rate-limit headers (`RateLimit-*`, `X-RateLimit-*`, or its own names), observed from real responses where possible. Do not list "what is the rate limit" as an open question; a client built to read the signals needs no number. A service that sends no signal gets the local floor and bounded backoff.
+
 ---
 
 ## 5. Review Checklist for Outbound Calls
@@ -147,6 +151,7 @@ Specify these cases as offline tests with a mock transport and an injectable clo
 - [ ] Retries are limited by attempts, deadline, and budget, at one layer, for idempotent calls only
 - [ ] Waits are capped and fail loudly
 - [ ] Tests run offline with an injected clock
+- [ ] Every hard-coded rate figure is either the local fallback floor behind server signals or a contractual cap recorded as a term
 
 ---
 
@@ -162,6 +167,7 @@ Specify these cases as offline tests with a mock transport and an injectable clo
 ## 7. Failure Modes
 
 - Using a fixed delay and ignoring `Retry-After` or rate-limit headers
+- Searching documentation for a rate-limit number, or reporting its absence as a gap, instead of listing the signals the server sends
 - Treating a malformed `Retry-After` as zero, so the client retries immediately
 - Retrying every 4xx, or retrying a POST that may already have taken effect
 - Retrying at the SDK, the client, and the job layer at once, multiplying load
