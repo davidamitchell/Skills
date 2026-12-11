@@ -51,7 +51,7 @@ Produce rigorous, evidence-based code review that identifies real problems and p
 
 ## 1. Review Dimensions
 
-Apply all dimensions in sequence. Do not skip a dimension because no issues are expected.
+Check every dimension in sequence. Spend depth by the code's purpose and risk, and record a dimension with no findings in one line rather than skipping it.
 
 ### 1.1 Correctness
 
@@ -59,9 +59,9 @@ Apply all dimensions in sequence. Do not skip a dimension because no issues are 
 - Are there logic errors, off-by-one errors, or incorrect conditions?
 - Are edge cases and boundary conditions handled?
 - Is error handling present, appropriate, and complete?
-- For every `except` (or equivalent catch) clause, verify the caught type exists in the library's published exception hierarchy; catching a type outside that hierarchy is a defect.
-- Verify that no `except` clause catches a parent type that masks more specific errors when a narrower type is available.
-- Flag any `except Exception` (or language-equivalent catch-all) that lacks explicit written justification at the call site explaining why no narrower type is appropriate.
+- For every catch clause, verify the caught type exists in the library's published exception hierarchy; catching a type outside that hierarchy is a defect.
+- Verify that no catch clause catches a parent type that masks more specific errors when a narrower type is available.
+- Flag any catch-all clause (one that catches the language's base error type) that lacks explicit written justification at the call site explaining why no narrower type is appropriate.
 - Are there race conditions or concurrency hazards if the code runs in a concurrent context?
 - Are external assumptions (API contracts, data formats, invariants) explicitly validated?
 - For outbound calls to services the team does not own, apply the review checklist in remote-client-etiquette (server signals obeyed, bounded retries, capped waits).
@@ -74,7 +74,7 @@ Apply all dimensions in sequence. Do not skip a dimension because no issues are 
 - Are cryptographic operations using approved, current algorithms and libraries?
 - Are there injection risks (SQL, command, template, path traversal)?
 - Is error output safe — does it avoid leaking internal state, stack traces, or sensitive data?
-- Are dependencies at known-safe versions?
+- Does any dependency version appear in the ecosystem's vulnerability advisory database?
 
 ### 1.3 Performance
 

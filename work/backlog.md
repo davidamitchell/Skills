@@ -396,6 +396,7 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ---
 2026-12-12: (1) Failure Modes added in W-0012. (2) Persona line removed. (3) New Zealand statutes generalised to kinds of law; the financial-services list too. (4) Review trigger uses a tolerance stated at commitment; boundary with feedback added (writing versus logic). Self-reviewed: each edit traced to one finding.
+2026-12-12: Batch reviewer (sonnet) over W-0015 to W-0020: Verdict Pass, 5 minor. Applied: the feedback boundary now separates writing critique from Kernel critique; the tolerance has an owner; remove-ai-slop's em dash reason no longer makes an unsourced claim; the "So" and "Look," rows state their harm.
 
 ---
 
@@ -422,9 +423,9 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ## W-0021
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -437,12 +438,15 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 ### Notes
 
 ---
+2026-12-12: (1) Example paths removed. (2) One ALT code per alternative. (3) Failure mode now separates a Proposed decision from an open question, so no contradiction. (4) Fixed in W-0014. Self-reviewed: each edit traced to one finding.
+
+---
 
 ## W-0022
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -453,6 +457,9 @@ Each finding for `code-review` in work/reviews/w-0005-engineering.md is fixed or
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+
+---
+2026-12-12: Python syntax replaced with catch-clause wording; dimensions all checked with depth by risk and clean ones recorded in a line; wrong targets fixed in W-0011; dependency check names the method (advisory database). Self-reviewed: each edit traced to one finding.
 
 ---
 

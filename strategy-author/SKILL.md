@@ -16,7 +16,7 @@ description: Transforms context into high-quality strategy using Rumelt's Kernel
 - When the task is designing software architecture: use `swe`
 - When the task is dividing an organisation, process or policy into parts and owners: use `system-design`
 - When the task is persuading an audience to adopt a strategy: use `strategic-persuasion`; when a request asks for both, write the strategy here and hand the messaging to `strategic-persuasion`
-- When the task is critiquing a strategy document's writing rather than its logic: use `feedback`
+- When the critique is of a strategy document's writing, structure or clarity rather than whether it has a sound diagnosis, guiding policy and coherent actions: use `feedback`
 - When the task is writing documentation for users or operators rather than setting direction: use `technical-writer`
 - When decisions are fully constrained by external requirements and no meaningful choices remain
 
@@ -198,7 +198,7 @@ Include a review cadence: schedule reviews at an interval no longer than the tim
 - A key assumption in the diagnosis is invalidated
 - A competitor action or market shift materially changes the constraint
 - A regulatory change alters the feasibility of a coherent action
-- Execution results move away from a leading indicator by more than the tolerance set for it when the strategy was committed; state each tolerance and its basis
+- Execution results move away from a leading indicator by more than the tolerance set for it when the strategy was committed; the strategy's owner sets each tolerance and states its basis
 
 ### 6. Risks and Assumptions
 

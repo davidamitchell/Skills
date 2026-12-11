@@ -206,8 +206,8 @@ Name who did the thing. Passive voice hides actors and drains energy.
 | Pattern | Fix |
 |---------|-----|
 | A rhetorical question answered in the next sentence ("What makes this work? Three things."), or a cleft opener ("What matters is...", "Why this matters:") | State the answer directly; lead with the subject |
-| Paragraphs starting with "So" | Start with the content |
-| Sentences starting with "Look," | Remove |
+| Paragraphs starting with "So" | Start with the content; the opener delays it and carries no meaning |
+| Sentences starting with "Look," | Remove; it adds false urgency and no meaning |
 | Consecutive paragraphs starting with the same word | Vary the structure |
 
 ### Formulaic Transitions
@@ -253,7 +253,7 @@ Use complete sentences. Trust the content.
 
 ### Em Dashes
 
-Em dashes are forbidden, because readers now take frequent em dashes as a sign of machine-written text and discount the prose. Remove every instance without exception. Rewrite using a comma, full stop, parentheses, or a restructured clause. There is no case in which an em dash should be retained.
+Em dashes are forbidden. They are one of the patterns this skill removes, and an absolute rule can be checked mechanically. Remove every instance without exception. Rewrite using a comma, full stop, parentheses, or a restructured clause. There is no case in which an em dash should be retained.
 
 Before: "The term is primarily promoted by Dutch institutions -- not by the people themselves -- yet this continues in official documents."
 After: "The term is primarily promoted by Dutch institutions, not by the people themselves, yet it continues in official documents."
