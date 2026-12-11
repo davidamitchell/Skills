@@ -38,3 +38,6 @@ Still not separable: (a) tool-started or pre-warmed sessions skip account plugin
 ## Test 4 result (2026-12-11)
 A session the owner started from the phone app showed the marker and the `personal:` skills; the model repository was not found. This session, on resume, also loaded the plugin. Kept: assumptions 1, 2, 3 (private-repository plugin loads; hooks run in cloud sessions). The three failures were sessions started through the session tool, or the sync lag after install; not separable, and not needed for the decision. Assumption 4 failed as predicted: the model repository is not present without attaching it.
 Test 2 now: plugin 0.0.2 tells a session without the model repository to attach it with push access and clone it. Keeps: the attach and a pushed write succeed with at most one approval. Kills: the attach is refused, or it needs approval every session and the owner finds that unacceptable.
+
+## Test 2 result, first run (2026-12-11)
+The phone session still ran plugin 0.0.1: the account holds a snapshot of the plugin taken at install and did not pick up the pushed 0.0.2. Attaching the model repository asked the owner to approve. Open: whether the approval is once per session, and whether the session can then push a write. Decision for the owner: is one approval per session acceptable, or must the model be reachable with none.
