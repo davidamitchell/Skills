@@ -41,3 +41,6 @@ Test 2 now: plugin 0.0.2 tells a session without the model repository to attach 
 
 ## Test 2 result, first run (2026-12-11)
 The phone session still ran plugin 0.0.1: the account holds a snapshot of the plugin taken at install and did not pick up the pushed 0.0.2. Attaching the model repository asked the owner to approve. Open: whether the approval is once per session, and whether the session can then push a write. Decision for the owner: is one approval per session acceptable, or must the model be reachable with none.
+
+## Test 2 result, second run (2026-12-11)
+Plugin 0.0.2 synced after the owner selected Check for updates on the marketplace. A phone session showed both lines, attached the model repository with push access, cloned it beside the working repository, and pushed a test write to main (since removed). Kept: assumptions 4 and 5 with one attach per session, and 7 for this case (the write landed in the private repository). Open: whether the attach needs the owner's tap every session (the first run reported one; the agent in the second saw none). The run was on this repository, not another; the attach path does not depend on which.

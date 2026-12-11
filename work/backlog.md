@@ -806,5 +806,6 @@ Split from the loop and personal-data side quest. The public method names the mo
 2026-12-11: system-design's test run on this setup recommends moving the loop steps and the session-start hook out of the public library into the plugin (removing two writable sources) and keeping the plugin and the model repo separate. Predicts drift between public skills and personal variants.
 2026-12-11: Test 3 after the owner installed the plugin: still not synced in a tool-started session. The marketplace from the private repository was accepted. Next: owner starts a session from the phone app (see the assumption map).
 2026-12-11: Test 4 from the phone app: the plugin loads (hooks and skills). The model repository is not present; plugin 0.0.2 asks the session to attach it (Test 2).
+2026-12-11: Test 2 passed: after a manual marketplace update, a phone session attached the model repository and pushed a write. Next: build the real plugin (loop hooks, model attach, overlays) and remove the loop from the public library.
 
 ---
