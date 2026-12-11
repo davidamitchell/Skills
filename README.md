@@ -11,8 +11,9 @@ a specific task to a high standard. Skills are format-compatible with the
 |---|---|
 | [adr](adr/SKILL.md) | Creates and maintains Architecture Decision Records; captures context, decision, consequences, and alternatives for significant architectural choices |
 | [adversarial-review](adversarial-review/SKILL.md) | Structured adversarial critique with opposing reviewer roles and synthesis to expose hidden risks, weak reasoning, and blind spots across code, plans, documents, strategies, and agent outputs |
+| [assumption-mapping](assumption-mapping/SKILL.md) | Extracts what a plan depends on, places each assumption by importance against evidence, and turns the important unevidenced ones into tests with criteria fixed in advance |
 | [backlog-manager](backlog-manager/SKILL.md) | Command-driven outcome-focused backlog in a single file; add, refine, and track work items by observable result |
-| [backlog-worker](backlog-worker/SKILL.md) | Autonomous execution loop for backlog items; selects the next ready item, decomposes it into atomic actions, executes each action using the appropriate sub-skill, reviews the result, records learnings, and advances the item to done |
+| [backlog-worker](backlog-worker/SKILL.md) | Works one backlog item at a time: predicts before each step, names which model was wrong on a gap, spends fresh agents and reviewers by expected value, and records only prediction gaps |
 | [citation-discipline](citation-discipline/SKILL.md) | Binds every factual claim to a verifiable source at the point of assertion; enforces citation placement, source quality, and precision |
 | [code-review](code-review/SKILL.md) | Systematic multi-dimensional code review covering correctness, security, performance, and maintainability; produces prioritised, actionable findings |
 | [feedback](feedback/SKILL.md) | Structured, evidence-grounded critique of written work, arguments, decisions, or plans; findings are specific, prioritised, and paired with concrete recommendations |
@@ -30,6 +31,8 @@ a specific task to a high standard. Skills are format-compatible with the
 | [technical-writer](technical-writer/SKILL.md) | Clear, accurate technical documentation for developers, operators, or end users; covers READMEs, API references, guides, runbooks, and architecture docs |
 | [skill-author](skill-author/SKILL.md) | Authors a new SKILL.md file; scans existing skills for duplication and interoperability before drafting, then audits related skills for cross-references after drafting |
 | [swe](swe/SKILL.md) | Software engineering grounded in SOLID principles, Fielding's REST constraints, Gang of Four design patterns, and Enterprise Integration Patterns; emphasises planning, design, and iterative improvement |
+| [system-design](system-design/SKILL.md) | Divides an organisation, process, service or policy into parts, owners, contracts and information after judging whether the problem is ordered enough to design; SOLID carried beyond code with stated mappings |
+| [system-model](system-model/SKILL.md) | Models the stocks, flows, feedback loops, delays and information flows behind a recurring or counter-intuitive outcome, ranks leverage points, and predicts an intervention's delayed and second-order effects |
 | [tdd](tdd/SKILL.md) | Test-driven development using Red-Green-Refactor; enforces test-first discipline, testing pyramid balance, and systematic test design principles for any feature, fix, or behaviour change |
 
 ## Using a skill
@@ -82,6 +85,8 @@ Skills/
 │   └── SKILL.md
 ├── adversarial-review/
 │   └── SKILL.md
+├── assumption-mapping/
+│   └── SKILL.md
 ├── backlog-manager/
 │   └── SKILL.md
 ├── backlog-worker/
@@ -119,6 +124,10 @@ Skills/
 ├── skill-author/
 │   └── SKILL.md
 ├── swe/
+│   └── SKILL.md
+├── system-design/
+│   └── SKILL.md
+├── system-model/
 │   └── SKILL.md
 └── tdd/
     └── SKILL.md

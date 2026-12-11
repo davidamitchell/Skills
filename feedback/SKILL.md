@@ -13,6 +13,7 @@ description: Delivers structured, constructive critique of written work, argumen
 
 - When the task is to rewrite or produce new content rather than evaluate existing content — produce the new version first, then apply this skill
 - When the work is a final legal, compliance, or regulated deliverable requiring professional review — structured feedback is appropriate, but this skill cannot substitute for specialist sign-off
+- When the question is what a plan depends on rather than how good it is: use `assumption-mapping`
 - When unsolicited critique would be inappropriate given the context (e.g., personal creative work shared for enjoyment, not evaluation)
 
 ---

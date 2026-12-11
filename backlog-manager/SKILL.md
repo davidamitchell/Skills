@@ -1,7 +1,7 @@
 ---
 name: backlog-manager
-version: "1.0"
-description: Manages an outcome-focused backlog stored in /work/backlog.md. Handles
+version: "1.1"
+description: Manages an outcome-focused backlog stored in a single markdown backlog file. Handles
   command-driven operations to add, refine, list, start, complete, and archive work
   items. Each item is tracked with a status, creation date, and a clear observable
   outcome statement. Use when asked to manage a backlog, add work items, or check
@@ -38,14 +38,20 @@ description: Manages an outcome-focused backlog stored in /work/backlog.md. Hand
 ## Inputs and Outputs
 
 **Input**: A command string (`Add`, `Refine`, `List`, `Next`, `Start`, `Complete`, `Archive`) with an optional item ID and description  
-**Output**: Confirmation of action and/or formatted item(s) from `/work/backlog.md`  
+**Output**: Confirmation of action and/or formatted item(s) from the backlog file  
 **Composability**: Use alongside `strategy-author` (to derive outcomes from strategy) or `research` (to inform item context); use `backlog-worker` to execute ready items and advance them to done
 
 ---
 
 ## 1. Source of Truth
 
-All work is stored in `/work/backlog.md`. If the file does not exist, create it.
+All work is stored in one backlog file. Find it in this order:
+
+1. The location the consuming repository's instructions name
+2. `work/backlog.md` at the root of the consuming repository, not inside the skills library's own directory
+3. Ask the user
+
+Create the file only when none of these exists and the user or the repository's instructions have confirmed the location. Never create a second backlog beside an existing one.
 
 The file is the only source of truth. Read it fresh at the start of every session.
 No reliance on memory.
@@ -230,7 +236,7 @@ Action:
 
 On session start:
 
-1. Read `/work/backlog.md`
+1. Find and read the backlog file (Section 1)
 2. Validate:
    - Unique IDs
    - Sequential numbering

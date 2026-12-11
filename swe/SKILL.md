@@ -3,9 +3,9 @@ name: swe
 version: "1.0"
 description: Applies SOLID principles, Fielding's REST architectural constraints,
   Gang of Four design patterns, and Enterprise Integration Patterns to produce
-  well-designed, maintainable software. Use when designing systems, implementing
-  features, making architectural decisions, or reviewing a design for principle
-  adherence.
+  well-designed, maintainable software. Use when designing software systems, implementing
+  code features, making software architecture decisions, or reviewing a code design for principle
+  adherence; not for organisations, processes or policy (use system-design).
 theoretical_foundations:
   - "Robert C. Martin – SOLID principles"
   - "Roy T. Fielding – Architectural Styles and the Design of Network-based Software Architectures (dissertation, 2000)"
@@ -20,6 +20,7 @@ theoretical_foundations:
 - When the task is to review existing code rather than design or write new code — use code-review instead
 - When the task is to produce documentation for an audience — use technical-writer instead
 - When the problem domain is not yet understood well enough to begin design — use research first to gather evidence, then return to this skill
+- When the system being divided is an organisation, process, service or policy rather than software: use system-design, which carries these principles outside code
 - When the only task is writing prose strategy without a software implementation context — use strategy-author instead
 
 ---
@@ -44,7 +45,7 @@ theoretical_foundations:
 
 **Input**: Problem description, system context, requirements, existing design, or implementation for review  
 **Output**: Designs, implementations, or architectural decisions grounded in established principles; explicit trade-offs and rationale  
-**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use technical-writer to document the resulting architecture; use strategy-author to translate architectural decisions into strategic options; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
+**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use technical-writer to document the resulting architecture; use system-model when a defect or delivery problem keeps recurring after fixes; use assumption-mapping to test load-bearing assumptions before committing to a direction; use strategy-author to translate architectural decisions into strategic options; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
 
 ---
 
@@ -262,7 +263,7 @@ Every non-trivial problem is incompletely understood at the start. Design for re
 ### 5.1 Iterative Problem Understanding
 
 - State explicitly what is known, what is assumed, and what is unknown at the start of each design session.
-- Identify load-bearing assumptions: if an assumption is wrong, the design changes significantly. These require testing before committing to an architectural direction.
+- Identify load-bearing assumptions: if an assumption is wrong, the design changes significantly. These require testing before committing to an architectural direction; use `assumption-mapping` to extract, place and test them.
 - After each iteration, record what changed and why. This produces a decision log that explains the design, not just a solution that implements it.
 
 ### 5.2 Feedback Loops
