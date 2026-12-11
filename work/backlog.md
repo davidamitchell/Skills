@@ -567,9 +567,9 @@ Per-skill review from W-0005. Findings come from one fresh reviewer each and are
 
 ## W-0028
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -580,14 +580,15 @@ Each finding for `research` in work/reviews/w-0005-research.md is fixed or rejec
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+2026-12-12: (1) Repo references removed (MCP path in W-0011, the published-site wording here; prior-work search was generalised in W-0007). (2) Prediction and refuter per atomic question, misses recorded in the §2 output, which the Research repo's template has. (3) limits_reached defined, consistency loop stops on a clean pass, lenses chosen by relevance. (4) Fixed in W-0007. Self-reviewed: each edit traced to one finding; consumer template checked.
 
 ---
 
 ## W-0029
 
-status: needing_refinement
+status: done
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 
 ### Outcome
 
@@ -598,6 +599,7 @@ Each finding for `research-question` in work/reviews/w-0005-research.md is fixed
 Per-skill review from W-0005. Findings come from one fresh reviewer each and are unverified.
 
 ### Notes
+2026-12-12: (1) Failure Modes added in W-0012. (2) Rewrite pattern no longer forces a best/correct judgement. (3) Fixed in W-0014. (4) Motivated now asks which answer changes the decision; the 500-item example made generic. Self-reviewed: each edit traced to one finding; consumer template checked.
 
 ---
 

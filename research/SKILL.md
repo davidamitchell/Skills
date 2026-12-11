@@ -134,7 +134,9 @@ function RESEARCH(question):
 
 ## 2. Investigation Loop
 
-For each atomic question, run an iterative evidence-gathering loop:
+For each atomic question, first write the answer you expect and the evidence that would refute it. After the loop, record in the §2 output whether the prediction held and, on a miss, which belief was wrong. A miss is information about the starting assumptions, not an error to hide.
+
+Then run an iterative evidence-gathering loop:
 
 ```
 loop until evidence_sufficient or limits_reached:
@@ -146,6 +148,8 @@ loop until evidence_sufficient or limits_reached:
   identify contradictions
   update evidence map
 ```
+
+`limits_reached` means the constraint mode's budget is spent, or a full round of searching added no new independent source. When it ends the loop before the evidence is sufficient, say so and lower the claim's confidence.
 
 ### Evidence sufficiency criteria
 
@@ -163,7 +167,7 @@ Every source in the evidence map must carry one of two marks:
 
 Never mark a source `[x]` unless it was actually read and its claim explicitly extracted. List all `[ ]` sources in a separate "Identified but not consulted" section in the evidence map. Do not cite an unconsulted source as evidence for any claim.
 
-**Every source entry must include a URL** — use `[Display Name](https://url)` or a bare `https://url`. Sources listed as plain text without a link are incomplete; the published site cannot render them as clickable links and claims cannot be independently verified. If a source is a book or paywalled paper, link to the best available public reference (DOI, publisher page, arXiv, Google Scholar, or WorldCat).
+**Every source entry must include a URL** — use `[Display Name](https://url)` or a bare `https://url`. Sources listed as plain text without a link are incomplete; a reader cannot follow them and claims cannot be independently verified. If a source is a book or paywalled paper, link to the best available public reference (DOI, publisher page, arXiv, Google Scholar, or WorldCat).
 
 ---
 
@@ -183,7 +187,7 @@ For every claim:
 After drafting findings, run a self-consistency cycle:
 
 ```
-loop until no contradictions remain:
+loop until a full pass finds no new contradiction:
   scan for internal inconsistencies
   scan for unsupported leaps
   scan for ambiguous terms
@@ -200,10 +204,10 @@ If contradictions cannot be resolved, present competing interpretations.
 
 ## 5. Depth & Breadth Expansion Loop
 
-Re-evaluate findings through multiple analytical lenses:
+Re-evaluate findings through each analytical lens the question's causes or stakeholders make relevant (for example technical, economic, regulatory, historical, behavioural). Name any lens skipped and why.
 
 ```
-for lens in [technical, economic, regulatory, historical, behavioural]:
+for lens in relevant_lenses:
   re-evaluate findings through lens
   add new insights or constraints
 ```
@@ -290,4 +294,5 @@ Fix every failure before continuing. Do not run `peer-reviewer` here: `research-
 - Embedding assumptions or causal leaps in factual prose without an epistemic label
 - Writing an executive summary that describes the report's structure instead of stating the core finding
 - Lowering rigour under a bounded or rapid mode without stating the downgrade
+- Investigating an atomic question without first stating the expected answer and its refuter
 - Running `peer-reviewer` during finalisation instead of leaving it to `research-reviewer`
