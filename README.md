@@ -16,6 +16,7 @@ a specific task to a high standard. Skills are format-compatible with the
 | [backlog-worker](backlog-worker/SKILL.md) | Works one backlog item at a time: predicts before each step, names which model was wrong on a gap, spends fresh agents and reviewers by expected value, and records only prediction gaps |
 | [citation-discipline](citation-discipline/SKILL.md) | Binds every factual claim to a verifiable source at the point of assertion; enforces citation placement, source quality, and precision |
 | [code-review](code-review/SKILL.md) | Systematic multi-dimensional code review covering correctness, security, performance, and maintainability; produces prioritised, actionable findings |
+| [data-visualization](data-visualization/SKILL.md) | Designs, builds or critiques a data visualization from the reader's questions; reads a dataset as each kind of data it can be, picks forms by perceptual evidence, tests patterns against a null model, and verifies the chart against its data and a fresh reader |
 | [feedback](feedback/SKILL.md) | Structured, evidence-grounded critique of written work, arguments, decisions, or plans; findings are specific, prioritised, and paired with concrete recommendations |
 | [inline-citation](inline-citation/SKILL.md) | Formats hyperlinked inline citations as Author (Year) anchors placed immediately after the claim they support; covers placement, author naming, year, multiple citations, link requirements, and anti-patterns for web-published content |
 | [peer-reviewer](peer-reviewer/SKILL.md) | Checks a research item's reasoning only (logical coherence, alternative explanations, cross-item integration); research-reviewer runs it in the full gate; audit-only |
@@ -94,6 +95,8 @@ Skills/
 ├── citation-discipline/
 │   └── SKILL.md
 ├── code-review/
+│   └── SKILL.md
+├── data-visualization/
 │   └── SKILL.md
 ├── feedback/
 │   └── SKILL.md
