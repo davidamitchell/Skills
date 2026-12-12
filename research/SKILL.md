@@ -1,6 +1,6 @@
 ---
 name: research
-version: "1.3"
+version: "1.4"
 description: Performs rigorous, evidence-driven research using recursive decomposition,
   iterative verification loops, and disciplined reasoning. Use when asked to research
   a topic, investigate a question, or gather and synthesize evidence into structured
@@ -12,6 +12,7 @@ description: Performs rigorous, evidence-driven research using recursive decompo
 ## When Not to Use
 
 - When the task requires creative generation or ideation rather than evidence gathering
+- When the task is to explore a dataset visually or to design, build or review a chart: use `data-visualization`; return here for context the data lacks
 - When the question is entirely subjective (matters of preference, value, or opinion) and empirical investigation would be misleading
 - When a rapid directional answer is needed and a full research loop is not warranted — in that case, use this skill for a constrained single-pass investigation, then note its limitations explicitly
 

@@ -909,3 +909,23 @@ Found during W-0014.
 2026-12-12: Closed by W-0026: the Overview that held the uncited D3 claim was removed when the skill was rewritten as steps.
 
 ---
+
+## W-0046
+
+status: done
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+The library has a skill for designing and building a data visualization: it starts from the questions and the reader, types the data (including the several ways one dataset can be read), chooses forms by perceptual evidence, tests whether a pattern is real against a null model, and builds and verifies the chart; it routes correctly against the library's neighbouring skills; and a fresh agent given only the skill and an unfamiliar dataset produces a design that names the questions, reads the data as more than one type, picks forms with a stated reason, and states how the build will be checked.
+
+### Context
+
+Owner request, 2026-12-12: a new skill for data visualization design and implementation, covering what makes a good visualization, the design process (analysis, designing, building) and the practitioner side. Drawn from an exploration of a setlist dataset, where the useful step was reading the data as several data types (sequence corpus, text corpus, network, ecosystem, information source, space-time points), each bringing its field's methods and charts, and where available research covered chart hygiene but not what the data could reveal. Generic, with nothing specific to that dataset.
+
+### Notes
+
+2026-12-12: Done. Evidence: (1) a fresh agent given only the skill and an unfamiliar dataset (library loan records) produced six design entries, each naming the question and the decision it changes, reading the data as space-time points, text corpus, population, network and event sequences, giving each form a reason and a null model, and listing checks with expected results; its friction list (no rule for proceeding without answers, mode per view, no reason fields, no heatmap row, no privacy rule, no pending-check status) was fixed. (2) An independent reviewer checked every source on the web, ran the checklist and a 16-request routing test: Fail on the lineup step (no decoy count or significance rule), plus wrong banking, WCAG and Cleveland-McGill wording and practitioner gaps; all fixed. (3) A second reviewer re-checked the fixes: Pass. Neighbours: research and system-model now redirect here. Not yet shown: use on a real dataset with a real reader.
+
+---
