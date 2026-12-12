@@ -1,6 +1,6 @@
 ---
 name: system-model
-version: "1.0"
+version: "1.1"
 description: Builds a falsifiable model of the stocks, flows, feedback loops, delays and information flows that produce a recurring or counter-intuitive outcome, and predicts what an intervention will do, including its delayed and second-order effects; use when a problem keeps coming back after fixes, when asked why something keeps happening or what an intervention will do in a system with feedback or delays, or when an outcome comes from interactions rather than one cause; not for a single bug, a plan review or strategy drafting.
 ---
 
@@ -12,6 +12,7 @@ description: Builds a falsifiable model of the stocks, flows, feedback loops, de
 - When the question is what a plan depends on rather than what produces an outcome: use `assumption-mapping`
 - When the task is to divide a software system into modules, services or interfaces: use `swe`
 - When the task is to choose a strategy from a diagnosis already agreed: use `strategy-author`; this skill can supply that diagnosis
+- When the task is to show what a dataset contains rather than model what produces an outcome: use `data-visualization`; its views can supply the observed pattern over time that Step 1 starts from
 - When no outcome has been observed yet and nothing is being changed: there is nothing to explain or predict
 
 ---
