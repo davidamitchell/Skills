@@ -950,3 +950,43 @@ Owner request, 2026-12-18 and 2026-12-19: use the backlog skills and all relevan
 2026-12-19: Done. Evidence: an independent reviewer given the Outcome, the diff and the tops of the Dead-Catalogue, Research and Personal-Model backlogs returned Pass with changes: all Outcome clauses met; nine findings (an out-of-scope strategy-author line, a retry rule that fired on the first failure, a duplicated planning line, an unclear split rule, a phase heading Session Initialization could read as an item, a duplicated test-naming line, declarative voice) all fixed. Not yet shown: an agent actually returning to the phase outcome in a real rat hole.
 
 ---
+
+## W-0048
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+The library has a skill for designing and reviewing a user interface whose every rule cites a measured study or a standard with a measurable criterion, states the condition it was measured under, and carries a check that two people would score the same; it lists the common claims examined and excluded with the reason; it covers touch and phone use without assuming a data or screen-size budget; it routes correctly against `data-visualization` and the other neighbours; and a fresh agent given only the skill and a real phone page reports a pass, fail or not-applicable result with a measurement for each rule.
+
+### Context
+
+Owner request, 2026-12-19: design principles and mobile practice should live in the library, not rely on the account design-skills plugin; "don't guess, do a bit of research into what works and what doesn't. I don't want someone's opinions about best practices or principles. And I don't want things you cannot coherently and consistently apply." Also: "modern mobile devices are not as restricted in size and data". Reading the library on 2026-12-19 found no design-principles or interface skill; touch targets appear only in `data-visualization` Section 6, step 6.
+
+### Notes
+
+2026-12-19: Added, refined to ready and started in one pass; the Outcome came from the owner's conditions and the read of the library.
+2026-12-19: Done. Evidence: (1) a fresh agent given only the skill reviewed a real phone page (Dead-Catalogue's home page, rendered with Playwright as an iPhone 13 and at 320 pixels) and returned a measured pass, fail or not-applicable result for all nine rules (two fails found: a 20-pixel-high link, and horizontal scroll at 200 per cent text); its six ambiguities (edge rule wording, inline links, how to set 200 per cent, default background, what a theme is, who runs the reader test) were fixed. (2) An independent reviewer checked every cited study on the web and ran a 12-request routing test: Fail (hidden-navigation numbers, text-size rule contradicting its source, three checks scorable two ways, unexplained choice of 9.6 over 15 mm, jargon); all fixed. (3) A second reviewer re-checked: Pass with changes; the remaining non-blocking point (Rule 9's run count) is now labelled a convention. Not yet shown: use on a real design with a real reader.
+
+---
+
+## W-0049
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+`data-visualization` holds the measured evidence for dense charts on a phone: a check that every row or mark gets the minimum size the evidence supports for its encoding, with what to do when it fails; linear over radial layouts and small multiples over animation on phones; touch selection without hover; and exploration latency. Its touch-target numbers come from `interface-design` instead of its own copy, its rules about what readers perceive each name their evidence or are labelled heuristics, and a fresh agent given only the skill and the Dead-Catalogue Repertoire case (436 rows about 1.5 pixels tall on a phone) flags the row size as a failure and names a fix.
+
+### Context
+
+Owner request, 2026-12-19, as W-0048. Evidence case: Dead-Catalogue's Repertoire view first drew 436 rows about 1.5 pixels tall on a phone. The skill's only phone guidance was "design for the smallest target first" and a WCAG touch-target floor.
+
+### Notes
+
+2026-12-19: Added, refined to ready and started in one pass.
+2026-12-19: Done. Evidence: (1) a fresh agent given only the skill and the first Repertoire view (code plus "436 songs, phone 390 pixels wide") computed rows of 1.47 pixels, failed the resolution check, and named the fix (default to a filtered view with search, or scroll in its own frame at label height with the axis fixed); it also found hover-only cell values, low-end colour contrast under 3:1, and a sort-order artefact read as a finding. Its gaps (CSS versus device pixels, no minimum for colour-encoded rows) were fixed. (2) The independent review found the chart-height rule had carried desktop pixels to phone pixels and several Section 3 rules rested on opinion unlabelled: fixed by converting through millimetres and labelling heuristics or citing evidence (Correll et al. 2020 for zero baselines). (3) Re-review: Pass with changes, applied. Not yet shown: the reworked Repertoire view passing the check.
