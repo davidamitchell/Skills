@@ -1,6 +1,6 @@
 ---
 name: tdd
-version: "1.1"
+version: "1.2"
 description: Guides implementation of any feature or fix using test-driven development;
   use when writing new production code, fixing bugs, or changing existing behaviour.
 ---
@@ -25,7 +25,7 @@ description: Guides implementation of any feature or fix using test-driven devel
 
 **Output style**:
 
-- Name each test to describe the behaviour, not the method: `rejects empty email` not `test_submitForm`
+- Name each test for the behaviour rule or failure it guards, not the method: `rejects empty email` not `test_submitForm`
 - Produce tests before production code in every response
 - When reporting progress, state which phase of the cycle you are in (Red / Green / Refactor) and what the next step is
 - Flag any test that is hard to write — difficulty is a design signal, not a reason to skip
@@ -228,6 +228,10 @@ A test suite that cannot detect simple mutations in the production code is not p
 
 Two tests that test the same behaviour under the same conditions are redundant. Remove or combine redundant tests; their maintenance cost is real and their verification value is zero.
 
+### Required Behaviour Only
+
+Test required behaviour through the unit's public interface, never private helpers or internal structure. A test that fails when the implementation changes but the behaviour does not is over-testing: rewrite it against the interface or delete it. Delete a test whose name states no rule or failure it guards.
+
 ---
 
 ## Test Quality Standards
@@ -296,4 +300,5 @@ Cannot check all boxes? Return to the first unchecked item and resolve it.
 - Weakening or modifying a test to make it pass or to hide a design problem
 - Accepting a listed rationalization ("too simple to test", "I'll write tests after") instead of restarting from RED
 - Letting new tests add to the top of the pyramid while lower levels lack coverage
+- Testing private helpers or internal structure, or keeping a test that names no rule or failure it guards
 - Running only the new test, not the full suite, at VERIFY GREEN or after a refactoring change
