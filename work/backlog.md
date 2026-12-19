@@ -929,3 +929,24 @@ Owner request, 2026-12-12: a new skill for data visualization design and impleme
 2026-12-12: Done. Evidence: (1) a fresh agent given only the skill and an unfamiliar dataset (library loan records) produced six design entries, each naming the question and the decision it changes, reading the data as space-time points, text corpus, population, network and event sequences, giving each form a reason and a null model, and listing checks with expected results; its friction list (no rule for proceeding without answers, mode per view, no reason fields, no heatmap row, no privacy rule, no pending-check status) was fixed. (2) An independent reviewer checked every source on the web, ran the checklist and a 16-request routing test: Fail on the lineup step (no decoy count or significance rule), plus wrong banking, WCAG and Cleveland-McGill wording and practitioner gaps; all fixed. (3) A second reviewer re-checked the fixes: Pass. Neighbours: research and system-model now redirect here. Not yet shown: use on a real dataset with a real reader.
 
 ---
+
+## W-0047
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+The backlog skills keep work on the phase outcome: `backlog-manager` lets a backlog state its current phase outcome above the items and, on Refine, splits an Outcome that bundles several results into one thin slice per item; `backlog-worker` names the phase outcome in its start line, plans the thinnest slice that meets the item's Outcome, and before any unplanned step or after two failed attempts at one step checks the work against the phase outcome and sends off-path work to the backlog; `tdd` limits tests to required behaviour at the public interface, each named for the rule or failure it guards. An independent reviewer, given the changed skills and how Dead-Catalogue, Research and Personal-Model lay out their backlogs, finds no conflict with those layouts and no duplication of existing text.
+
+### Context
+
+Owner request, 2026-12-18 and 2026-12-19: use the backlog skills and all relevant skills, keep thin slices, do not over-test, and refocus on the phase outcome so work does not get stuck in a rat hole; then "an update to the backlog skills". Reading the skills on 2026-12-19 found: relevant skills are already named in `backlog-worker` Composability; thin slices appear in no skill (only in Dead-Catalogue's backlog text); `tdd` covers redundant tests and the pyramid but not testing through the public interface or giving each test a reason; no skill holds a phase outcome above items, and `backlog-worker` checks only the item's own Outcome.
+
+### Notes
+
+2026-12-19: Added, refined to ready and started in one pass; the Outcome came from the owner's four rules and the read of the current skills.
+2026-12-19: Done. Evidence: an independent reviewer given the Outcome, the diff and the tops of the Dead-Catalogue, Research and Personal-Model backlogs returned Pass with changes: all Outcome clauses met; nine findings (an out-of-scope strategy-author line, a retry rule that fired on the first failure, a duplicated planning line, an unclear split rule, a phase heading Session Initialization could read as an item, a duplicated test-naming line, declarative voice) all fixed. Not yet shown: an agent actually returning to the phase outcome in a real rat hole.
+
+---

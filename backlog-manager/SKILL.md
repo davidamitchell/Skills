@@ -1,6 +1,6 @@
 ---
 name: backlog-manager
-version: "1.2"
+version: "1.3"
 description: Manages an outcome-focused backlog stored in a single markdown backlog file. Handles
   command-driven operations to add, refine, list, start, complete, and archive work
   items. Each item is tracked with a status, creation date, and a clear observable
@@ -104,6 +104,8 @@ Current limiter is instance-local.
 ### Notes
 ```
 
+Allow one section above the first item, under any heading, that states the current phase outcome: what is true when this phase of work ends. Items serve it. Never edit it from a command; change it only when the user asks.
+
 Rules:
 
 - Items appear in creation order.
@@ -170,6 +172,7 @@ Action:
 - Improve Outcome clarity
 - Remove ambiguity
 - Move supporting material into Context or Notes
+- Keep the item to one thin slice: one result that can be observed end to end. When the Outcome bundles several results, keep the first result it names; Add each other result, in the Outcome's own words, as a new item
 - Change status to `ready` only if the outcome is specific and observable
 - Update `updated` date
 
@@ -261,7 +264,7 @@ Do not change status, Outcome or Context.
 On session start:
 
 1. Find and read the backlog file (Section 1)
-2. Validate:
+2. Validate the items (the sections headed `W-NNNN`; skip any other section):
    - Unique IDs
    - Sequential numbering
    - Valid statuses
@@ -280,3 +283,5 @@ On session start:
 - Decomposing an added item or inferring scope beyond the supplied text
 - Adding commentary to `List` or `Next` output, or volunteering a prioritisation opinion
 - Rewriting an Outcome during a command other than `Refine`
+- Marking `ready` an item whose Outcome bundles several results that could each be delivered and observed alone
+- Editing the phase outcome without the user asking

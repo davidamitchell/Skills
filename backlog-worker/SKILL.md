@@ -1,6 +1,6 @@
 ---
 name: backlog-worker
-version: "2.1"
+version: "2.2"
 description: Executes one backlog item at a time by predicting before each step, checking the result against the prediction, using independent reviewers, and recording only the prediction gaps it learns from. Use when asked to work the backlog, execute the next item, or make autonomous progress on defined work.
 ---
 
@@ -27,7 +27,7 @@ Ask the user directly, without lookup, only about preferences, priorities, irrev
 
 **Output style**:
 
-- One line at start: the item and its Outcome
+- One line at start: the item, its Outcome, and the phase outcome it serves, if the backlog states one
 - One short report at end: done or blocked, what changed, what was learned
 - Report a blocker in one sentence and stop; do not invent forward progress
 
@@ -59,7 +59,7 @@ On any mismatch, name the missing skill or location and stop. Never use a substi
 
 ## 3. Select
 
-Take the item named by the user, otherwise the first ready item. Read that item and the learnings entries relevant to it; do not read the whole backlog or the whole learnings record.
+Take the item named by the user, otherwise the first ready item. Read that item, the learnings entries relevant to it, and the backlog's phase outcome if it states one; do not read the whole backlog or the whole learnings record.
 
 **No ready item**: give a fresh agent the first item that needs refinement and the context the user supplied. It proposes a sharpened Outcome and a ready or not-ready verdict. Spawn a second fresh agent to check that Outcome is observable and testable only when you are unsure of the answer (Step 1).
 
@@ -70,6 +70,8 @@ Take the item named by the user, otherwise the first ready item. Read that item 
 ---
 
 ## 4. Plan with Predictions
+
+Plan the thinnest slice that meets the Outcome end to end: leave out any step whose removal leaves the Outcome true.
 
 Write a checklist. Each step states:
 
@@ -90,6 +92,8 @@ For each step:
 1. Do the action with its sub-skill.
 2. Compare the result with the prediction.
 3. On a match, continue. On a gap, stop the step, state the gap in one sentence, and name which model was wrong: the user's intent, a skill or tool, a file, or the environment. Correct that understanding before retrying. Never adapt silently.
+
+Before any step not on the checklist (a fix for something found on the way, a new idea), and after two failed attempts at one step, restate the item's Outcome and the phase outcome and check whether the next step moves them. When it does not, add it to the backlog through `backlog-manager` and return to the checklist. When the checklist itself no longer leads to the Outcome, return the item with `backlog-manager Return`.
 
 Resolve unknowns from the repository, existing research, or a `research` sub-agent before asking the user. Stop at the first blocker that none of those can resolve; record it with `backlog-manager Note`.
 
@@ -128,6 +132,8 @@ When no fresh reviewer runs, label the result "self-reviewed" in the end report 
 - Stopping on an item that needs refinement without first trying an independent refinement
 - Stopping on a user decision that could have been split into its own item while the rest proceeds
 - Spawning a fresh agent whose answer was predictable and whose error would have been cheap, or skipping one when being wrong was costly
+- Planning a step whose removal leaves the Outcome true
+- Taking an unplanned step, or retrying after two failed attempts at one step, without first checking it against the item's Outcome and the phase outcome
 - Writing predictions so vague that no result could contradict them
 - Continuing after a result differs from its prediction without naming which model was wrong
 - Presenting self-review as independent review
