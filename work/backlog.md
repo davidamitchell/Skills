@@ -992,3 +992,23 @@ Owner request, 2026-12-19, as W-0048. Evidence case: Dead-Catalogue's Repertoire
 2026-12-19: Added, refined to ready and started in one pass.
 2026-12-19: Done. Evidence: (1) a fresh agent given only the skill and the first Repertoire view (code plus "436 songs, phone 390 pixels wide") computed rows of 1.47 pixels, failed the resolution check, and named the fix (default to a filtered view with search, or scroll in its own frame at label height with the axis fixed); it also found hover-only cell values, low-end colour contrast under 3:1, and a sort-order artefact read as a finding. Its gaps (CSS versus device pixels, no minimum for colour-encoded rows) were fixed. (2) The independent review found the chart-height rule had carried desktop pixels to phone pixels and several Section 3 rules rested on opinion unlabelled: fixed by converting through millimetres and labelling heuristics or citing evidence (Correll et al. 2020 for zero baselines). (3) Re-review: Pass with changes, applied. Not yet shown: the reworked Repertoire view passing the check.
 2026-12-19: Third review at the owner's request: an evidence auditor read the primary papers (most numbers held; 14 statements went beyond the source, such as reading speed where the study measured fixations, a miscomputed polarity percentage, and a latency rule stated as a total the study never tested), and two reviewers scored every check on the live Repertoire page apart, agreeing on 13 of 14 results. All overstatements were narrowed to what each source measured, and the five wording gaps where the scorers had to choose (what a target is on a canvas, which edges, what counts as the same content as a hover, which graphics need contrast, the slowest device) are now defined. The auditor's claim that the hidden-navigation figures were wrong was checked against the source page and rejected.
+
+---
+
+## W-0050
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+`interface-design` covers principles of good UI design beyond its measured touch, text and contrast rules, including the owner's three: don't bury the lead, don't let the user lose their place, and don't break the native experience (scroll and the back button). A page built to every rule in the skill no longer breaks any of the three.
+
+### Context
+
+Owner, 2026-12-19, after Dead-Catalogue's version B pages were built to every rule in the skill: "Not bad / But we are still missing some core ideas / 1. Don't bury the lead / 2. Don't let the user lose their place / 3. Don't break the native experience (new version of the do t break the back button) scroll for example". Later the same night: "And yes still need principles of good UI design". The evidence case is the Year in review version B calendar: Rule 3's touch-drag-lift takes over page scroll across a 288px region. That is the third idea broken by following a rule.
+
+The skill admits a rule only on measured evidence or a published standard (Section 1). Principles like these usually rest on practitioner judgement, so under that test they would go to Section 3. Refinement has to settle where they belong (the rules, a separate section of principles with their own check, or a change to the admission test) before writing them.
+
+### Notes
