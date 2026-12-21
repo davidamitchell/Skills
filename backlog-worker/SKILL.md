@@ -10,7 +10,7 @@ description: Executes one backlog item dispatched by backlog-manager, by predict
 
 - When the task is to add, refine, list, start, complete, or archive backlog items rather than execute the work they describe: use `backlog-manager` instead
 - When the item needs a decision, priority call, or external approval that only the user can give: return the item to `backlog-manager` with the decision stated in one sentence; the manager asks the user
-- When the work cannot be verified within the session: record progress in the item, leave it active, and stop rather than marking it done
+- When the work cannot be verified within the session: record progress in the item and return it to `backlog-manager` stuck, rather than reporting it ready to complete
 
 ---
 
@@ -36,7 +36,7 @@ Do not ask the user yourself: preferences, priorities, irreversible or externall
 ## Inputs and Outputs
 
 **Input**: One item and its brief from `backlog-manager` Dispatch; the consuming project's learnings record, if it designates one  
-**Output**: The item advanced to done, or left active with its blocker recorded; prediction gaps appended to the learnings record; discovered work added to the backlog  
+**Output**: The item returned to `backlog-manager`, either ready to complete with evidence for each part of its Outcome or stuck with its question; prediction gaps appended to the learnings record; discovered work added to the backlog  
 **Composability**: Receive items from `backlog-manager` Dispatch and return each to it, done or stuck; use `backlog-manager` to read and change item state; return unknowns that need new research to `backlog-manager`; use `tdd` and `swe` for code; use `technical-writer` for documentation; use `code-review` or `feedback` through an independent reviewer; use `adversarial-review` when the item triggers irreversible or outward-facing actions
 
 ---
@@ -45,7 +45,7 @@ Do not ask the user yourself: preferences, priorities, irreversible or externall
 
 A fresh agent is a sub-agent given only the inputs a step names, with no access to this session's reasoning. Each one costs tokens; it is worth spawning only when its answer could change what happens next.
 
-Before spawning one, predict what it will return. Spawn it when that prediction is uncertain or a wrong prediction is costly (irreversible, outward-facing, or wide in reach). Skip it when the answer is predictable and a mistake is cheap to undo; say so in the end report. Never give it your proposed answer.
+Before spawning one, predict what it will return. Spawn it when that prediction is uncertain or a wrong prediction is costly (irreversible, outward-facing, or wide in reach). Skip it when the answer is predictable and a mistake is cheap to undo; say so in the end report. This does not apply to review: the brief decides that (Step 6). Never give it your proposed answer.
 
 ---
 
@@ -89,7 +89,7 @@ For each step:
 2. Compare the result with the prediction.
 3. On a match, continue. On a gap, stop the step, state the gap in one sentence, and name which model was wrong: the user's intent, a skill or tool, a file, or the environment. Correct that understanding before retrying. Never adapt silently.
 
-Before any step not on the checklist (a fix for something found on the way, a new idea), and after two failed attempts at one step, restate the item's Outcome and the containing outcome and check whether the next step moves them. When it does not, add it to the backlog through `backlog-manager` and return to the checklist. When the checklist itself no longer leads to the Outcome, return the item with `backlog-manager Return`.
+Before any step not on the checklist (a fix for something found on the way, a new idea), and after two failed attempts at one step, restate the item's Outcome and the containing outcome and check whether the next step moves them. When it does not, add it to the backlog through `backlog-manager` and return to the checklist. When the checklist itself no longer leads to the Outcome, return the item to `backlog-manager` stuck, saying why; it decides whether to refine or return it.
 
 Answer questions from the repository and existing research. When a question remains, you are stuck: a judgement call the facts do not settle, an unknown that needs new research or a spike, or a preference, approval or irreversible step. Stop at the first one and return the item to `backlog-manager` with the question and what you checked. Do not settle it yourself with a `research` sub-agent or a vote; choosing how to settle it is the manager's job.
 
@@ -98,7 +98,7 @@ Answer questions from the repository and existing research. When a question rema
 ## 6. Review Independently
 
 1. Run any deterministic checks that exist (tests, builds, linters) and treat their results as evidence.
-2. Run the review the brief called for, with the review skill it names. Do not override that call: when the work turns out larger or more outward-facing than the brief assumed, stop before the review and return the item to `backlog-manager` saying so, so it can change the call. For an independent review, give a fresh reviewer only the Outcome and the produced work, not your notes or reasoning. Apply `code-review` for code and `feedback` for other work through that reviewer, or `adversarial-review` when the item is irreversible or outward-facing.
+2. Run the review the brief called for, with the review skill it names. Do not override that call: when the work turns out larger or more outward-facing than the brief assumed, stop before the review and return the item to `backlog-manager` saying so, so it can change the call. For an independent review, give a fresh reviewer only the Outcome and the produced work, not your notes or reasoning.
 3. Fix findings. Have a fix re-checked when it changes more than the finding named. The review passes when the reviewer's verdict under the Verdict Rule in `feedback` is `Pass`. Add any finding you cannot fix in this session to the backlog through `backlog-manager`.
 
 When the brief called for self-review, label the result "self-reviewed" in the end report.

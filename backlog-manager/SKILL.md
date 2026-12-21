@@ -110,7 +110,7 @@ Allow one section above the first item, under any heading, that states the conta
 - **Outcome**: what is true when this body of work ends
 - **Done when**: numbered conditions, each observable, that together say the Outcome is met
 - **Objective** (optional): the wider goal the Outcome serves
-- **Order** (optional): the priority list, a markdown list with one item ID per entry, highest first. IDs listed after an entry reading `Waiting` or `Deferred` are kept for reference and never dispatched. Only `Groom` and `Reorder` write it
+- **Order** (optional): the priority list, a markdown list with one item ID per entry, highest first. IDs listed after an entry reading `Waiting` or `Deferred` are kept for reference and never dispatched. Only `Groom` and `Reorder` write it; `Groom` rewrites a priority list in any other shape into this one
 
 Items serve the containing outcome. Never edit the Outcome, Done when or Objective from a command; change them only when the user asks.
 
@@ -213,10 +213,10 @@ Action:
 Action:
 
 - Move the item to the given position in the Order list, creating the list from the current priority if none exists
-- Append the reason to the item's Notes as a dated line
+- Append the user's reason to the item's Notes as a dated line
 - Update `updated` date
 
-Apply only when the user asks.
+Apply only when the user asks; the user's reason stands in for one against the containing outcome.
 
 ---
 
@@ -287,18 +287,24 @@ Do not change status, Outcome or Context.
 Dispatch works the backlog one item at a time. This skill owns the loop; `backlog-worker` owns only the item it is given.
 
 1. **Read the containing outcome.** Read its Outcome, Done when conditions and Objective. When the backlog states none, ask the user for one before dispatching. When the user declines, dispatch against each item's own Outcome and say so in every brief.
-2. **Select.** Take the item a triage (step 7) sends back, otherwise the item the user named, otherwise the result of `Next`.
+2. **Select.** Take the first of these that exists:
+   - an `active` item whose recorded dependency (a research or spike item, or a question to the user) is now done or answered; brief it with that result
+   - an item a triage (step 7) sends back
+   - the item the user named
+   - the first `ready` item in priority order (as `Next` gives it) that this run has not already held back, then the first `needing_refinement` item in the same order
+
+   When nothing is left to select while Done when conditions are unmet, stop: report which conditions are unmet and why no item moves them, ask any open questions to the user, and run `Groom` as a proposal.
    When the selected item is `needing_refinement`, whether named or next, refine it before any work starts: give a fresh agent the item, the containing outcome with its Done when conditions, and the context the user supplied; it proposes a sharpened Outcome and a ready or not-ready verdict.
    - Ready: `Refine` it with that Outcome and continue to step 3.
    - Not ready because of a user decision that can be separated: scope the Outcome to exclude it, `Add` the decision as a new item, `Refine` the scoped item and continue.
-   - Not ready otherwise: `Note` the open question on it, and select again; ask the user the question when no other item can be dispatched.
-3. **Brief.** Write the brief: the item, its Outcome, the containing outcome, and the Done when conditions this item moves. When you cannot name one it moves, do not dispatch it: `Note` the reason on it and select again.
+   - Not ready otherwise: `Note` the open question on it, hold it back for this run, and select again.
+3. **Brief.** Write the brief: the item, its Outcome, the containing outcome, and the Done when conditions this item moves. When you cannot name one it moves, do not dispatch it: `Note` the reason on it, hold it back for this run, and select again.
 4. **Decide review.** Add to the brief whether the item's work needs an independent review, and why, judged by its materiality and impact:
    - How much it changes, and how far the change reaches (other files, other skills, other repositories that consume it)
    - Whether it is outward-facing or hard to undo
    - What a defect that self-review misses would cost
 
-   Call for independent review when any of these is high; call for self-review only when all are low, and say which are low. Name the review skill: `code-review` for code, `feedback` for other work, `adversarial-review` when the work is outward-facing or hard to undo. When several items in a row change the same files, one independent review over them together may stand for each; say so in each brief.
+   When the consuming repository's instructions require a review, call for at least that. Otherwise call for independent review when any of these is high; call for self-review only when all are low, and say which are low. Name the review skill: `code-review` for code, `feedback` for other work, `adversarial-review` when the work is outward-facing or hard to undo. When several items in a row change the same files, one independent review over them together may stand for each; say so in each brief.
 5. **Start and hand over.** `Start` the item unless it is already active, and give `backlog-worker` the item and the brief.
 6. **Check between items.** When the worker returns the item:
    - When the worker returns the item stuck, triage it (step 7) instead of the checks below.
@@ -309,7 +315,7 @@ Dispatch works the backlog one item at a time. This skill owns the loop; `backlo
 
 7. **Triage a stuck item.** In one `Note` on the item, record the worker's question, the route chosen and why. Check the routes in this order and take the first that fits; when the same item comes back stuck a second time, ask the user:
    - **A preference, an approval, or an irreversible or outward-facing step**, even when a judgement call is part of it: ask the user in one sentence with the options. Leave the item active, and dispatch the next item that does not depend on the answer.
-   - **An unknown** that evidence can settle: `Add` a research or spike item (in the separate research backlog when the repository keeps one, per When Not to Use) whose Outcome is the answer, `Refine` it to ready, `Note` the dependency on the stuck item, and send the new item to step 2 next; its brief names the stuck item and the condition it moves through it.
+   - **An unknown** that evidence can settle: `Add` a research or spike item (in the separate research backlog when the repository keeps one, per When Not to Use) whose Outcome is the answer, `Refine` it to ready, `Note` the dependency on the stuck item, and send the new item to step 2 next; its brief names the stuck item and the condition it moves through it. A research item placed in a separate research backlog is worked by that repository's own process: do not dispatch it; wait for its finding. A spike, which builds something to learn, stays on this backlog.
    - **A judgement call** the facts do not settle: run a persona vote with `adversarial-review`, giving each role a different framing and different information and never your preferred answer. The verdict is clear when the synthesis names one option and no role's objection to it is left unanswered; record it and send the item back to step 2 with the verdict in its brief. Otherwise the verdict is split: ask the user.
 
    Then go back to step 2.
