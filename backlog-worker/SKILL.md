@@ -37,7 +37,7 @@ Do not ask the user yourself: preferences, priorities, irreversible or externall
 
 **Input**: One item and its brief from `backlog-manager` Dispatch; the consuming project's learnings record, if it designates one  
 **Output**: The item advanced to done, or left active with its blocker recorded; prediction gaps appended to the learnings record; discovered work added to the backlog  
-**Composability**: Receive items from `backlog-manager` Dispatch and return each to it, done or stuck; use `backlog-manager` to read and change item state; use `research` for unknowns; use `tdd` and `swe` for code; use `technical-writer` for documentation; use `code-review` or `feedback` through an independent reviewer; use `adversarial-review` when the item triggers irreversible or outward-facing actions
+**Composability**: Receive items from `backlog-manager` Dispatch and return each to it, done or stuck; use `backlog-manager` to read and change item state; return unknowns that need new research to `backlog-manager`; use `tdd` and `swe` for code; use `technical-writer` for documentation; use `code-review` or `feedback` through an independent reviewer; use `adversarial-review` when the item triggers irreversible or outward-facing actions
 
 ---
 
@@ -51,7 +51,7 @@ Before spawning one, predict what it will return. Spawn it when that prediction 
 
 ## 2. Check Preconditions
 
-Before selecting work, confirm the backlog is reachable where `backlog-manager` expects it and, when the consuming project designates a learnings record, that it exists there; no designated record is not a mismatch. Confirm each sub-skill is available when the step that uses it begins.
+Before starting the item, confirm the backlog is reachable where `backlog-manager` expects it and, when the consuming project designates a learnings record, that it exists there; no designated record is not a mismatch. Confirm each sub-skill is available when the step that uses it begins.
 
 On any mismatch, name the missing skill or location and stop. Never use a substitute or a guessed location without saying so in the start line.
 
