@@ -1057,3 +1057,25 @@ Owner, 2026-12-21, voice call, on rule 7 of `work/reviews/w-0050-loop-rules.md`:
 
 2026-12-21: Added and refined to ready from the owner's decision on rule 7. Not started: the owner is still on rules 8 and 9.
 
+2026-12-21: Owner decided rule 8 (W-0050) on the same call: a stuck worker hands back, and the manager decides what comes next. Added as W-0053.
+
+---
+
+## W-0053
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+When `backlog-worker` is stuck on an item, it stops and hands the item back to `backlog-manager` with the question it could not answer. It does not resolve the question itself. The manager, acting as the product manager for the backlog, decides what comes next and records its choice and reason in the item's Notes. Its options are a persona vote among varied subagents for a judgement call, research or a spike for an unknown, or a question to the user for a preference, approval or irreversible step. A fresh agent given only the two changed skills and a sample backlog with three stuck items (one judgement call, one factual unknown, one preference) routes each one to a different option and gives the reason for each.
+
+### Context
+
+Owner, 2026-12-21, voice call, on rule 8 of `work/reviews/w-0050-loop-rules.md`: "So the workers can be done. We can get the backlog manager to deal with whether or not we should do a persona voting or we need some research or a spike is needed. And if that's the case, think of this like a product manager. Right? The backlog manager is kind of like a product manager." This replaces W-0050's rule 8 changes, which ran the vote inside the worker publicly and let the overlay act on it. Today the worker resolves unknowns itself through a `research` sub-agent and then stops (Step 5, line 98), and the overlay's line 17 sends a second agent when a refiner says not ready. Check both when this item is worked. The persona vote can use `adversarial-review`. Depends on W-0051 (the manager dispatches). The manager's Interaction Protocol forbids prioritisation opinions (line 34), so this item changes its role.
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's decision on rule 8. Not started: the owner is still on rule 9.
+
