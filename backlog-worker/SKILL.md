@@ -1,7 +1,7 @@
 ---
 name: backlog-worker
 version: "3.0"
-description: Executes one backlog item dispatched by backlog-manager, by predicting before each step, checking the result against the prediction, using independent reviewers, and recording only the prediction gaps it learns from. Use when backlog-manager hands over an item, or when asked to work one named item.
+description: Executes one backlog item dispatched by backlog-manager, by predicting before each step, checking the result against the prediction, using independent reviewers, and recording only the prediction gaps it learns from. Use when backlog-manager hands over an item; a request to work a named item goes through backlog-manager first.
 ---
 
 # Skill: Backlog Worker
@@ -51,21 +51,17 @@ Before spawning one, predict what it will return. Spawn it when that prediction 
 
 ## 2. Check Preconditions
 
-Before selecting work, confirm the backlog is reachable where `backlog-manager` expects it and the learnings record exists where the consuming project designates it. Confirm each sub-skill is available when the step that uses it begins.
+Before selecting work, confirm the backlog is reachable where `backlog-manager` expects it and, when the consuming project designates a learnings record, that it exists there; no designated record is not a mismatch. Confirm each sub-skill is available when the step that uses it begins.
 
 On any mismatch, name the missing skill or location and stop. Never use a substitute or a guessed location without saying so in the start line.
 
 ---
 
-## 3. Select
+## 3. Receive
 
 Take the item in the brief. Read that item, the learnings entries relevant to it, and the backlog's containing outcome; do not read the whole backlog or the whole learnings record.
 
-**No ready item**: give a fresh agent the first item that needs refinement and the context the user supplied. It proposes a sharpened Outcome and a ready or not-ready verdict. Spawn a second fresh agent to check that Outcome is observable and testable only when you are unsure of the answer (Step 1).
-
-- Ready: record the refinement through `backlog-manager` and continue.
-- Not ready because of a user decision that can be separated: scope the Outcome to exclude it, add the decision as a new item needing refinement, and continue with the scoped item.
-- Not ready otherwise, or the decision cannot be separated: state the open question in one sentence and stop.
+When the item has no brief, is not `active`, or its Outcome is not observable and testable, do not refine it: return it to `backlog-manager`, which refines before it dispatches.
 
 ---
 
@@ -79,7 +75,7 @@ Write a checklist. Each step states:
 2. The sub-skill it uses, if any
 3. The prediction: the observable state after the step, and the most likely way it fails
 
-If you cannot write a checklist whose predictions are observable, give the item to a fresh agent as in Step 3. If that agent cannot either, return it with `backlog-manager Return`, giving why as the reason, and stop.
+If you cannot write a checklist whose predictions are observable, return the item to `backlog-manager` with why; it refines the item again or returns it.
 
 Once the checklist exists, write the start line. Dispatch has already set the item active.
 
@@ -130,8 +126,7 @@ When the brief called for self-review, label the result "self-reviewed" in the e
 - Returning a question the backlog, the repository or existing research could answer
 - Settling a stuck question yourself (with a research sub-agent, a vote, or a guess) instead of returning it to `backlog-manager`
 - Calling a sub-skill without confirming it is available, or silently substituting a different skill or location
-- Stopping on an item that needs refinement without first trying an independent refinement
-- Stopping on a user decision that could have been split into its own item while the rest proceeds
+- Working an item that has no brief or whose Outcome is not testable, or refining it yourself instead of returning it
 - Spawning a fresh agent whose answer was predictable and whose error would have been cheap, or skipping one when being wrong was costly
 - Planning a step whose removal leaves the Outcome true
 - Taking an unplanned step, or retrying after two failed attempts at one step, without first checking it against the item's Outcome and the containing outcome

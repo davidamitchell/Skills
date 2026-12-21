@@ -286,6 +286,10 @@ Dispatch works the backlog one item at a time. This skill owns the loop; `backlo
 
 1. **Read the containing outcome.** Read its Outcome, Done when conditions and Objective. When the backlog states none, ask the user for one before dispatching. When the user declines, dispatch against each item's own Outcome and say so in every brief.
 2. **Select.** Take the item a triage (step 7) sends back, otherwise the item the user named, otherwise the result of `Next`.
+   When the selected item is `needing_refinement`, whether named or next, refine it before any work starts: give a fresh agent the item, the containing outcome with its Done when conditions, and the context the user supplied; it proposes a sharpened Outcome and a ready or not-ready verdict.
+   - Ready: `Refine` it with that Outcome and continue to step 3.
+   - Not ready because of a user decision that can be separated: scope the Outcome to exclude it, `Add` the decision as a new item, `Refine` the scoped item and continue.
+   - Not ready otherwise: `Note` the open question on it, and select again; ask the user the question when no other item can be dispatched.
 3. **Brief.** Write the brief: the item, its Outcome, the containing outcome, and the Done when conditions this item moves. When you cannot name one it moves, do not dispatch it: `Note` the reason on it and select again.
 4. **Decide review.** Add to the brief whether the item's work needs an independent review, and why, judged by its materiality and impact:
    - How much it changes, and how far the change reaches (other files, other skills, other repositories that consume it)
@@ -308,7 +312,7 @@ Dispatch works the backlog one item at a time. This skill owns the loop; `backlo
 
    Then go back to step 2.
 
-During Dispatch, report only the briefs, the between-item checks, each triage route with its reason, any question to the user, and the final report; status changes from Start, Complete and Return are part of them, not separate confirmations.
+During Dispatch, report only the briefs, the between-item checks, each triage route with its reason, any question to the user, and the final report; status changes from Start, Refine, Complete and Return are part of them, not separate confirmations.
 
 ---
 
@@ -352,5 +356,7 @@ On session start:
 - Editing the containing outcome without the user asking
 - Dispatching the next item without first checking the last result against the containing outcome's Done when conditions
 - Dispatching an item without stating why it moves the containing outcome
+- Dispatching an item that is `needing_refinement`, including one the user named, before refining it
+- Holding back an item on a user decision that could have been split into its own item while the rest proceeds
 - Asking the user a stuck question that a persona vote or a research or spike item could settle, or settling a preference or approval by vote
 - Dispatching an item without a review call and its reason, or calling for self-review on an item where any materiality factor is high

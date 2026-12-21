@@ -1154,7 +1154,7 @@ Owner, 2026-12-21, voice call: grooming, reviewing and reordering are the manage
 
 ## W-0056
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1169,6 +1169,8 @@ Rule 2 of `work/reviews/w-0051-loop-rules.md`. Today `backlog-worker` Step 3 (li
 ### Notes
 
 2026-12-21: Added and refined to ready from the owner's go. Not started.
+2026-12-21: Between-item check after W-0055: done-when 1 moved (4 of 6). Dispatched next; it moves done-when 1. Review call: independent, in the single review over W-0052 to W-0057.
+2026-12-21: Done. Evidence: a fresh agent given only the changed skills, a backlog and "Work W-0002 now" for an item reading "Make search better" (needing_refinement) had the manager refine it through a fresh agent to a testable Outcome before writing the brief, and the worker's Receive step would have returned it unrefined. Its findings applied: the refiner now gets the containing outcome and its done-when conditions (without them it dropped the half-second limit), the worker's description sends named items through the manager, Refine is reported as part of Dispatch, and no designated learnings record is not a mismatch. The worker no longer refines; its refinement path moved to the manager.
 
 ---
 
