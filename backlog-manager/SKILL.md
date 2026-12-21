@@ -3,7 +3,7 @@ name: backlog-manager
 version: "2.0"
 description: Manages an outcome-focused backlog stored in a single markdown backlog file and
   dispatches its items. Handles command-driven operations to add, refine, list,
-  start, complete, and archive work items, and runs the dispatch loop that hands one
+  start, complete, archive, groom and reorder work items, and runs the dispatch loop that hands one
   item at a time to `backlog-worker` and checks each result against the outcome the
   items serve. Use when asked to manage a backlog, add work items, check what to work
   on next, or work the backlog.
@@ -32,13 +32,13 @@ description: Manages an outcome-focused backlog stored in a single markdown back
 
 - `List` and `Next`: plain text only, no commentary
 - All other commands: confirm the action taken in one sentence, then show the updated item
-- Do not volunteer prioritization opinions or suggest what to work on unless `Next` is called or Dispatch is running; Dispatch reports as its own section says
+- Do not volunteer prioritization opinions or suggest what to work on unless `Next`, `Groom` or Dispatch is running; Dispatch reports as its own section says
 
 ---
 
 ## Inputs and Outputs
 
-**Input**: A command string (`Add`, `Refine`, `Return`, `Note`, `List`, `Next`, `Start`, `Complete`, `Archive`) with an optional item ID and description, or a request to work the backlog (Dispatch)  
+**Input**: A command string (`Add`, `Refine`, `Return`, `Note`, `List`, `Next`, `Reorder`, `Groom`, `Start`, `Complete`, `Archive`) with an optional item ID and description, or a request to work the backlog (Dispatch)  
 **Output**: Confirmation of action and/or formatted item(s) from the backlog file; for Dispatch, one brief per item and a between-item check after each  
 **Composability**: Receive items from `strategy-author`, `system-design`, `system-model` and `assumption-mapping`, each supplying one Outcome and Context per item; use `research` to inform item context; hand each dispatched item to `backlog-worker`, which works it and returns it
 
@@ -110,16 +110,17 @@ Allow one section above the first item, under any heading, that states the conta
 - **Outcome**: what is true when this body of work ends
 - **Done when**: numbered conditions, each observable, that together say the Outcome is met
 - **Objective** (optional): the wider goal the Outcome serves
+- **Order** (optional): the priority list, a markdown list with one item ID per entry, highest first. IDs listed after an entry reading `Waiting` or `Deferred` are kept for reference and never dispatched. Only `Groom` and `Reorder` write it
 
 Items serve the containing outcome. Never edit the Outcome, Done when or Objective from a command; change them only when the user asks.
 
 Rules:
 
-- Items appear in creation order.
-- Order represents priority.
+- Items appear in creation order in the file, and the file order never changes.
+- Priority is the Order list when the backlog has one; items it does not name follow in file order. Without an Order list, file order is priority.
 - IDs are sequential and never reused.
 - Items are never deleted.
-- Items are never silently reordered.
+- Priority changes only through `Groom` or `Reorder`, with the reason recorded on each moved item.
 
 ---
 
@@ -199,9 +200,33 @@ Action:
 
 Action:
 
-- Return the first item with `status: ready`
-- If none exist, return the first item with `status: needing_refinement`
+- Return the first `ready` item in priority order (Section 2), skipping IDs under `Waiting` or `Deferred`
+- If none exist, return the first item with `status: needing_refinement` in the same order
 - No reprioritization
+
+---
+
+### Reorder W-XXXX <position>: <reason>
+
+Action:
+
+- Move the item to the given position in the Order list, creating the list from the current priority if none exists
+- Append the reason to the item's Notes as a dated line
+- Update `updated` date
+
+Apply only when the user asks.
+
+---
+
+### Groom
+
+Action:
+
+- Read the containing outcome and every open item (`needing_refinement`, `ready`, `active`)
+- For each open item, propose its position in the Order list and, where needed, a `Refine`, with one reason against the containing outcome. An item that serves another outcome goes under `Deferred`, not `Archive`. Propose `Archive` only when the item's result is no longer wanted at all
+- For each Done when condition no open item moves, propose an `Add` with the Outcome that would move it, followed by `Refine` when that Outcome already meets the Outcome Standard
+- Present the proposals as one list, one line per item: ID, action, reason. Apply them only when the user asks, or when the consuming repository's or the user's instructions grant standing permission to groom
+- Record each applied change's reason as a dated line in the item's Notes, creating the section if it is missing, and update the item's `updated` date. Remove archived items from the Order list
 
 ---
 
@@ -273,7 +298,7 @@ Dispatch works the backlog one item at a time. This skill owns the loop; `backlo
    - When the worker returns the item stuck, triage it (step 7) instead of the checks below.
    - Confirm the worker's evidence covers every part of the item's Outcome. When it does, `Complete` the item; when it does not, `Return` it with what is missing.
    - State what the item changed against each Done when condition, by number.
-   - When every condition is met, stop and report the containing outcome as met, listing the open items that remain.
+   - When every condition is met, stop and report the containing outcome as met, and run `Groom` over the open items that remain as a proposal.
    - Otherwise go back to step 2 without asking, unless the user said to stop after one. Step 3 holds back any item that no longer moves the containing outcome.
 
 7. **Triage a stuck item.** In one `Note` on the item, record the worker's question, the route chosen and why. Check the routes in this order and take the first that fits; when the same item comes back stuck a second time, ask the user:
@@ -290,7 +315,7 @@ During Dispatch, report only the briefs, the between-item checks, each triage ro
 ## 7. Constraints
 
 - No deletion
-- No reordering
+- No moving items within the file; priority changes only through `Groom` or `Reorder`
 - No status changes without an explicit command; the steps of Dispatch are explicit commands
 - No rewriting Outcome unless explicitly refining
 - No prioritization without a stated reason against the containing outcome
@@ -318,9 +343,10 @@ On session start:
 - Relying on remembered backlog contents instead of reading the file fresh at session start
 - Marking an item `ready` when its Outcome describes tasks or implementation steps rather than an observable result
 - Changing an item's status without an explicit command
-- Reordering, deleting, or reusing the ID of an existing item
+- Moving items within the file, deleting an item, or reusing the ID of an existing item
+- Changing the Order list without a recorded reason, or applying a `Groom` proposal without the user's ask or a standing permission
 - Decomposing an added item or inferring scope beyond the supplied text
-- Adding commentary to `List` or `Next` output, or volunteering a prioritisation opinion
+- Adding commentary to `List` or `Next` output, or volunteering a prioritisation opinion outside `Groom` and Dispatch
 - Rewriting an Outcome during a command other than `Refine`
 - Marking `ready` an item whose Outcome bundles several results that could each be delivered and observed alone
 - Editing the containing outcome without the user asking

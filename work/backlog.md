@@ -11,12 +11,13 @@
 2. The owner's personal `backlog-worker` overlay no longer contradicts the new roles.
 
 **Order**:
-W-0052
-W-0053
-W-0054
-W-0055
-W-0056
-W-0057
+
+- W-0052
+- W-0053
+- W-0054
+- W-0055
+- W-0056
+- W-0057
 
 ---
 
@@ -1131,7 +1132,7 @@ Owner, 2026-12-21, voice call, on rule 8 of `work/reviews/w-0051-loop-rules.md`:
 
 ## W-0055
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1146,6 +1147,8 @@ Owner, 2026-12-21, voice call: grooming, reviewing and reordering are the manage
 ### Notes
 
 2026-12-21: Added and refined to ready from the owner's go. Not started.
+2026-12-21: Between-item check after W-0054: done-when 1 moved (3 of 6). Dispatched next; it moves done-when 1. Review call: independent, in the single review over W-0052 to W-0057.
+2026-12-21: Done. Evidence: a fresh agent given only the changed skill and a backlog whose newest item (W-0003) was the only one serving the containing outcome, asked to groom and apply, put W-0003 first in a new Order list, added an item for the done-when condition nothing moved, deferred the two off-outcome items instead of archiving them, recorded a reason on each, and left every ID and the file order unchanged. A first run archived the off-outcome items and never reordered, so Groom now defers items that serve another outcome, allows a position and a Refine together, and says where reasons go; the Order list is a markdown list and groomed items get a new updated date. Grooming and reordering without asking stay off unless the user's or repository's instructions grant it.
 
 ---
 
