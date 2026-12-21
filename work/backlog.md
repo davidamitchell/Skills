@@ -2,6 +2,24 @@
 
 ---
 
+## Containing outcome
+
+**Outcome** (owner, 2026-12-21: "make sure that those skills are doing what we want them to. In respect to the backlog loops"): the backlog skills run the loop the owner described. Every item serves a stated outcome, `backlog-manager` dispatches items and checks that outcome between them, decides review and what happens when work is stuck, and grooms the order, while `backlog-worker` works one item at a time.
+
+**Done when**:
+1. W-0052 to W-0057 are done, each shown by its fresh-agent test.
+2. The owner's personal `backlog-worker` overlay no longer contradicts the new roles.
+
+**Order**:
+W-0052
+W-0053
+W-0054
+W-0055
+W-0056
+W-0057
+
+---
+
 ## W-0001
 
 status: done
@@ -1041,7 +1059,7 @@ Owner request, 2026-12-21: "make sure that those skills are uh, doing what we wa
 
 ## W-0052
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1058,6 +1076,8 @@ Owner, 2026-12-21, voice call, on rule 6 of `work/reviews/w-0051-loop-rules.md`:
 2026-12-21: Added and refined to ready from the owner's go on rule 6. Not started: the owner is still picking from rules 7 to 9.
 
 2026-12-21: Owner decided rule 7 (W-0051) on the same call: the dispatcher decides whether an item needs independent review. Added as W-0053, a sibling of this item, because it is a separate result.
+2026-12-21: Dispatched as the first item toward the containing outcome above. Review call: independent, run once over W-0052 to W-0057 together, because all six change the same two skills.
+2026-12-21: Done. Evidence: a fresh agent given only the two changed skills and a backlog with a release outcome, two done-when conditions and three items briefed each item with the condition it moves, ran the between-item check after W-0001 and W-0002, stopped once both conditions were met, and left W-0003 undispatched. Its ten ambiguity findings were fixed where they bear on this item: start is set once by Dispatch, the check no longer selects before it tests, the manager completes an item only after checking the worker's evidence against its Outcome, the stop lists the open items left, and the brief names the done-when conditions it moves.
 
 ---
 

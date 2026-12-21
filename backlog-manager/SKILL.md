@@ -1,18 +1,19 @@
 ---
 name: backlog-manager
-version: "1.3"
-description: Manages an outcome-focused backlog stored in a single markdown backlog file. Handles
-  command-driven operations to add, refine, list, start, complete, and archive work
-  items. Each item is tracked with a status, creation date, and a clear observable
-  outcome statement. Use when asked to manage a backlog, add work items, or check
-  what to work on next.
+version: "2.0"
+description: Manages an outcome-focused backlog stored in a single markdown backlog file and
+  dispatches its items. Handles command-driven operations to add, refine, list,
+  start, complete, and archive work items, and runs the dispatch loop that hands one
+  item at a time to `backlog-worker` and checks each result against the outcome the
+  items serve. Use when asked to manage a backlog, add work items, check what to work
+  on next, or work the backlog.
 ---
 
 # Backlog Manager
 
 ## When Not to Use
 
-- When the task is to execute ready items and perform the actual work they describe — use `backlog-worker` instead
+- When the task is to perform the work one dispatched item describes: use `backlog-worker`, which this skill's Dispatch hands the item to
 - When the project requires complex dependency tracking between items
 - When multiple people need concurrent write access (this is a single-file, single-user system)
 - When risk tracking, resource allocation, or sprint planning are required
@@ -37,9 +38,9 @@ description: Manages an outcome-focused backlog stored in a single markdown back
 
 ## Inputs and Outputs
 
-**Input**: A command string (`Add`, `Refine`, `Return`, `Note`, `List`, `Next`, `Start`, `Complete`, `Archive`) with an optional item ID and description  
-**Output**: Confirmation of action and/or formatted item(s) from the backlog file  
-**Composability**: Receive items from `strategy-author`, `system-design`, `system-model` and `assumption-mapping`, each supplying one Outcome and Context per item; use `research` to inform item context; use `backlog-worker` to execute ready items and advance them to done
+**Input**: A command string (`Add`, `Refine`, `Return`, `Note`, `List`, `Next`, `Start`, `Complete`, `Archive`) with an optional item ID and description, or a request to work the backlog (Dispatch)  
+**Output**: Confirmation of action and/or formatted item(s) from the backlog file; for Dispatch, one brief per item and a between-item check after each  
+**Composability**: Receive items from `strategy-author`, `system-design`, `system-model` and `assumption-mapping`, each supplying one Outcome and Context per item; use `research` to inform item context; hand each dispatched item to `backlog-worker`, which works it and returns it
 
 ---
 
@@ -104,7 +105,13 @@ Current limiter is instance-local.
 ### Notes
 ```
 
-Allow one section above the first item, under any heading, that states the current phase outcome: what is true when this phase of work ends. Items serve it. Never edit it from a command; change it only when the user asks.
+Allow one section above the first item, under any heading, that states the containing outcome: the larger result the items serve (a phase, a release, a goal, or anything else the user names). The section holds:
+
+- **Outcome**: what is true when this body of work ends
+- **Done when**: numbered conditions, each observable, that together say the Outcome is met
+- **Objective** (optional): the wider goal the Outcome serves
+
+Items serve the containing outcome. Never edit the Outcome, Done when or Objective from a command; change them only when the user asks.
 
 Rules:
 
@@ -248,18 +255,36 @@ Do not change status, Outcome or Context.
 
 ---
 
-## 6. Constraints
+## 6. Dispatch
+
+Dispatch works the backlog one item at a time. This skill owns the loop; `backlog-worker` owns only the item it is given.
+
+1. **Read the containing outcome.** Read its Outcome, Done when conditions and Objective. When the backlog states none, ask the user for one before dispatching. When the user declines, dispatch against each item's own Outcome and say so in every brief.
+2. **Select.** Take the item the user named, otherwise the result of `Next`.
+3. **Brief.** Write one line: the item, its Outcome, the containing outcome, and the Done when conditions this item moves. When you cannot name one it moves, do not dispatch it: `Note` the reason on it and select again.
+4. **Start and hand over.** `Start` the item and give `backlog-worker` the item and the brief.
+5. **Check between items.** When the worker returns the item:
+   - Confirm the worker's evidence covers every part of the item's Outcome. When it does, `Complete` the item; when it does not, `Return` it with what is missing.
+   - State what the item changed against each Done when condition, by number.
+   - When every condition is met, stop and report the containing outcome as met, listing the open items that remain.
+   - Otherwise go back to step 2 without asking, unless the user said to stop after one. Step 3 holds back any item that no longer moves the containing outcome.
+
+During Dispatch, report only the briefs, the between-item checks and the final report; status changes from Start, Complete and Return are part of them, not separate confirmations.
+
+---
+
+## 7. Constraints
 
 - No deletion
 - No reordering
-- No status changes without an explicit command
+- No status changes without an explicit command; the steps of Dispatch are explicit commands
 - No rewriting Outcome unless explicitly refining
-- No autonomous prioritization
+- No prioritization without a stated reason against the containing outcome
 - No hidden scoring
 
 ---
 
-## 7. Session Initialization
+## 8. Session Initialization
 
 On session start:
 
@@ -284,4 +309,6 @@ On session start:
 - Adding commentary to `List` or `Next` output, or volunteering a prioritisation opinion
 - Rewriting an Outcome during a command other than `Refine`
 - Marking `ready` an item whose Outcome bundles several results that could each be delivered and observed alone
-- Editing the phase outcome without the user asking
+- Editing the containing outcome without the user asking
+- Dispatching the next item without first checking the last result against the containing outcome's Done when conditions
+- Dispatching an item without stating why it moves the containing outcome

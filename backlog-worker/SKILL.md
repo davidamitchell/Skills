@@ -1,7 +1,7 @@
 ---
 name: backlog-worker
-version: "2.2"
-description: Executes one backlog item at a time by predicting before each step, checking the result against the prediction, using independent reviewers, and recording only the prediction gaps it learns from. Use when asked to work the backlog, execute the next item, or make autonomous progress on defined work.
+version: "3.0"
+description: Executes one backlog item dispatched by backlog-manager, by predicting before each step, checking the result against the prediction, using independent reviewers, and recording only the prediction gaps it learns from. Use when backlog-manager hands over an item, or when asked to work one named item.
 ---
 
 # Skill: Backlog Worker
@@ -18,16 +18,16 @@ description: Executes one backlog item at a time by predicting before each step,
 
 **Before starting**, answer these from the backlog, the item, the learnings record, and the repository. Ask the user only what remains unanswered after that lookup, in one batched message:
 
-1. Which item to work: the one the user named, otherwise the first ready item in backlog order
+1. Which item to work: the one `backlog-manager` dispatched with its brief; when the user names an item directly, ask `backlog-manager` to dispatch it so the brief exists
 2. What counts as done: the item's Outcome statement
-3. Whether to continue past one item: no, unless the user said to continue
+3. Why the item exists: the containing outcome in the brief and how this item moves it
 4. Whether to commit: only if the user has asked for commits in this session or the consuming project's instructions say so
 
 Ask the user directly, without lookup, only about preferences, priorities, irreversible or externally visible actions, and approvals.
 
 **Output style**:
 
-- One line at start: the item, its Outcome, and the phase outcome it serves, if the backlog states one
+- One line at start: the item, its Outcome, the containing outcome it serves, and how the item moves it
 - One short report at end: done or blocked, what changed, what was learned
 - Report a blocker in one sentence and stop; do not invent forward progress
 
@@ -35,9 +35,9 @@ Ask the user directly, without lookup, only about preferences, priorities, irrev
 
 ## Inputs and Outputs
 
-**Input**: A backlog managed by `backlog-manager`; the consuming project's learnings record, if it designates one  
+**Input**: One item and its brief from `backlog-manager` Dispatch; the consuming project's learnings record, if it designates one  
 **Output**: The item advanced to done, or left active with its blocker recorded; prediction gaps appended to the learnings record; discovered work added to the backlog  
-**Composability**: Use `backlog-manager` to read and change item state; use `research` for unknowns; use `tdd` and `swe` for code; use `technical-writer` for documentation; use `code-review` or `feedback` through an independent reviewer; use `adversarial-review` when the item triggers irreversible or outward-facing actions
+**Composability**: Receive items from `backlog-manager` Dispatch and return each to it; use `backlog-manager` to read and change item state; use `research` for unknowns; use `tdd` and `swe` for code; use `technical-writer` for documentation; use `code-review` or `feedback` through an independent reviewer; use `adversarial-review` when the item triggers irreversible or outward-facing actions
 
 ---
 
@@ -59,7 +59,7 @@ On any mismatch, name the missing skill or location and stop. Never use a substi
 
 ## 3. Select
 
-Take the item named by the user, otherwise the first ready item. Read that item, the learnings entries relevant to it, and the backlog's phase outcome if it states one; do not read the whole backlog or the whole learnings record.
+Take the item in the brief. Read that item, the learnings entries relevant to it, and the backlog's containing outcome; do not read the whole backlog or the whole learnings record.
 
 **No ready item**: give a fresh agent the first item that needs refinement and the context the user supplied. It proposes a sharpened Outcome and a ready or not-ready verdict. Spawn a second fresh agent to check that Outcome is observable and testable only when you are unsure of the answer (Step 1).
 
@@ -81,7 +81,7 @@ Write a checklist. Each step states:
 
 If you cannot write a checklist whose predictions are observable, give the item to a fresh agent as in Step 3. If that agent cannot either, return it with `backlog-manager Return`, giving why as the reason, and stop.
 
-Once the checklist exists, ask `backlog-manager` to set the item active. Write the start line.
+Once the checklist exists, write the start line. Dispatch has already set the item active.
 
 ---
 
@@ -93,7 +93,7 @@ For each step:
 2. Compare the result with the prediction.
 3. On a match, continue. On a gap, stop the step, state the gap in one sentence, and name which model was wrong: the user's intent, a skill or tool, a file, or the environment. Correct that understanding before retrying. Never adapt silently.
 
-Before any step not on the checklist (a fix for something found on the way, a new idea), and after two failed attempts at one step, restate the item's Outcome and the phase outcome and check whether the next step moves them. When it does not, add it to the backlog through `backlog-manager` and return to the checklist. When the checklist itself no longer leads to the Outcome, return the item with `backlog-manager Return`.
+Before any step not on the checklist (a fix for something found on the way, a new idea), and after two failed attempts at one step, restate the item's Outcome and the containing outcome and check whether the next step moves them. When it does not, add it to the backlog through `backlog-manager` and return to the checklist. When the checklist itself no longer leads to the Outcome, return the item with `backlog-manager Return`.
 
 Resolve unknowns from the repository, existing research, or a `research` sub-agent before asking the user. Stop at the first blocker that none of those can resolve; record it with `backlog-manager Note`.
 
@@ -119,9 +119,9 @@ When no fresh reviewer runs, label the result "self-reviewed" in the end report 
 
    Record nothing when every prediction held.
 2. Add discovered work to the backlog through `backlog-manager`. Do not rewrite other items.
-3. When the review passes and the Outcome is met, ask `backlog-manager` to mark the item done.
+3. When the review passes and the Outcome is met, report the item ready to complete with the evidence for each part of its Outcome; `backlog-manager` completes it after its between-item check.
 4. Commit only under the conditions in the Interaction Protocol. Otherwise list what is ready to commit in the end report.
-5. Write the end report. Work the next item only if the user said to continue.
+5. Write the end report and return the item to `backlog-manager`. Do not select the next item: the between-item check and the next dispatch belong to `backlog-manager`.
 
 ---
 
@@ -133,10 +133,11 @@ When no fresh reviewer runs, label the result "self-reviewed" in the end report 
 - Stopping on a user decision that could have been split into its own item while the rest proceeds
 - Spawning a fresh agent whose answer was predictable and whose error would have been cheap, or skipping one when being wrong was costly
 - Planning a step whose removal leaves the Outcome true
-- Taking an unplanned step, or retrying after two failed attempts at one step, without first checking it against the item's Outcome and the phase outcome
+- Taking an unplanned step, or retrying after two failed attempts at one step, without first checking it against the item's Outcome and the containing outcome
+- Selecting and starting the next item yourself instead of returning the item to `backlog-manager`
 - Writing predictions so vague that no result could contradict them
 - Continuing after a result differs from its prediction without naming which model was wrong
 - Presenting self-review as independent review
 - Committing or taking another outward-facing action the user did not ask for
 - Recording learnings that restate the work instead of prediction gaps and the system change each implies
-- Marking an item done before every Outcome criterion is verified
+- Reporting an item ready to complete before every Outcome criterion is verified
