@@ -37,7 +37,7 @@ Do not ask the user yourself: preferences, priorities, irreversible or externall
 
 **Input**: One item and its brief from `backlog-manager` Dispatch; the consuming project's learnings record, if it designates one  
 **Output**: The item returned to `backlog-manager`, either ready to complete with evidence for each part of its Outcome or stuck with its question; prediction gaps appended to the learnings record; discovered work added to the backlog  
-**Composability**: Receive items from `backlog-manager` Dispatch and return each to it, done or stuck; use `backlog-manager` to read and change item state; return unknowns that need new research to `backlog-manager`; use `tdd` and `swe` for code; use `technical-writer` for documentation; use `code-review` or `feedback` through an independent reviewer; use `adversarial-review` when the item triggers irreversible or outward-facing actions
+**Composability**: Receive items from `backlog-manager` Dispatch and return each to it, done or stuck; use `backlog-manager` to read the backlog and add discovered work; return unknowns that need new research to `backlog-manager`; use `tdd` and `swe` for code; use `technical-writer` for documentation; use `code-review` or `feedback` through an independent reviewer; use `adversarial-review` when the item triggers irreversible or outward-facing actions
 
 ---
 
@@ -101,7 +101,7 @@ Answer questions from the repository and existing research. When a question rema
 2. Run the review the brief called for, with the review skill it names. Do not override that call: when the work turns out larger or more outward-facing than the brief assumed, stop before the review and return the item to `backlog-manager` saying so, so it can change the call. For an independent review, give a fresh reviewer only the Outcome and the produced work, not your notes or reasoning.
 3. Fix findings. Have a fix re-checked when it changes more than the finding named. The review passes when the reviewer's verdict under the Verdict Rule in `feedback` is `Pass`. Add any finding you cannot fix in this session to the backlog through `backlog-manager`.
 
-When the brief called for self-review, label the result "self-reviewed" in the end report.
+When the brief called for self-review, label the result "self-reviewed" in the end report. When the brief says a combined review over several items stands for this one, report the item ready to complete with "review pending in the combined review"; `backlog-manager` completes it only after that review passes.
 
 ---
 

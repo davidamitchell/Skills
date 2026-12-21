@@ -289,9 +289,9 @@ Dispatch works the backlog one item at a time. This skill owns the loop; `backlo
 1. **Read the containing outcome.** Read its Outcome, Done when conditions and Objective. When the backlog states none, ask the user for one before dispatching. When the user declines, dispatch against each item's own Outcome and say so in every brief.
 2. **Select.** Take the first of these that exists:
    - an `active` item whose recorded dependency (a research or spike item, or a question to the user) is now done or answered; brief it with that result
-   - an item a triage (step 7) sends back
+   - an item a triage (step 7) sends back or adds
    - the item the user named
-   - the first `ready` item in priority order (as `Next` gives it) that this run has not already held back, then the first `needing_refinement` item in the same order
+   - the first `ready` item in priority order (as `Next` gives it), then the first `needing_refinement` item in the same order, skipping any item this run has already held back
 
    When nothing is left to select while Done when conditions are unmet, stop: report which conditions are unmet and why no item moves them, ask any open questions to the user, and run `Groom` as a proposal.
    When the selected item is `needing_refinement`, whether named or next, refine it before any work starts: give a fresh agent the item, the containing outcome with its Done when conditions, and the context the user supplied; it proposes a sharpened Outcome and a ready or not-ready verdict.
@@ -308,7 +308,7 @@ Dispatch works the backlog one item at a time. This skill owns the loop; `backlo
 5. **Start and hand over.** `Start` the item unless it is already active, and give `backlog-worker` the item and the brief.
 6. **Check between items.** When the worker returns the item:
    - When the worker returns the item stuck, triage it (step 7) instead of the checks below.
-   - Confirm the worker's evidence covers every part of the item's Outcome. When it does, `Complete` the item; when it does not, `Return` it with what is missing.
+   - Confirm the worker's evidence covers every part of the item's Outcome. When it does, `Complete` the item; when it does not, `Return` it with what is missing. When the same item is returned a second time in one run, ask the user instead of refining it again.
    - State what the item changed against each Done when condition, by number.
    - When every condition is met, stop and report the containing outcome as met, and run `Groom` over the open items that remain as a proposal.
    - Otherwise go back to step 2 without asking, unless the user said to stop after one. Step 3 holds back any item that no longer moves the containing outcome.
@@ -330,7 +330,7 @@ During Dispatch, report only the briefs, the between-item checks, each triage ro
 - No moving items within the file; priority changes only through `Groom` or `Reorder`
 - No status changes without an explicit command; the steps of Dispatch are explicit commands
 - No rewriting Outcome unless explicitly refining
-- No prioritization without a stated reason against the containing outcome
+- No prioritization without a stated reason against the containing outcome, except `Reorder`, where the user's reason stands
 - No hidden scoring
 
 ---
