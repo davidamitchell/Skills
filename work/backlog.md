@@ -1079,3 +1079,65 @@ Owner, 2026-12-21, voice call, on rule 8 of `work/reviews/w-0050-loop-rules.md`:
 
 2026-12-21: Added and refined to ready from the owner's decision on rule 8. Not started: the owner is still on rule 9.
 
+2026-12-21: Owner said go on the remaining changes from W-0050 (voice call). Added W-0054 (grooming and reordering, rule 9), W-0055 (refine before dispatch, rule 2) and W-0056 (exploratory asks stay on the backlog, change 1c). The done-when format (change 6c) is already part of W-0051. The commit checks (change 1b) are not added: they enforce rule 1, which the owner has held back, and they belong on each repository's own backlog.
+
+---
+
+## W-0054
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+Grooming is `backlog-manager`'s second job, next to dispatch (W-0051). A `Groom` command reviews every open item against the containing outcome. It adds the items that are missing, refines or archives the ones that no longer fit, and sets a new priority order, recording the reason for each change. Priority is an Order list above the items, separate from creation order: items stay in creation order with their IDs, and dispatch takes the first ready item the Order list names, falling back to file order. The skill states whether grooming may reorder without asking the user. A fresh agent given only the changed skill and a sample backlog where the newest item serves the containing outcome best moves that item up the Order list, leaves the IDs and file order unchanged, and gives its reason.
+
+### Context
+
+Owner, 2026-12-21, voice call: grooming, reviewing and reordering are the manager's job as product manager, next to dispatch. Today `backlog-manager` treats creation order as priority and forbids reordering (lines 110 to 115, Constraints lines 254 and 257, Failure Modes lines 282 and 284). It also forbids prioritisation opinions (line 34) and editing the section above the items from a command (line 107). All of these change with this item. Dead-Catalogue already keeps a groomed Order list in its phase 2 section (branch `claude/project-thread-i2uds1`, lines 62 to 72). That list has grouped, waiting and deferred entries, so the format must say how dispatch treats them. Check it, Research's backlog and Personal-Model's backlog before changing names. Rule 9 of `work/reviews/w-0050-loop-rules.md`.
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's go. Not started.
+
+---
+
+## W-0055
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+`backlog-manager` never dispatches an item whose status is `needing_refinement`, whether the user named it or it is next in order. It refines the item first, through a fresh agent, and dispatches it only once it is ready, or records why it is not. A fresh agent given only the changed skills, a sample backlog, and a user request naming an item in `needing_refinement` refines that item before any work on it starts.
+
+### Context
+
+Rule 2 of `work/reviews/w-0050-loop-rules.md`. Today `backlog-worker` Step 3 (line 62) takes a named item without checking its status. The worker refines only when no ready item exists (line 64), and the manager's Start command checks no status (lines 201 to 206). Step 4 (line 82) catches an untestable Outcome only if planning fails. Refining is part of grooming (W-0054), and the check belongs to dispatch (W-0051), so this item depends on W-0051.
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's go. Not started.
+
+---
+
+## W-0056
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+`backlog-manager` no longer sends exploratory work off the backlog. An exploratory ask gets an item whose Outcome is the written finding, and when the repository keeps a separate research backlog, the ask goes there. A fresh agent given only the changed skill adds an exploratory ask as an item in a repository with one backlog, and points it to the research backlog in a repository that keeps one.
+
+### Context
+
+Change 1c of `work/reviews/w-0050-loop-rules.md`. Today When Not to Use (line 19) says: "When the work is exploratory and outcomes cannot yet be stated (use a notes file instead until outcomes can be defined)". W-0050 itself is an exploratory item whose Outcome is a written finding. Research keeps its research items in `Research/backlog/` (its `.github/copilot-instructions.md` lines 39 and 49), separate from `BACKLOG.md`.
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's go. Not started.
+
