@@ -1035,3 +1035,25 @@ Owner, 2026-12-21, voice call, on rule 6 of `work/reviews/w-0050-loop-rules.md`:
 
 2026-12-21: Added and refined to ready from the owner's go on rule 6. Not started: the owner is still picking from rules 7 to 9.
 
+2026-12-21: Owner decided rule 7 (W-0050) on the same call: the dispatcher decides whether an item needs independent review. Added as W-0052, a sibling of this item, because it is a separate result.
+
+---
+
+## W-0052
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+When `backlog-manager` dispatches an item (W-0051), it records whether that item needs an independent review and why. The decision rests on the item's materiality and impact: how much it changes, how far the change reaches, whether it is outward-facing or hard to undo, and what a missed defect would cost. `backlog-worker` runs the review the dispatch called for and does not override that decision. A fresh agent given only the two changed skills and a sample backlog with one trivial item and one high-impact item calls for review on the high-impact item and not on the trivial one, and it names the reason for each.
+
+### Context
+
+Owner, 2026-12-21, voice call, on rule 7 of `work/reviews/w-0050-loop-rules.md`: "So let's leave that up to the dispatcher or the backlog manager. To to ascertain whether or not an independent review is needed based on materiality. Impact, etc." This replaces W-0050's change for rule 7, which was an overlay line to review every self-reviewed item. Today `backlog-worker` Step 6 makes the decision itself by expected value (lines 48 and 105). The personal overlay's batch-review line (line 11) also decides review inside the worker, so check it against this item when this item is worked. Depends on W-0051 (the manager dispatches).
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's decision on rule 7. Not started: the owner is still on rules 8 and 9.
+
