@@ -1013,3 +1013,25 @@ Owner request, 2026-12-21: "make sure that those skills are uh, doing what we wa
 
 2026-12-21: Added, refined to ready and started in one pass; the Outcome is a report against a fixed rule list, observable by reading it.
 2026-12-21: Done. Evidence: `work/reviews/w-0050-loop-rules.md` covers all nine rules with quoted lines, a change and a layer per gap; an independent reviewer checked it against the sources (Pass with changes, nine findings, all applied). Gaps found: no between-item refocus, no overall objective or phase done-when, no reorder or groom command, no vote when stuck, a named unrefined item can be worked, single self-reviewed items skip review, and the backlog-first overlay line is on Personal-Model main but not in the loaded plugin. No skill text changed; each proposed change becomes an item once the owner picks it.
+2026-12-21: Owner picked rule 6 on a voice call. Changes 6a and 6b are replaced by W-0051, which uses the unit "containing outcome" rather than "phase" and gives the between-item check to `backlog-manager`. W-0051 also takes 6c's done-when conditions. Rules 7 to 9 are still with the owner.
+
+---
+
+## W-0051
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+`backlog-manager` lets a backlog state the containing outcome its items serve, and the conditions that say when that outcome is met. The containing outcome may be a phase, but it does not have to be. The manager dispatches each item. Between items, before it dispatches the next one, it checks the last item's result against the containing outcome and its conditions. It stops and reports when the outcome is met, and it holds back the next item when that item no longer moves the outcome. `backlog-worker` owns only its item, and its start line states why the item exists: the containing outcome and how the item moves it. A fresh agent given only the two changed skills and a sample backlog with a containing outcome and three items runs the between-item check after each item, stops once the conditions are met, and states each item's reason at pickup.
+
+### Context
+
+Owner, 2026-12-21, voice call, on rule 6 of `work/reviews/w-0050-loop-rules.md`: "for any piece of work that we do, it's sitting inside of a larger desired outcome... that whole must be understood by whoever's doing the work". The owner said it is not always a phase, and agreed the check is the manager's accountability. Today the manager only edits the file, and no skill dispatches items or checks between them (`backlog-worker` Step 7 continues to the next item with no check). This item replaces W-0050's changes 6a and 6b, and takes in 6c (done-when conditions). Consumers to check before changing names: Dead-Catalogue's Guiding Policy and phase sections, and Research's and Personal-Model's backlog headers.
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's go on rule 6. Not started: the owner is still picking from rules 7 to 9.
+
