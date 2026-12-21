@@ -1,4 +1,4 @@
-# W-0050: backlog skills against the owner's loop rules
+# W-0051: backlog skills against the owner's loop rules
 
 Read on 2026-12-21. Line numbers are at Skills `f1c8c45` (`backlog-worker` 2.2, `backlog-manager` 1.3). The overlay is the owner's personal `backlog-worker` layer: Personal-Model main (plugin 0.1.25) and the copy sessions actually load (0.1.24).
 
@@ -26,7 +26,7 @@ Gaps:
 
 - **1a. The overlay line is not live.** The overlay loaded in this session is 0.1.24 and has no backlog-first line; main is 0.1.25. Change: no text change; the owner runs "Check for updates" on the personal plugin so the 0.1.25 overlay loads. Layer: personal overlay (shipping it).
 - **1b. Nothing enforces it** in Skills or Personal-Model. Only Dead-Catalogue has one: W-0096 is done on its PR 11 (`.github/workflows/backlog-check.yml`, every commit names an item), not yet on its main. Change: the same commit check in each repository. Layer: consuming repository. Conflict: Skills `AGENTS.md` says "Do not add dependencies, build tools, linters"; a workflow file needs the owner's exception.
-- **1c. `backlog-manager` excludes exploratory work.** When Not to Use, line 19: "When the work is exploratory and outcomes cannot yet be stated (use a notes file instead...)". That sends discovery off the backlog. Change: replace the exclusion: an exploratory ask gets an item whose Outcome is the written finding (as W-0050 does), and where the repository keeps a separate research backlog (Research's `Research/backlog/`, its `.github/copilot-instructions.md` lines 39 and 49), the ask goes there. Layer: public.
+- **1c. `backlog-manager` excludes exploratory work.** When Not to Use, line 19: "When the work is exploratory and outcomes cannot yet be stated (use a notes file instead...)". That sends discovery off the backlog. Change: replace the exclusion: an exploratory ask gets an item whose Outcome is the written finding (as W-0051 does), and where the repository keeps a separate research backlog (Research's `Research/backlog/`, its `.github/copilot-instructions.md` lines 39 and 49), the ask goes there. Layer: public.
 
 ## 2. Refined where needed
 
