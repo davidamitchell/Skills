@@ -1014,3 +1014,152 @@ The skill admits a rule only on measured evidence or a published standard (Secti
 ### Notes
 
 - 2026-12-20: Refinement findings (fresh refiner plus a source check). (1) Rule 3 conflicts with WCAG 2.2 2.5.7 Dragging Movements (AA): any drag-operated function needs a single-pointer path without dragging, and Rule 3's check never asks for one; it also never says the drag must leave vertical page scroll alone, which is how the calendar broke scroll. That is a defect in a current rule, fixable under the existing evidence test. (2) Don't let the user lose their place: the selected-show case has standards behind it (1.4.1 Use of Color, 1.4.11 Non-text Contrast, 4.1.2 Name, Role, Value, 2.4.7 Focus Visible, 2.4.11 Focus Not Obscured); keeping scroll position across select and back has a pass or fail check but no measured study. (3) Don't break the native experience: 2.5.1 and 2.5.7 cover gestures; no WCAG criterion covers scroll capture or the back button; studies measure how often back is used (Catledge and Pitkow 1995; Tauscher and Greenberg 1997) but not the harm of breaking it. (4) Don't bury the lead: needs each page's purpose stated first, as the owner said; eye-tracking on desktop web reading (Nielsen Norman Group, scrolling and attention) is the nearest evidence, untested on phones; under the current test it is a reader test, not a rule. Open question for the owner: whether principles that rest on design canon, each with a pass or fail check and labelled by basis, may sit in the skill beside the evidence rules. The Refine (and any split into items) waits on that answer.
+
+---
+
+## W-0051
+
+status: done
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+A written comparison, in `work/reviews/w-0051-loop-rules.md`, sets each of the owner's backlog-loop rules against the text of `backlog-manager`, `backlog-worker` and the owner's personal `backlog-worker` overlay, quoting the line that covers it or stating that none does, and for each gap proposes one change and names the layer it belongs in (public skill, personal overlay, or consuming repository). No skill text changes under this item.
+
+### Context
+
+Owner request, 2026-12-21: "make sure that those skills are uh, doing what we want them to. In respect to um, the backlog loops." The rules, as relayed in the same conversation: every ask goes on the backlog first, is refined where needed, then worked with the relevant skills; thin slices; no over-testing; refocus on the phase outcome and the overall objective between every item, not only at pickup; independent review of the work; when stuck, ask the owner or run a persona vote of subagents; groom, review and reorder the backlog as needed. Discovery only: changes come as later items once the owner picks them.
+
+### Notes
+
+2026-12-21: Added, refined to ready and started in one pass; the Outcome is a report against a fixed rule list, observable by reading it.
+2026-12-21: Done. Evidence: `work/reviews/w-0051-loop-rules.md` covers all nine rules with quoted lines, a change and a layer per gap; an independent reviewer checked it against the sources (Pass with changes, nine findings, all applied). Gaps found: no between-item refocus, no overall objective or phase done-when, no reorder or groom command, no vote when stuck, a named unrefined item can be worked, single self-reviewed items skip review, and the backlog-first overlay line is on Personal-Model main but not in the loaded plugin. No skill text changed; each proposed change becomes an item once the owner picks it.
+2026-12-21: Owner picked rule 6 on a voice call. Changes 6a and 6b are replaced by W-0052, which uses the unit "containing outcome" rather than "phase" and gives the between-item check to `backlog-manager`. W-0052 also takes 6c's done-when conditions. Rules 7 to 9 are still with the owner.
+
+---
+
+## W-0052
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+`backlog-manager` lets a backlog state the containing outcome its items serve, and the conditions that say when that outcome is met. The containing outcome may be a phase, but it does not have to be. The manager dispatches each item. Between items, before it dispatches the next one, it checks the last item's result against the containing outcome and its conditions. It stops and reports when the outcome is met, and it holds back the next item when that item no longer moves the outcome. `backlog-worker` owns only its item, and its start line states why the item exists: the containing outcome and how the item moves it. A fresh agent given only the two changed skills and a sample backlog with a containing outcome and three items runs the between-item check after each item, stops once the conditions are met, and states each item's reason at pickup.
+
+### Context
+
+Owner, 2026-12-21, voice call, on rule 6 of `work/reviews/w-0051-loop-rules.md`: "for any piece of work that we do, it's sitting inside of a larger desired outcome... that whole must be understood by whoever's doing the work". The owner said it is not always a phase, and agreed the check is the manager's accountability. Today the manager only edits the file, and no skill dispatches items or checks between them (`backlog-worker` Step 7 continues to the next item with no check). This item replaces W-0051's changes 6a and 6b, and takes in 6c (done-when conditions). Consumers to check before changing names: Dead-Catalogue's Guiding Policy and phase sections, and Research's and Personal-Model's backlog headers.
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's go on rule 6. Not started: the owner is still picking from rules 7 to 9.
+
+2026-12-21: Owner decided rule 7 (W-0051) on the same call: the dispatcher decides whether an item needs independent review. Added as W-0053, a sibling of this item, because it is a separate result.
+
+---
+
+## W-0053
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+When `backlog-manager` dispatches an item (W-0052), it records whether that item needs an independent review and why. The decision rests on the item's materiality and impact: how much it changes, how far the change reaches, whether it is outward-facing or hard to undo, and what a missed defect would cost. `backlog-worker` runs the review the dispatch called for and does not override that decision. A fresh agent given only the two changed skills and a sample backlog with one trivial item and one high-impact item calls for review on the high-impact item and not on the trivial one, and it names the reason for each.
+
+### Context
+
+Owner, 2026-12-21, voice call, on rule 7 of `work/reviews/w-0051-loop-rules.md`: "So let's leave that up to the dispatcher or the backlog manager. To to ascertain whether or not an independent review is needed based on materiality. Impact, etc." This replaces W-0051's change for rule 7, which was an overlay line to review every self-reviewed item. Today `backlog-worker` Step 6 makes the decision itself by expected value (lines 48 and 105). The personal overlay's batch-review line (line 11) also decides review inside the worker, so check it against this item when this item is worked. Depends on W-0052 (the manager dispatches).
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's decision on rule 7. Not started: the owner is still on rules 8 and 9.
+
+2026-12-21: Owner decided rule 8 (W-0051) on the same call: a stuck worker hands back, and the manager decides what comes next. Added as W-0054.
+
+---
+
+## W-0054
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+When `backlog-worker` is stuck on an item, it stops and hands the item back to `backlog-manager` with the question it could not answer. It does not resolve the question itself. The manager, acting as the product manager for the backlog, decides what comes next and records its choice and reason in the item's Notes. Its options are a persona vote among varied subagents for a judgement call, research or a spike for an unknown, or a question to the user for a preference, approval or irreversible step. A fresh agent given only the two changed skills and a sample backlog with three stuck items (one judgement call, one factual unknown, one preference) routes each one to a different option and gives the reason for each.
+
+### Context
+
+Owner, 2026-12-21, voice call, on rule 8 of `work/reviews/w-0051-loop-rules.md`: "So the workers can be done. We can get the backlog manager to deal with whether or not we should do a persona voting or we need some research or a spike is needed. And if that's the case, think of this like a product manager. Right? The backlog manager is kind of like a product manager." This replaces W-0051's rule 8 changes, which ran the vote inside the worker publicly and let the overlay act on it. Today the worker resolves unknowns itself through a `research` sub-agent and then stops (Step 5, line 98), and the overlay's line 17 sends a second agent when a refiner says not ready. Check both when this item is worked. The persona vote can use `adversarial-review`. Depends on W-0052 (the manager dispatches). The manager's Interaction Protocol forbids prioritisation opinions (line 34), so this item changes its role.
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's decision on rule 8. Not started: the owner is still on rule 9.
+
+2026-12-21: Owner said go on the remaining changes from W-0051 (voice call). Added W-0055 (grooming and reordering, rule 9), W-0056 (refine before dispatch, rule 2) and W-0057 (exploratory asks stay on the backlog, change 1c). The done-when format (change 6c) is already part of W-0052. The commit checks (change 1b) are not added: they enforce rule 1, which the owner has held back, and they belong on each repository's own backlog.
+
+---
+
+## W-0055
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+Grooming is `backlog-manager`'s second job, next to dispatch (W-0052). A `Groom` command reviews every open item against the containing outcome. It adds the items that are missing, refines or archives the ones that no longer fit, and sets a new priority order, recording the reason for each change. Priority is an Order list above the items, separate from creation order: items stay in creation order with their IDs, and dispatch takes the first ready item the Order list names, falling back to file order. The skill states whether grooming may reorder without asking the user. A fresh agent given only the changed skill and a sample backlog where the newest item serves the containing outcome best moves that item up the Order list, leaves the IDs and file order unchanged, and gives its reason.
+
+### Context
+
+Owner, 2026-12-21, voice call: grooming, reviewing and reordering are the manager's job as product manager, next to dispatch. Today `backlog-manager` treats creation order as priority and forbids reordering (lines 110 to 115, Constraints lines 254 and 257, Failure Modes lines 282 and 284). It also forbids prioritisation opinions (line 34) and editing the section above the items from a command (line 107). All of these change with this item. Dead-Catalogue already keeps a groomed Order list in its phase 2 section (branch `claude/project-thread-i2uds1`, lines 62 to 72). That list has grouped, waiting and deferred entries, so the format must say how dispatch treats them. Check it, Research's backlog and Personal-Model's backlog before changing names. Rule 9 of `work/reviews/w-0051-loop-rules.md`.
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's go. Not started.
+
+---
+
+## W-0056
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+`backlog-manager` never dispatches an item whose status is `needing_refinement`, whether the user named it or it is next in order. It refines the item first, through a fresh agent, and dispatches it only once it is ready, or records why it is not. A fresh agent given only the changed skills, a sample backlog, and a user request naming an item in `needing_refinement` refines that item before any work on it starts.
+
+### Context
+
+Rule 2 of `work/reviews/w-0051-loop-rules.md`. Today `backlog-worker` Step 3 (line 62) takes a named item without checking its status. The worker refines only when no ready item exists (line 64), and the manager's Start command checks no status (lines 201 to 206). Step 4 (line 82) catches an untestable Outcome only if planning fails. Refining is part of grooming (W-0055), and the check belongs to dispatch (W-0052), so this item depends on W-0052.
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's go. Not started.
+
+---
+
+## W-0057
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+`backlog-manager` no longer sends exploratory work off the backlog. An exploratory ask gets an item whose Outcome is the written finding, and when the repository keeps a separate research backlog, the ask goes there. A fresh agent given only the changed skill adds an exploratory ask as an item in a repository with one backlog, and points it to the research backlog in a repository that keeps one.
+
+### Context
+
+Change 1c of `work/reviews/w-0051-loop-rules.md`. Today When Not to Use (line 19) says: "When the work is exploratory and outcomes cannot yet be stated (use a notes file instead until outcomes can be defined)". W-0051 itself is an exploratory item whose Outcome is a written finding. Research keeps its research items in `Research/backlog/` (its `.github/copilot-instructions.md` lines 39 and 49), separate from `BACKLOG.md`.
+
+### Notes
+
+2026-12-21: Added and refined to ready from the owner's go. Not started.
+
