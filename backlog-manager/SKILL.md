@@ -260,7 +260,7 @@ Do not change status, Outcome or Context.
 Dispatch works the backlog one item at a time. This skill owns the loop; `backlog-worker` owns only the item it is given.
 
 1. **Read the containing outcome.** Read its Outcome, Done when conditions and Objective. When the backlog states none, ask the user for one before dispatching. When the user declines, dispatch against each item's own Outcome and say so in every brief.
-2. **Select.** Take the item the user named, otherwise the result of `Next`.
+2. **Select.** Take the item a triage (step 7) sends back, otherwise the item the user named, otherwise the result of `Next`.
 3. **Brief.** Write the brief: the item, its Outcome, the containing outcome, and the Done when conditions this item moves. When you cannot name one it moves, do not dispatch it: `Note` the reason on it and select again.
 4. **Decide review.** Add to the brief whether the item's work needs an independent review, and why, judged by its materiality and impact:
    - How much it changes, and how far the change reaches (other files, other skills, other repositories that consume it)
@@ -268,14 +268,22 @@ Dispatch works the backlog one item at a time. This skill owns the loop; `backlo
    - What a defect that self-review misses would cost
 
    Call for independent review when any of these is high; call for self-review only when all are low, and say which are low. Name the review skill: `code-review` for code, `feedback` for other work, `adversarial-review` when the work is outward-facing or hard to undo. When several items in a row change the same files, one independent review over them together may stand for each; say so in each brief.
-5. **Start and hand over.** `Start` the item and give `backlog-worker` the item and the brief.
+5. **Start and hand over.** `Start` the item unless it is already active, and give `backlog-worker` the item and the brief.
 6. **Check between items.** When the worker returns the item:
+   - When the worker returns the item stuck, triage it (step 7) instead of the checks below.
    - Confirm the worker's evidence covers every part of the item's Outcome. When it does, `Complete` the item; when it does not, `Return` it with what is missing.
    - State what the item changed against each Done when condition, by number.
    - When every condition is met, stop and report the containing outcome as met, listing the open items that remain.
    - Otherwise go back to step 2 without asking, unless the user said to stop after one. Step 3 holds back any item that no longer moves the containing outcome.
 
-During Dispatch, report only the briefs, the between-item checks and the final report; status changes from Start, Complete and Return are part of them, not separate confirmations.
+7. **Triage a stuck item.** In one `Note` on the item, record the worker's question, the route chosen and why. Check the routes in this order and take the first that fits; when the same item comes back stuck a second time, ask the user:
+   - **A preference, an approval, or an irreversible or outward-facing step**, even when a judgement call is part of it: ask the user in one sentence with the options. Leave the item active, and dispatch the next item that does not depend on the answer.
+   - **An unknown** that evidence can settle: `Add` a research or spike item whose Outcome is the answer, `Refine` it to ready, `Note` the dependency on the stuck item, and send the new item to step 2 next; its brief names the stuck item and the condition it moves through it.
+   - **A judgement call** the facts do not settle: run a persona vote with `adversarial-review`, giving each role a different framing and different information and never your preferred answer. The verdict is clear when the synthesis names one option and no role's objection to it is left unanswered; record it and send the item back to step 2 with the verdict in its brief. Otherwise the verdict is split: ask the user.
+
+   Then go back to step 2.
+
+During Dispatch, report only the briefs, the between-item checks, each triage route with its reason, any question to the user, and the final report; status changes from Start, Complete and Return are part of them, not separate confirmations.
 
 ---
 
@@ -318,4 +326,5 @@ On session start:
 - Editing the containing outcome without the user asking
 - Dispatching the next item without first checking the last result against the containing outcome's Done when conditions
 - Dispatching an item without stating why it moves the containing outcome
+- Asking the user a stuck question that a persona vote or a research or spike item could settle, or settling a preference or approval by vote
 - Dispatching an item without a review call and its reason, or calling for self-review on an item where any materiality factor is high

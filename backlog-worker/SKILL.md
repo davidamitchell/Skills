@@ -9,27 +9,27 @@ description: Executes one backlog item dispatched by backlog-manager, by predict
 ## When Not to Use
 
 - When the task is to add, refine, list, start, complete, or archive backlog items rather than execute the work they describe: use `backlog-manager` instead
-- When the item needs a decision, priority call, or external approval that only the user can give: state the decision in one sentence and stop
+- When the item needs a decision, priority call, or external approval that only the user can give: return the item to `backlog-manager` with the decision stated in one sentence; the manager asks the user
 - When the work cannot be verified within the session: record progress in the item, leave it active, and stop rather than marking it done
 
 ---
 
 ## Interaction Protocol
 
-**Before starting**, answer these from the backlog, the item, the learnings record, and the repository. Ask the user only what remains unanswered after that lookup, in one batched message:
+**Before starting**, answer these from the backlog, the item, the learnings record, and the repository. Return to `backlog-manager` anything that remains unanswered after that lookup, in one batched message:
 
 1. Which item to work: the one `backlog-manager` dispatched with its brief; when the user names an item directly, ask `backlog-manager` to dispatch it so the brief exists
 2. What counts as done: the item's Outcome statement
 3. Why the item exists: the containing outcome in the brief and how this item moves it
 4. Whether to commit: only if the user has asked for commits in this session or the consuming project's instructions say so
 
-Ask the user directly, without lookup, only about preferences, priorities, irreversible or externally visible actions, and approvals.
+Do not ask the user yourself: preferences, priorities, irreversible or externally visible actions and approvals go back to `backlog-manager`, which asks.
 
 **Output style**:
 
 - One line at start: the item, its Outcome, the containing outcome it serves, and how the item moves it
 - One short report at end: done or blocked, what changed, what was learned
-- Report a blocker in one sentence and stop; do not invent forward progress
+- When stuck, state the question in one sentence and return the item to `backlog-manager`; do not invent forward progress
 
 ---
 
@@ -37,7 +37,7 @@ Ask the user directly, without lookup, only about preferences, priorities, irrev
 
 **Input**: One item and its brief from `backlog-manager` Dispatch; the consuming project's learnings record, if it designates one  
 **Output**: The item advanced to done, or left active with its blocker recorded; prediction gaps appended to the learnings record; discovered work added to the backlog  
-**Composability**: Receive items from `backlog-manager` Dispatch and return each to it; use `backlog-manager` to read and change item state; use `research` for unknowns; use `tdd` and `swe` for code; use `technical-writer` for documentation; use `code-review` or `feedback` through an independent reviewer; use `adversarial-review` when the item triggers irreversible or outward-facing actions
+**Composability**: Receive items from `backlog-manager` Dispatch and return each to it, done or stuck; use `backlog-manager` to read and change item state; use `research` for unknowns; use `tdd` and `swe` for code; use `technical-writer` for documentation; use `code-review` or `feedback` through an independent reviewer; use `adversarial-review` when the item triggers irreversible or outward-facing actions
 
 ---
 
@@ -95,7 +95,7 @@ For each step:
 
 Before any step not on the checklist (a fix for something found on the way, a new idea), and after two failed attempts at one step, restate the item's Outcome and the containing outcome and check whether the next step moves them. When it does not, add it to the backlog through `backlog-manager` and return to the checklist. When the checklist itself no longer leads to the Outcome, return the item with `backlog-manager Return`.
 
-Resolve unknowns from the repository, existing research, or a `research` sub-agent before asking the user. Stop at the first blocker that none of those can resolve; record it with `backlog-manager Note`.
+Answer questions from the repository and existing research. When a question remains, you are stuck: a judgement call the facts do not settle, an unknown that needs new research or a spike, or a preference, approval or irreversible step. Stop at the first one and return the item to `backlog-manager` with the question and what you checked. Do not settle it yourself with a `research` sub-agent or a vote; choosing how to settle it is the manager's job.
 
 ---
 
@@ -127,7 +127,8 @@ When the brief called for self-review, label the result "self-reviewed" in the e
 
 ## Failure Modes
 
-- Asking the user something the backlog, the repository, or a fresh agent could answer
+- Returning a question the backlog, the repository or existing research could answer
+- Settling a stuck question yourself (with a research sub-agent, a vote, or a guess) instead of returning it to `backlog-manager`
 - Calling a sub-skill without confirming it is available, or silently substituting a different skill or location
 - Stopping on an item that needs refinement without first trying an independent refinement
 - Stopping on a user decision that could have been split into its own item while the rest proceeds

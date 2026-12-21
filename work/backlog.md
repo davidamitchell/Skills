@@ -1107,7 +1107,7 @@ Owner, 2026-12-21, voice call, on rule 7 of `work/reviews/w-0051-loop-rules.md`:
 
 ## W-0054
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1124,6 +1124,8 @@ Owner, 2026-12-21, voice call, on rule 8 of `work/reviews/w-0051-loop-rules.md`:
 2026-12-21: Added and refined to ready from the owner's decision on rule 8. Not started: the owner is still on rule 9.
 
 2026-12-21: Owner said go on the remaining changes from W-0051 (voice call). Added W-0055 (grooming and reordering, rule 9), W-0056 (refine before dispatch, rule 2) and W-0057 (exploratory asks stay on the backlog, change 1c). The done-when format (change 6c) is already part of W-0052. The commit checks (change 1b) are not added: they enforce rule 1, which the owner has held back, and they belong on each repository's own backlog.
+2026-12-21: Between-item check after W-0053: done-when 1 moved (2 of 6). Dispatched next; it moves done-when 1. Review call: independent, in the single review over W-0052 to W-0057.
+2026-12-21: Done. Evidence: a fresh agent given only the changed skills and three items returned stuck (two designs that both meet the Outcome, an unanswered platform fact, and an irreversible email to 200 external testers) routed them to a persona vote, a new research item, and a question to the user, quoting the line for each. Its findings applied: routes are checked in a fixed order with the user first for anything outward-facing, a new research item is refined to ready and dispatched with its link to the stuck item, a triage can send an active item back without restarting it, a clear verdict is defined, triage routes and user questions are reported, and an item stuck twice goes to the user.
 
 ---
 
