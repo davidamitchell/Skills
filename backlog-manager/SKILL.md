@@ -17,7 +17,7 @@ description: Manages an outcome-focused backlog stored in a single markdown back
 - When the project requires complex dependency tracking between items
 - When multiple people need concurrent write access (this is a single-file, single-user system)
 - When risk tracking, resource allocation, or sprint planning are required
-- When the work is exploratory and outcomes cannot yet be stated (use a notes file instead until outcomes can be defined)
+- When the repository keeps a separate backlog for research questions and the ask is exploratory (its result is a finding, not a change): add it there, following that repository's instructions and numbering
 
 ---
 
@@ -169,6 +169,8 @@ Action:
 - When the caller supplies an Outcome and Context, keep both verbatim; otherwise convert the input into a clear outcome statement if possible
 - If clarity is insufficient, preserve the original text under Notes and leave Outcome minimal
 
+An exploratory ask, whose result is a finding rather than a change, is added like any other: its Outcome is the written finding, naming the question it answers, what bounds the answer, and where the finding is recorded (the item's Notes when nothing else is named). Never keep it in a notes file outside the backlog.
+
 One Add creates one item. A skill handing over several items (for example `strategy-author`'s committed actions, or probes from `system-design`) calls Add once per item in the order it supplies. Do not decompose. Do not infer scope beyond the text.
 
 ---
@@ -307,7 +309,7 @@ Dispatch works the backlog one item at a time. This skill owns the loop; `backlo
 
 7. **Triage a stuck item.** In one `Note` on the item, record the worker's question, the route chosen and why. Check the routes in this order and take the first that fits; when the same item comes back stuck a second time, ask the user:
    - **A preference, an approval, or an irreversible or outward-facing step**, even when a judgement call is part of it: ask the user in one sentence with the options. Leave the item active, and dispatch the next item that does not depend on the answer.
-   - **An unknown** that evidence can settle: `Add` a research or spike item whose Outcome is the answer, `Refine` it to ready, `Note` the dependency on the stuck item, and send the new item to step 2 next; its brief names the stuck item and the condition it moves through it.
+   - **An unknown** that evidence can settle: `Add` a research or spike item (in the separate research backlog when the repository keeps one, per When Not to Use) whose Outcome is the answer, `Refine` it to ready, `Note` the dependency on the stuck item, and send the new item to step 2 next; its brief names the stuck item and the condition it moves through it.
    - **A judgement call** the facts do not settle: run a persona vote with `adversarial-review`, giving each role a different framing and different information and never your preferred answer. The verdict is clear when the synthesis names one option and no role's objection to it is left unanswered; record it and send the item back to step 2 with the verdict in its brief. Otherwise the verdict is split: ask the user.
 
    Then go back to step 2.
@@ -344,6 +346,7 @@ On session start:
 ## Failure Modes
 
 - Creating a second backlog beside an existing one, or creating the file before the location is confirmed
+- Keeping an exploratory ask off the backlog, or adding a research question to the main backlog when the repository keeps a separate research backlog
 - Relying on remembered backlog contents instead of reading the file fresh at session start
 - Marking an item `ready` when its Outcome describes tasks or implementation steps rather than an observable result
 - Changing an item's status without an explicit command

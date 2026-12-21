@@ -1176,7 +1176,7 @@ Rule 2 of `work/reviews/w-0051-loop-rules.md`. Today `backlog-worker` Step 3 (li
 
 ## W-0057
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1191,4 +1191,6 @@ Change 1c of `work/reviews/w-0051-loop-rules.md`. Today When Not to Use (line 19
 ### Notes
 
 2026-12-21: Added and refined to ready from the owner's go. Not started.
+2026-12-21: Between-item check after W-0056: done-when 1 moved (5 of 6). Dispatched next; it moves done-when 1. Review call: independent, in the single review over W-0052 to W-0057.
+2026-12-21: Done. Evidence: a fresh agent given only the changed skill added an exploratory "what would Parquet export involve" ask as an item whose Outcome is the written finding in a repository with one backlog, and sent it to the separate research backlog in a repository whose instructions keep one. Its findings applied: "exploratory" is defined as a finding rather than a change, the finding's default record is the item's Notes, the Outcome names what bounds the answer, and a triage research item follows the same routing.
 
