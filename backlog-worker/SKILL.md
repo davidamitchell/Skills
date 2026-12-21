@@ -102,10 +102,10 @@ Resolve unknowns from the repository, existing research, or a `research` sub-age
 ## 6. Review Independently
 
 1. Run any deterministic checks that exist (tests, builds, linters) and treat their results as evidence.
-2. Decide by Step 1 whether a fresh reviewer is worth spawning. It usually is when the change spans several files, alters behaviour no check covers, or is outward-facing. Give it only the Outcome and the produced work, not your notes or reasoning. Apply `code-review` for code and `feedback` for other work through that reviewer, or `adversarial-review` when the item is irreversible or outward-facing.
+2. Run the review the brief called for, with the review skill it names. Do not override that call: when the work turns out larger or more outward-facing than the brief assumed, stop before the review and return the item to `backlog-manager` saying so, so it can change the call. For an independent review, give a fresh reviewer only the Outcome and the produced work, not your notes or reasoning. Apply `code-review` for code and `feedback` for other work through that reviewer, or `adversarial-review` when the item is irreversible or outward-facing.
 3. Fix findings. Have a fix re-checked when it changes more than the finding named. The review passes when the reviewer's verdict under the Verdict Rule in `feedback` is `Pass`. Add any finding you cannot fix in this session to the backlog through `backlog-manager`.
 
-When no fresh reviewer runs, label the result "self-reviewed" in the end report and say why.
+When the brief called for self-review, label the result "self-reviewed" in the end report.
 
 ---
 
@@ -137,7 +137,7 @@ When no fresh reviewer runs, label the result "self-reviewed" in the end report 
 - Selecting and starting the next item yourself instead of returning the item to `backlog-manager`
 - Writing predictions so vague that no result could contradict them
 - Continuing after a result differs from its prediction without naming which model was wrong
-- Presenting self-review as independent review
+- Presenting self-review as independent review, or skipping a review the brief called for
 - Committing or taking another outward-facing action the user did not ask for
 - Recording learnings that restate the work instead of prediction gaps and the system change each implies
 - Reporting an item ready to complete before every Outcome criterion is verified

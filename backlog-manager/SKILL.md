@@ -32,7 +32,7 @@ description: Manages an outcome-focused backlog stored in a single markdown back
 
 - `List` and `Next`: plain text only, no commentary
 - All other commands: confirm the action taken in one sentence, then show the updated item
-- Do not volunteer prioritization opinions or suggest what to work on unless `Next` is called
+- Do not volunteer prioritization opinions or suggest what to work on unless `Next` is called or Dispatch is running; Dispatch reports as its own section says
 
 ---
 
@@ -261,9 +261,15 @@ Dispatch works the backlog one item at a time. This skill owns the loop; `backlo
 
 1. **Read the containing outcome.** Read its Outcome, Done when conditions and Objective. When the backlog states none, ask the user for one before dispatching. When the user declines, dispatch against each item's own Outcome and say so in every brief.
 2. **Select.** Take the item the user named, otherwise the result of `Next`.
-3. **Brief.** Write one line: the item, its Outcome, the containing outcome, and the Done when conditions this item moves. When you cannot name one it moves, do not dispatch it: `Note` the reason on it and select again.
-4. **Start and hand over.** `Start` the item and give `backlog-worker` the item and the brief.
-5. **Check between items.** When the worker returns the item:
+3. **Brief.** Write the brief: the item, its Outcome, the containing outcome, and the Done when conditions this item moves. When you cannot name one it moves, do not dispatch it: `Note` the reason on it and select again.
+4. **Decide review.** Add to the brief whether the item's work needs an independent review, and why, judged by its materiality and impact:
+   - How much it changes, and how far the change reaches (other files, other skills, other repositories that consume it)
+   - Whether it is outward-facing or hard to undo
+   - What a defect that self-review misses would cost
+
+   Call for independent review when any of these is high; call for self-review only when all are low, and say which are low. Name the review skill: `code-review` for code, `feedback` for other work, `adversarial-review` when the work is outward-facing or hard to undo. When several items in a row change the same files, one independent review over them together may stand for each; say so in each brief.
+5. **Start and hand over.** `Start` the item and give `backlog-worker` the item and the brief.
+6. **Check between items.** When the worker returns the item:
    - Confirm the worker's evidence covers every part of the item's Outcome. When it does, `Complete` the item; when it does not, `Return` it with what is missing.
    - State what the item changed against each Done when condition, by number.
    - When every condition is met, stop and report the containing outcome as met, listing the open items that remain.
@@ -312,3 +318,4 @@ On session start:
 - Editing the containing outcome without the user asking
 - Dispatching the next item without first checking the last result against the containing outcome's Done when conditions
 - Dispatching an item without stating why it moves the containing outcome
+- Dispatching an item without a review call and its reason, or calling for self-review on an item where any materiality factor is high

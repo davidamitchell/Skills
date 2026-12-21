@@ -1083,7 +1083,7 @@ Owner, 2026-12-21, voice call, on rule 6 of `work/reviews/w-0051-loop-rules.md`:
 
 ## W-0053
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1100,6 +1100,8 @@ Owner, 2026-12-21, voice call, on rule 7 of `work/reviews/w-0051-loop-rules.md`:
 2026-12-21: Added and refined to ready from the owner's decision on rule 7. Not started: the owner is still on rules 8 and 9.
 
 2026-12-21: Owner decided rule 8 (W-0051) on the same call: a stuck worker hands back, and the manager decides what comes next. Added as W-0054.
+2026-12-21: Between-item check after W-0052: done-when 1 moved (1 of 6 items done); done-when 2 not yet. Dispatched next; it moves done-when 1. Review call: independent, in the single review over W-0052 to W-0057 (same two files).
+2026-12-21: Done. Evidence: a fresh agent given only the changed skills and a backlog with a one-word README fix and a breaking API change with partner migrations called self-review for the first (size, reach and cost all low, each named) and independent, adversarial-level review for the second (all three high), with reasons. Its findings applied: the brief names the review skill, the failure mode matches the "any factor high" rule, batching covers only items that change the same files, the worker hands the item back instead of reviewing when the call no longer fits, and the output-style rule allows Dispatch's briefs. Its readiness and stuck-item findings belong to W-0056 and W-0054.
 
 ---
 
