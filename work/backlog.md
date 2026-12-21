@@ -992,3 +992,24 @@ Owner request, 2026-12-19, as W-0048. Evidence case: Dead-Catalogue's Repertoire
 2026-12-19: Added, refined to ready and started in one pass.
 2026-12-19: Done. Evidence: (1) a fresh agent given only the skill and the first Repertoire view (code plus "436 songs, phone 390 pixels wide") computed rows of 1.47 pixels, failed the resolution check, and named the fix (default to a filtered view with search, or scroll in its own frame at label height with the axis fixed); it also found hover-only cell values, low-end colour contrast under 3:1, and a sort-order artefact read as a finding. Its gaps (CSS versus device pixels, no minimum for colour-encoded rows) were fixed. (2) The independent review found the chart-height rule had carried desktop pixels to phone pixels and several Section 3 rules rested on opinion unlabelled: fixed by converting through millimetres and labelling heuristics or citing evidence (Correll et al. 2020 for zero baselines). (3) Re-review: Pass with changes, applied. Not yet shown: the reworked Repertoire view passing the check.
 2026-12-19: Third review at the owner's request: an evidence auditor read the primary papers (most numbers held; 14 statements went beyond the source, such as reading speed where the study measured fixations, a miscomputed polarity percentage, and a latency rule stated as a total the study never tested), and two reviewers scored every check on the live Repertoire page apart, agreeing on 13 of 14 results. All overstatements were narrowed to what each source measured, and the five wording gaps where the scorers had to choose (what a target is on a canvas, which edges, what counts as the same content as a hover, which graphics need contrast, the slowest device) are now defined. The auditor's claim that the hidden-navigation figures were wrong was checked against the source page and rejected.
+
+---
+
+## W-0050
+
+status: done
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+A written comparison, in `work/reviews/w-0050-loop-rules.md`, sets each of the owner's backlog-loop rules against the text of `backlog-manager`, `backlog-worker` and the owner's personal `backlog-worker` overlay, quoting the line that covers it or stating that none does, and for each gap proposes one change and names the layer it belongs in (public skill, personal overlay, or consuming repository). No skill text changes under this item.
+
+### Context
+
+Owner request, 2026-12-21: "make sure that those skills are uh, doing what we want them to. In respect to um, the backlog loops." The rules, as relayed in the same conversation: every ask goes on the backlog first, is refined where needed, then worked with the relevant skills; thin slices; no over-testing; refocus on the phase outcome and the overall objective between every item, not only at pickup; independent review of the work; when stuck, ask the owner or run a persona vote of subagents; groom, review and reorder the backlog as needed. Discovery only: changes come as later items once the owner picks them.
+
+### Notes
+
+2026-12-21: Added, refined to ready and started in one pass; the Outcome is a report against a fixed rule list, observable by reading it.
+2026-12-21: Done. Evidence: `work/reviews/w-0050-loop-rules.md` covers all nine rules with quoted lines, a change and a layer per gap; an independent reviewer checked it against the sources (Pass with changes, nine findings, all applied). Gaps found: no between-item refocus, no overall objective or phase done-when, no reorder or groom command, no vote when stuck, a named unrefined item can be worked, single self-reviewed items skip review, and the backlog-first overlay line is on Personal-Model main but not in the loaded plugin. No skill text changed; each proposed change becomes an item once the owner picks it.
