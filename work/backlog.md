@@ -2,6 +2,25 @@
 
 ---
 
+## Containing outcome
+
+**Outcome** (owner, 2026-12-21: "make sure that those skills are doing what we want them to. In respect to the backlog loops"): the backlog skills run the loop the owner described. Every item serves a stated outcome, `backlog-manager` dispatches items and checks that outcome between them, decides review and what happens when work is stuck, and grooms the order, while `backlog-worker` works one item at a time.
+
+**Done when**:
+1. W-0052 to W-0057 are done, each shown by its fresh-agent test.
+2. The owner's personal `backlog-worker` overlay no longer contradicts the new roles.
+
+**Order**:
+
+- W-0052
+- W-0053
+- W-0054
+- W-0055
+- W-0056
+- W-0057
+
+---
+
 ## W-0001
 
 status: done
@@ -1041,7 +1060,7 @@ Owner request, 2026-12-21: "make sure that those skills are uh, doing what we wa
 
 ## W-0052
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1058,12 +1077,15 @@ Owner, 2026-12-21, voice call, on rule 6 of `work/reviews/w-0051-loop-rules.md`:
 2026-12-21: Added and refined to ready from the owner's go on rule 6. Not started: the owner is still picking from rules 7 to 9.
 
 2026-12-21: Owner decided rule 7 (W-0051) on the same call: the dispatcher decides whether an item needs independent review. Added as W-0053, a sibling of this item, because it is a separate result.
+2026-12-21: Dispatched as the first item toward the containing outcome above. Review call: independent, run once over W-0052 to W-0057 together, because all six change the same two skills.
+2026-12-21: Done. Evidence: a fresh agent given only the two changed skills and a backlog with a release outcome, two done-when conditions and three items briefed each item with the condition it moves, ran the between-item check after W-0001 and W-0002, stopped once both conditions were met, and left W-0003 undispatched. Its ten ambiguity findings were fixed where they bear on this item: start is set once by Dispatch, the check no longer selects before it tests, the manager completes an item only after checking the worker's evidence against its Outcome, the stop lists the open items left, and the brief names the done-when conditions it moves.
+2026-12-21: Combined independent review over W-0052 to W-0057 (fresh reviewer, the Outcomes, the diff and the Dead-Catalogue, Research and Personal-Model backlogs and instructions): Fail on two blocking findings, both in Dispatch (a held-back item was re-selected forever with no stop at a dead end; a stuck item waiting on research or the user was never picked up again), plus wording left from the old worker and four smaller conflicts. All fixed; a second fresh agent re-checked every finding and traced a full run to its stop with no loop, finding no blocking issue, and its five residual gaps were fixed. The reviewer also found the owner's personal backlog-worker overlay overrides the new roles; that is done-when 2, worked in Personal-Model.
 
 ---
 
 ## W-0053
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1080,12 +1102,14 @@ Owner, 2026-12-21, voice call, on rule 7 of `work/reviews/w-0051-loop-rules.md`:
 2026-12-21: Added and refined to ready from the owner's decision on rule 7. Not started: the owner is still on rules 8 and 9.
 
 2026-12-21: Owner decided rule 8 (W-0051) on the same call: a stuck worker hands back, and the manager decides what comes next. Added as W-0054.
+2026-12-21: Between-item check after W-0052: done-when 1 moved (1 of 6 items done); done-when 2 not yet. Dispatched next; it moves done-when 1. Review call: independent, in the single review over W-0052 to W-0057 (same two files).
+2026-12-21: Done. Evidence: a fresh agent given only the changed skills and a backlog with a one-word README fix and a breaking API change with partner migrations called self-review for the first (size, reach and cost all low, each named) and independent, adversarial-level review for the second (all three high), with reasons. Its findings applied: the brief names the review skill, the failure mode matches the "any factor high" rule, batching covers only items that change the same files, the worker hands the item back instead of reviewing when the call no longer fits, and the output-style rule allows Dispatch's briefs. Its readiness and stuck-item findings belong to W-0056 and W-0054.
 
 ---
 
 ## W-0054
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1102,12 +1126,14 @@ Owner, 2026-12-21, voice call, on rule 8 of `work/reviews/w-0051-loop-rules.md`:
 2026-12-21: Added and refined to ready from the owner's decision on rule 8. Not started: the owner is still on rule 9.
 
 2026-12-21: Owner said go on the remaining changes from W-0051 (voice call). Added W-0055 (grooming and reordering, rule 9), W-0056 (refine before dispatch, rule 2) and W-0057 (exploratory asks stay on the backlog, change 1c). The done-when format (change 6c) is already part of W-0052. The commit checks (change 1b) are not added: they enforce rule 1, which the owner has held back, and they belong on each repository's own backlog.
+2026-12-21: Between-item check after W-0053: done-when 1 moved (2 of 6). Dispatched next; it moves done-when 1. Review call: independent, in the single review over W-0052 to W-0057.
+2026-12-21: Done. Evidence: a fresh agent given only the changed skills and three items returned stuck (two designs that both meet the Outcome, an unanswered platform fact, and an irreversible email to 200 external testers) routed them to a persona vote, a new research item, and a question to the user, quoting the line for each. Its findings applied: routes are checked in a fixed order with the user first for anything outward-facing, a new research item is refined to ready and dispatched with its link to the stuck item, a triage can send an active item back without restarting it, a clear verdict is defined, triage routes and user questions are reported, and an item stuck twice goes to the user.
 
 ---
 
 ## W-0055
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1122,12 +1148,14 @@ Owner, 2026-12-21, voice call: grooming, reviewing and reordering are the manage
 ### Notes
 
 2026-12-21: Added and refined to ready from the owner's go. Not started.
+2026-12-21: Between-item check after W-0054: done-when 1 moved (3 of 6). Dispatched next; it moves done-when 1. Review call: independent, in the single review over W-0052 to W-0057.
+2026-12-21: Done. Evidence: a fresh agent given only the changed skill and a backlog whose newest item (W-0003) was the only one serving the containing outcome, asked to groom and apply, put W-0003 first in a new Order list, added an item for the done-when condition nothing moved, deferred the two off-outcome items instead of archiving them, recorded a reason on each, and left every ID and the file order unchanged. A first run archived the off-outcome items and never reordered, so Groom now defers items that serve another outcome, allows a position and a Refine together, and says where reasons go; the Order list is a markdown list and groomed items get a new updated date. Grooming and reordering without asking stay off unless the user's or repository's instructions grant it.
 
 ---
 
 ## W-0056
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1142,12 +1170,14 @@ Rule 2 of `work/reviews/w-0051-loop-rules.md`. Today `backlog-worker` Step 3 (li
 ### Notes
 
 2026-12-21: Added and refined to ready from the owner's go. Not started.
+2026-12-21: Between-item check after W-0055: done-when 1 moved (4 of 6). Dispatched next; it moves done-when 1. Review call: independent, in the single review over W-0052 to W-0057.
+2026-12-21: Done. Evidence: a fresh agent given only the changed skills, a backlog and "Work W-0002 now" for an item reading "Make search better" (needing_refinement) had the manager refine it through a fresh agent to a testable Outcome before writing the brief, and the worker's Receive step would have returned it unrefined. Its findings applied: the refiner now gets the containing outcome and its done-when conditions (without them it dropped the half-second limit), the worker's description sends named items through the manager, Refine is reported as part of Dispatch, and no designated learnings record is not a mismatch. The worker no longer refines; its refinement path moved to the manager.
 
 ---
 
 ## W-0057
 
-status: ready
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -1162,4 +1192,6 @@ Change 1c of `work/reviews/w-0051-loop-rules.md`. Today When Not to Use (line 19
 ### Notes
 
 2026-12-21: Added and refined to ready from the owner's go. Not started.
+2026-12-21: Between-item check after W-0056: done-when 1 moved (5 of 6). Dispatched next; it moves done-when 1. Review call: independent, in the single review over W-0052 to W-0057.
+2026-12-21: Done. Evidence: a fresh agent given only the changed skill added an exploratory "what would Parquet export involve" ask as an item whose Outcome is the written finding in a repository with one backlog, and sent it to the separate research backlog in a repository whose instructions keep one. Its findings applied: "exploratory" is defined as a finding rather than a change, the finding's default record is the item's Notes, the Outcome names what bounds the answer, and a triage research item follows the same routing.
 
