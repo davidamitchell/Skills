@@ -1,6 +1,6 @@
 ---
 name: tdd
-version: "1.2"
+version: "1.3"
 description: Guides implementation of any feature or fix using test-driven development;
   use when writing new production code, fixing bugs, or changing existing behaviour.
 ---
@@ -10,7 +10,7 @@ description: Guides implementation of any feature or fix using test-driven devel
 ## When Not to Use
 
 - When the work is a throwaway spike or prototype that will be deleted before merging — confirm with the user before treating any code as throwaway
-- When writing configuration, migrations, or generated code that has no testable logic of its own — generated code that contains conditional logic is not exempt
+- When writing configuration, migrations, or generated code that has no testable logic of its own — generated code that contains conditional logic is not exempt, and the Output Rule below still applies to whatever is produced
 - When the existing codebase has no test infrastructure at all and establishing it is out of scope — in that case, stop and flag the gap rather than silently skipping tests
 
 ---
@@ -57,6 +57,27 @@ Write production code before the test? Delete it. Start over.
 
 ---
 
+## The Output Rule
+
+```
+WHATEVER PRODUCES OUTPUT ENSURES THAT OUTPUT IS SYNTACTICALLY VALID
+```
+
+This binds the code that produces the output and whoever writes that code, for any kind of output. Syntactic validity is therefore required behaviour of every unit that produces output in a format, whether or not the request mentions it. `swe` states how to design for it; the tests prove it.
+
+For each such unit:
+
+1. **Write the validity test first**, before the unit produces anything, so it is seen to fail.
+2. **Use the format's own rules as the oracle**: a strict parser or validator that is independent of the producer. Do not use a consumer that silently repairs errors, and do not compare against a saved copy of the producer's own output. Check that the oracle rejects a known invalid sample before trusting it.
+3. **Choose inputs that could break the syntax**: the format's delimiters, quotes and escape characters inside values, empty values, and content that would nest illegally.
+4. **Test the refusal**: when the producer checks its output before releasing it, a test shows that invalid output raises an error and is not released.
+
+When the unit already exists, its validity test may pass at once. Prove the test by breaking the output on purpose and watching it fail, then restore the code. This is the one case where a test that passes immediately is kept.
+
+Test syntax only under this rule. Whether the content is correct or complete needs its own tests. When no validator exists for the format, report validity as unconfirmed.
+
+---
+
 ## Red-Green-Refactor
 
 The cycle has five mandatory steps. Skipping any step invalidates the cycle.
@@ -96,7 +117,7 @@ Confirm all three:
 2. The failure message matches the missing behaviour, not a typo or import error
 3. The test fails because the feature is absent, not because of a defect in the test itself
 
-**Test passes immediately?** You are testing existing behaviour or the test is wrong. Fix or discard the test. Do not proceed.
+**Test passes immediately?** You are testing existing behaviour or the test is wrong. Fix or discard the test. Do not proceed. The one exception is a validity test for an existing producer (see the Output Rule).
 
 **Test errors?** Fix the error until the test reaches a genuine failure. A test that errors is not a failing test.
 
@@ -267,7 +288,7 @@ Test required behaviour through the unit's public interface, never private helpe
 Stop and restart from Step 1 (Red) if any of the following are true:
 
 - Production code was written before the test
-- The test passed immediately without a corresponding code change
+- The test passed immediately without a corresponding code change, unless it is a validity test for an existing producer, proved as the Output Rule says
 - The failing test was never observed before writing code
 - A rationalization from the table above was accepted
 
@@ -278,7 +299,8 @@ Stop and restart from Step 1 (Red) if any of the following are true:
 Before marking work complete:
 
 - Every behaviour a new function or method is specified to have has a test
-- Every test was observed to fail before the corresponding code was written
+- Every test was observed to fail before the corresponding code was written, or, for a validity test on an existing producer, observed to fail on deliberately broken output
+- Every unit that produces output in a format has a test that fails when that output is syntactically invalid
 - Every failure was for the expected reason (missing feature, not a defect in the test)
 - All tests pass
 - The test suite covers every equivalence class, the boundaries of each class, and every error condition the code can raise
@@ -296,6 +318,8 @@ Cannot check all boxes? Return to the first unchecked item and resolve it.
 - Skipping VERIFY RED, so the failure message or cause is never checked
 - Treating a test that errors, skips, or passes immediately as a valid failing test
 - Writing a test with no oracle stated in advance, or one derived from reading the implementation
+- Leaving the syntactic validity of a unit's output untested because the request did not mention it
+- Checking validity with a parser that repairs errors, or against a saved copy of the producer's own output
 - Adding features beyond what the current test requires during GREEN
 - Weakening or modifying a test to make it pass or to hide a design problem
 - Accepting a listed rationalization ("too simple to test", "I'll write tests after") instead of restarting from RED

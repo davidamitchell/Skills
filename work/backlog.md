@@ -1245,13 +1245,13 @@ Split from W-0050 (2026-12-22). Owner: "And yes still need principles of good UI
 
 ## W-0060
 
-status: needing_refinement
+status: active
 created: 2026-12-26
 updated: 2026-12-26
 
 ### Outcome
 
-`swe` and `tdd` each state, as a foundation, that whatever produces output ensures that output is syntactically valid. The duty falls on the producer itself and on whoever writes it, and it covers any kind of output.
+A reader of `swe` alone, or of `tdd` alone, meets this as a foundational rule: whatever produces output, of any kind, ensures that output is syntactically valid for its format, and the duty binds the producer and whoever writes it. Applied to a producer that can emit invalid output, `swe` rejects the design and `tdd` demands a test that fails on that output. Neither skill exempts any producer or output, and neither asks for more than syntax under this rule.
 
 ### Context
 
@@ -1262,3 +1262,5 @@ What the library says today, read in full for `swe`, `tdd` and `code-review` and
 Dispatched against this item's own Outcome: the backlog's containing outcome covers the backlog-loop work (W-0052 to W-0057), not these skills.
 
 ### Notes
+
+2026-12-26: Refined by a fresh refiner: ready, no open question. Its hard cases (repairing parsers, nesting, streams, embedded text, passed-through content, no validator, work `tdd` exempts) go in the brief. Started. Brief: dispatched against its own Outcome. Review call: independent (`feedback`), because both skills are foundations that other skills and two consuming repositories (Research, Dead-Catalogue) load, so a defect reaches far.
