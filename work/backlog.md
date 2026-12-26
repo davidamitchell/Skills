@@ -1016,13 +1016,13 @@ Owner request, 2026-12-19, as W-0048. Evidence case: Dead-Catalogue's Repertoire
 
 ## W-0050
 
-status: needing_refinement
+status: done
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-22
 
 ### Outcome
 
-`interface-design` covers principles of good UI design beyond its measured touch, text and contrast rules, including the owner's three: don't bury the lead, don't let the user lose their place, and don't break the native experience (scroll and the back button). A page built to every rule in the skill no longer breaks any of the three.
+`interface-design` has a section of principles from named design canon, apart from its measured rules and labelled as canon, with its own admission test. It holds the owner's three: don't bury the lead, don't let the user lose their place, and don't break the native experience. Each names its canon source and has a check two reviewers working apart score the same. Scored by those checks, the Year in review version B calendar fails the native-experience check (a vertical swipe that starts on it does not scroll the page), and a page whose chart shows no mark on the selected show fails the lose-your-place check.
 
 ### Context
 
@@ -1033,6 +1033,9 @@ The skill admits a rule only on measured evidence or a published standard (Secti
 ### Notes
 
 - 2026-12-20: Refinement findings (fresh refiner plus a source check). (1) Rule 3 conflicts with WCAG 2.2 2.5.7 Dragging Movements (AA): any drag-operated function needs a single-pointer path without dragging, and Rule 3's check never asks for one; it also never says the drag must leave vertical page scroll alone, which is how the calendar broke scroll. That is a defect in a current rule, fixable under the existing evidence test. (2) Don't let the user lose their place: the selected-show case has standards behind it (1.4.1 Use of Color, 1.4.11 Non-text Contrast, 4.1.2 Name, Role, Value, 2.4.7 Focus Visible, 2.4.11 Focus Not Obscured); keeping scroll position across select and back has a pass or fail check but no measured study. (3) Don't break the native experience: 2.5.1 and 2.5.7 cover gestures; no WCAG criterion covers scroll capture or the back button; studies measure how often back is used (Catledge and Pitkow 1995; Tauscher and Greenberg 1997) but not the harm of breaking it. (4) Don't bury the lead: needs each page's purpose stated first, as the owner said; eye-tracking on desktop web reading (Nielsen Norman Group, scrolling and attention) is the nearest evidence, untested on phones; under the current test it is a reader test, not a rule. Open question for the owner: whether principles that rest on design canon, each with a pass or fail check and labelled by basis, may sit in the skill beside the evidence rules. The Refine (and any split into items) waits on that answer.
+- 2026-12-22: Split out: Rule 3's conflict with WCAG 2.2 2.5.7 needs no change to the evidence test, so it is W-0058, worked now. What stays here waits on the owner's pick of where canon-based principles sit; that includes a drag that takes over page scroll, which no standard or study reviewed covers.
+- 2026-12-22: Owner chose on the card: a principles section labelled canon, with the measured rules kept evidence-only. Refined: Outcome scoped to the section and the owner's three; further canon principles split to W-0059. The 2026-12-20 fresh refiner's analysis stands as the refinement, its one open question now answered. Started. Brief: dispatched against its own Outcome (the containing outcome covers the backlog-loop work). Review call: independent (`feedback`), because it adds a section, changes the skill's description and admission scope, and Dead-Catalogue applies the skill.
+- 2026-12-22: Done. Evidence: Section 3 "Principles from Design Canon" in `interface-design` 1.1, with its admission test and P1 to P3, each with a named source (Australian Government Style Manual 2024 and Schade 2018; Nielsen 1994 heuristics 1 and 4; Nielsen 1999). Two scorers working apart (this run, and the first fresh reviewer, both in a 320-pixel phone browser with touch) scored the live Year in review B page the same: P3(a) fails (a swipe starting on the calendar leaves scroll unchanged; `touch-action: none`), P2 fails (after selecting 1977-02-26 and 1977-05-12 the calendar shows no mark). Reviews: first fresh reviewer Fail (6 Major), all applied; second (different framing, two other page types) Fail (3 Major), all applied; third Fail (2 Major: native two-axis scrollers, fill highlights), both applied as the reviewer wrote them, not re-checked. Narrowed on the way: keeping the reader's scroll place after select, filter or back has no canon source read that states it, so it is listed in Section 4 and goes to W-0059.
 
 ---
 
@@ -1195,3 +1198,45 @@ Change 1c of `work/reviews/w-0051-loop-rules.md`. Today When Not to Use (line 19
 2026-12-21: Between-item check after W-0056: done-when 1 moved (5 of 6). Dispatched next; it moves done-when 1. Review call: independent, in the single review over W-0052 to W-0057.
 2026-12-21: Done. Evidence: a fresh agent given only the changed skill added an exploratory "what would Parquet export involve" ask as an item whose Outcome is the written finding in a repository with one backlog, and sent it to the separate research backlog in a repository whose instructions keep one. Its findings applied: "exploratory" is defined as a finding rather than a change, the finding's default record is the item's Notes, the Outcome names what bounds the answer, and a triage research item follows the same routing.
 
+---
+
+## W-0058
+
+status: done
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+`interface-design` Rule 3 meets WCAG 2.2 success criterion 2.5.7 Dragging Movements: the rule requires every item selectable by drag-and-lift to also be selectable with a single pointer without dragging, and its check fails a dense region that has a drag path but no single-pointer path. Scored against that check, a region selectable only by dragging (such as the Year in review version B calendar) fails Rule 3.
+
+### Context
+
+Split from W-0050 (2026-12-22). Rule 3's check says "a tap alone does not pass" and asks only for a drag path, so a page can pass Rule 3 while failing 2.5.7 (Level AA), which requires any function that uses a dragging movement to be operable by a single pointer without dragging, unless dragging is essential. The skill already applies WCAG 2.2 at Level AA in Rules 4 to 7, so this changes no admission test. Consumers checked: `data-visualization` cites Rules 3 and 4 by number; Dead-Catalogue and Research use the skill through the submodule and quote no Rule 3 wording. Keep the rule number.
+
+Dispatched against this item's own Outcome: the backlog's containing outcome covers the backlog-loop work (W-0052 to W-0057), not this skill.
+
+### Notes
+
+2026-12-22: Started. Brief: Outcome as stated, dispatched against its own Outcome. Review call: independent (`feedback`), because the rule is cited by number from `data-visualization` and applied by Dead-Catalogue's pages; the change is one rule row, low outward reach.
+2026-12-22: Done. Evidence: Rule 3 now requires a tap or click path to every item in a drag-and-lift region (controls or a list meeting Rule 1) and its check counts the items that path offers, so a drag-only region fails. Independent `feedback` review (fresh agent, checked 2.5.7 on w3.org): Pass, four minor findings and one suggestion, all applied (check no longer passes by tapping a dense mark; every item counted, not a sample; Rule 1 applies to the list too; the browser-provided exception named; the 10-try test names drag-and-lift). Not in scope: other dragging 2.5.7 covers (sliders, reordering, brushing, panning) has no rule in this skill. Between-item check: the containing outcome does not cover this item, so no done-when condition moves.
+
+---
+
+## W-0059
+
+status: needing_refinement
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+Principles of good UI design beyond the owner's three enter `interface-design`'s canon principles section through its admission test, each with its named source and a check two reviewers score the same.
+
+### Context
+
+Split from W-0050 (2026-12-22). Owner: "And yes still need principles of good UI design". Candidate canon to test: Nielsen's ten usability heuristics (1994), Norman's design principles (2013), Shneiderman's eight golden rules.
+
+### Notes
+
+- 2026-12-22: Include the half of the owner's "don't let the user lose their place" that W-0050 could not source: select, deselect, filter and back from a linked page keep the reader's scroll position and open sections. Read platform interface guidelines on restoring state and Cooper et al., About Face (2014) first.
