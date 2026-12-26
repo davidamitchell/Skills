@@ -1,6 +1,6 @@
 ---
 name: swe
-version: "1.2"
+version: "1.3"
 description: Applies SOLID principles, Fielding's REST architectural constraints,
   Gang of Four design patterns, and Enterprise Integration Patterns to produce
   well-designed, maintainable software. Use when designing software systems, implementing
@@ -54,6 +54,31 @@ Produce software designs and implementations that are maintainable, correct, and
 - Roy T. Fielding – Architectural Styles and the Design of Network-based Software Architectures (dissertation, 2000)
 - Gamma, Helm, Johnson, Vlissides – Design Patterns: Elements of Reusable Object-Oriented Software
 - Gregor Hohpe, Bobby Woolf – Enterprise Integration Patterns
+
+---
+
+## The Output Rule
+
+```
+WHATEVER PRODUCES OUTPUT ENSURES THAT OUTPUT IS SYNTACTICALLY VALID
+```
+
+The duty falls on the producer itself and on whoever writes it. It covers any kind of output: markup, data files, queries, messages, configuration, generated code, documents, an agent's own replies. No design trade-off removes it.
+
+**What valid means**: the output obeys the syntax rules of the format it claims to be, including which elements may nest inside which. Judge it against the format's definition, never by whether a consumer accepts it: a browser that repairs broken markup does not make the markup valid. Whether the content is correct or complete is a separate question. A link to a missing page is syntactically valid; a link nested inside a link in HTML is not.
+
+**In the producer**:
+
+- Build structured output with a serialiser or builder for the format, not by joining strings, so that inserted values cannot break the syntax.
+- Name each syntax rule the serialiser does not enforce (many escape text but allow illegal nesting). For those, check the finished output against the format's rules before releasing it.
+- When the check fails, raise an error naming the rule broken and withhold the output. Never pass it on for the consumer to repair.
+- When output is streamed, validate each unit before sending it. Where breaking off leaves the output syntactically invalid, end the stream with a visible failure, never as if it were valid.
+- When the output includes content from elsewhere (a user, a file, another service, a language model), the producer that emits it owns the validity of the whole. Parse content that arrives in a format strictly before including or saving it.
+- Check output that no serialiser built, including output written by hand, in full against the format's rules.
+
+**For whoever writes the producer**: name the format and its definition before writing the code, and build the points above in from the first version. When no validator exists for the format, write checks for the rules in its definition, and report any rule left unchecked as unconfirmed, not as met. Free text with no format has no syntax to break, but text placed inside a format obeys that format's rules. A deliberately malformed test input does not claim to be valid in the format, so it does not break this rule.
+
+Use `tdd` to prove the rule holds for each producer.
 
 ---
 
@@ -292,6 +317,7 @@ Before writing implementation code, confirm:
 
 - [ ] Problem statement is precise: what must the software do, for whom, under what constraints?
 - [ ] Integration points are identified: which external systems, protocols, and data formats?
+- [ ] Every output is listed with its format, the definition that says what is valid, and how the producer ensures it (the Output Rule)
 - [ ] Failure modes are enumerated: what happens when each dependency is unavailable, slow, or returns unexpected data?
 - [ ] Key design decisions are identified with their reversibility: which decisions can be changed cheaply later, and which cannot?
 - [ ] Non-goals are explicit: what will this software deliberately not do?
@@ -313,6 +339,7 @@ Before proceeding to implementation, verify:
 - Are dependencies directed toward abstractions, not concretions?
 - Is every integration point covered by an explicit interface definition?
 - Does the design address the enumerated failure modes?
+- Does every component that produces output ensure it is syntactically valid before releasing it? Reject the design when one can emit invalid output.
 - Is the design testable as specified — can the contracts and invariants be confirmed by tests?
 
 ---
@@ -324,6 +351,8 @@ Before proceeding to implementation, verify:
 - Applying design patterns for recognition or symmetry rather than because they resolve a specific problem
 - Calling external services with a fixed delay or blind retries that ignore the server's status codes and headers (see remote-client-etiquette)
 - Allowing ad-hoc point-to-point integrations to accumulate instead of selecting an integration style and applying patterns consistently
+- Emitting syntactically invalid output and leaving the consumer to repair or reject it, or taking a consumer's tolerance as proof of validity
+- Stretching the Output Rule to correctness or completeness, so that a syntax check is reported as proof the content is right
 - Treating the first design as final and resisting revision when evidence contradicts its assumptions
 - Proceeding to implementation before design decisions are explicit and recorded
 - Conflating "implementation complete" with "problem solved" — the measure is observed outcomes, not merged code

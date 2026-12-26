@@ -1240,3 +1240,28 @@ Split from W-0050 (2026-12-22). Owner: "And yes still need principles of good UI
 ### Notes
 
 - 2026-12-22: Include the half of the owner's "don't let the user lose their place" that W-0050 could not source: select, deselect, filter and back from a linked page keep the reader's scroll position and open sections. Read platform interface guidelines on restoring state and Cooper et al., About Face (2014) first.
+
+---
+
+## W-0060
+
+status: done
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+A reader of `swe` alone, or of `tdd` alone, meets this as a foundational rule: whatever produces output, of any kind, ensures that output is syntactically valid for its format, and the duty binds the producer and whoever writes it. Applied to a producer that can emit invalid output, `swe` rejects the design and `tdd` demands a test that fails on that output. Neither skill exempts any producer or output, and neither asks for more than syntax under this rule.
+
+### Context
+
+Owner request, 2026-12-26. The scope is syntactic validity only: not whether the output is correct or complete. The case that raised it: a site builder emitted links nested inside links, which HTML does not allow, and browsers split each card apart to recover. A link to a page that was never published is outside this item, because the markup around it is still valid.
+
+What the library says today, read in full for `swe`, `tdd` and `code-review` and searched across the rest: `swe` has no rule on the validity of what a component emits. `tdd` covers malformed input, never malformed output. `code-review` asks whether external inputs are validated, not outputs. `remote-client-etiquette` Section 2 has the nearest rule ("Send strictly. Emit valid requests"), for clients of services the team does not own only.
+
+Dispatched against this item's own Outcome: the backlog's containing outcome covers the backlog-loop work (W-0052 to W-0057), not these skills.
+
+### Notes
+
+2026-12-26: Refined by a fresh refiner: ready, no open question. Its hard cases (repairing parsers, nesting, streams, embedded text, passed-through content, no validator, work `tdd` exempts) go in the brief. Started. Brief: dispatched against its own Outcome. Review call: independent (`feedback`), because both skills are foundations that other skills and two consuming repositories (Research, Dead-Catalogue) load, so a defect reaches far.
+2026-12-26: Done. Evidence: `swe` 1.3 and `tdd` 1.3 each carry the Output Rule ahead of their numbered or cycle sections; `swe` 6.3 rejects a design that can emit invalid output, and `tdd`'s checklist requires a test per producer that fails on it. Reviews: first fresh reviewer Fail (4 Major, 2 Minor), all applied; it walked six producers through both skills and ran two strict parsers that accept a link inside a link and a stray CSV quote, so the oracle must now be shown to reject each rule it guards. Second fresh reviewer Fail (1 Major, 2 Minor): the stream clause asked for completeness, now limited to syntax. All three applied as the reviewer wrote them, not re-checked. Consumers: Research and Dead-Catalogue load both skills through the submodule and nothing there breaks. Between-item check: the containing outcome does not cover this item, so no done-when condition moves.

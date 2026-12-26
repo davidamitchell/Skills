@@ -1,6 +1,6 @@
 ---
 name: tdd
-version: "1.2"
+version: "1.3"
 description: Guides implementation of any feature or fix using test-driven development;
   use when writing new production code, fixing bugs, or changing existing behaviour.
 ---
@@ -12,6 +12,8 @@ description: Guides implementation of any feature or fix using test-driven devel
 - When the work is a throwaway spike or prototype that will be deleted before merging — confirm with the user before treating any code as throwaway
 - When writing configuration, migrations, or generated code that has no testable logic of its own — generated code that contains conditional logic is not exempt
 - When the existing codebase has no test infrastructure at all and establishing it is out of scope — in that case, stop and flag the gap rather than silently skipping tests
+
+None of these exclusions lifts the Output Rule below. Where no test is written, check the output with a strict validator for its format before releasing it.
 
 ---
 
@@ -57,6 +59,27 @@ Write production code before the test? Delete it. Start over.
 
 ---
 
+## The Output Rule
+
+```
+WHATEVER PRODUCES OUTPUT ENSURES THAT OUTPUT IS SYNTACTICALLY VALID
+```
+
+This binds whatever produces the output, whether code, a person or an agent, and whoever writes that producer, for any kind of output. Check output written by hand with a strict validator before releasing it. Syntactic validity is therefore required behaviour of every unit that produces output in a format, whether or not the request mentions it. `swe` states how to design for it; the tests prove it.
+
+For each such unit:
+
+1. **Write the validity test first.** Assert that the expected output is present as well as valid, because empty output is valid in many formats.
+2. **Use the format's own rules as the oracle**: a strict parser or validator that is independent of the producer. Do not use a consumer that silently repairs errors, and do not compare against a saved copy of the producer's own output. Before trusting the oracle, check that it rejects one invalid sample for each syntax rule the test guards, illegal nesting included. A parser that checks only well-formedness misses nesting rules; add a check for each rule it misses.
+3. **Choose inputs that could break the syntax**: the format's delimiters, quotes and escape characters inside values, empty values, and content that would nest illegally.
+4. **Test the refusal**: when the producer checks its output before releasing it, a test shows that invalid output raises an error and is not released. For a stream, test that an invalid unit is not sent and, where breaking off leaves the output syntactically invalid, that the stream ends in a visible failure.
+
+A validity test may pass at once, because the unit already exists or its serialiser already enforces the rule. Prove the test by breaking the output in the way the test guards against, watch it fail for that reason, then restore the code. This is the one case where a test that passes immediately is kept.
+
+Test syntax only under this rule. Whether the content is correct or complete needs its own tests. When no validator exists for the format, write checks for the rules in its definition, and report any rule left unchecked as unconfirmed, not as met.
+
+---
+
 ## Red-Green-Refactor
 
 The cycle has five mandatory steps. Skipping any step invalidates the cycle.
@@ -96,7 +119,7 @@ Confirm all three:
 2. The failure message matches the missing behaviour, not a typo or import error
 3. The test fails because the feature is absent, not because of a defect in the test itself
 
-**Test passes immediately?** You are testing existing behaviour or the test is wrong. Fix or discard the test. Do not proceed.
+**Test passes immediately?** You are testing existing behaviour or the test is wrong. Fix or discard the test. Do not proceed. The one exception is a validity test proved as the Output Rule says.
 
 **Test errors?** Fix the error until the test reaches a genuine failure. A test that errors is not a failing test.
 
@@ -267,8 +290,8 @@ Test required behaviour through the unit's public interface, never private helpe
 Stop and restart from Step 1 (Red) if any of the following are true:
 
 - Production code was written before the test
-- The test passed immediately without a corresponding code change
-- The failing test was never observed before writing code
+- The test passed immediately without a corresponding code change, unless it is a validity test proved as the Output Rule says
+- The failing test was never observed before writing code, with the same exception
 - A rationalization from the table above was accepted
 
 ---
@@ -278,8 +301,9 @@ Stop and restart from Step 1 (Red) if any of the following are true:
 Before marking work complete:
 
 - Every behaviour a new function or method is specified to have has a test
-- Every test was observed to fail before the corresponding code was written
-- Every failure was for the expected reason (missing feature, not a defect in the test)
+- Every test was observed to fail before the corresponding code was written, or, for a validity test that passed at once, observed to fail on deliberately broken output
+- Every unit that produces output in a format has a test that fails when that output is syntactically invalid, with any rule that cannot be checked reported as unconfirmed
+- Every failure was for the expected reason (missing feature or, for a validity test, the invalid output it guards against; not a defect in the test)
 - All tests pass
 - The test suite covers every equivalence class, the boundaries of each class, and every error condition the code can raise
 - Tests use real code for the unit under test; mocks are used only for external or uncontrollable dependencies
@@ -296,6 +320,8 @@ Cannot check all boxes? Return to the first unchecked item and resolve it.
 - Skipping VERIFY RED, so the failure message or cause is never checked
 - Treating a test that errors, skips, or passes immediately as a valid failing test
 - Writing a test with no oracle stated in advance, or one derived from reading the implementation
+- Leaving the syntactic validity of a unit's output untested because the request did not mention it
+- Checking validity with a parser that repairs errors, or against a saved copy of the producer's own output
 - Adding features beyond what the current test requires during GREEN
 - Weakening or modifying a test to make it pass or to hide a design problem
 - Accepting a listed rationalization ("too simple to test", "I'll write tests after") instead of restarting from RED
