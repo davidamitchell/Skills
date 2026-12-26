@@ -72,7 +72,7 @@ For each such unit:
 1. **Write the validity test first.** Assert that the expected output is present as well as valid, because empty output is valid in many formats.
 2. **Use the format's own rules as the oracle**: a strict parser or validator that is independent of the producer. Do not use a consumer that silently repairs errors, and do not compare against a saved copy of the producer's own output. Before trusting the oracle, check that it rejects one invalid sample for each syntax rule the test guards, illegal nesting included. A parser that checks only well-formedness misses nesting rules; add a check for each rule it misses.
 3. **Choose inputs that could break the syntax**: the format's delimiters, quotes and escape characters inside values, empty values, and content that would nest illegally.
-4. **Test the refusal**: when the producer checks its output before releasing it, a test shows that invalid output raises an error and is not released. For a stream, test that an invalid unit is not sent and that a broken-off stream ends in a visible failure.
+4. **Test the refusal**: when the producer checks its output before releasing it, a test shows that invalid output raises an error and is not released. For a stream, test that an invalid unit is not sent and, where breaking off leaves the output syntactically invalid, that the stream ends in a visible failure.
 
 A validity test may pass at once, because the unit already exists or its serialiser already enforces the rule. Prove the test by breaking the output in the way the test guards against, watch it fail for that reason, then restore the code. This is the one case where a test that passes immediately is kept.
 
@@ -303,7 +303,7 @@ Before marking work complete:
 - Every behaviour a new function or method is specified to have has a test
 - Every test was observed to fail before the corresponding code was written, or, for a validity test that passed at once, observed to fail on deliberately broken output
 - Every unit that produces output in a format has a test that fails when that output is syntactically invalid, with any rule that cannot be checked reported as unconfirmed
-- Every failure was for the expected reason (missing feature, not a defect in the test)
+- Every failure was for the expected reason (missing feature or, for a validity test, the invalid output it guards against; not a defect in the test)
 - All tests pass
 - The test suite covers every equivalence class, the boundaries of each class, and every error condition the code can raise
 - Tests use real code for the unit under test; mocks are used only for external or uncontrollable dependencies

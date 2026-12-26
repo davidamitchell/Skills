@@ -1245,7 +1245,7 @@ Split from W-0050 (2026-12-22). Owner: "And yes still need principles of good UI
 
 ## W-0060
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 
@@ -1264,3 +1264,4 @@ Dispatched against this item's own Outcome: the backlog's containing outcome cov
 ### Notes
 
 2026-12-26: Refined by a fresh refiner: ready, no open question. Its hard cases (repairing parsers, nesting, streams, embedded text, passed-through content, no validator, work `tdd` exempts) go in the brief. Started. Brief: dispatched against its own Outcome. Review call: independent (`feedback`), because both skills are foundations that other skills and two consuming repositories (Research, Dead-Catalogue) load, so a defect reaches far.
+2026-12-26: Done. Evidence: `swe` 1.3 and `tdd` 1.3 each carry the Output Rule ahead of their numbered or cycle sections; `swe` 6.3 rejects a design that can emit invalid output, and `tdd`'s checklist requires a test per producer that fails on it. Reviews: first fresh reviewer Fail (4 Major, 2 Minor), all applied; it walked six producers through both skills and ran two strict parsers that accept a link inside a link and a stray CSV quote, so the oracle must now be shown to reject each rule it guards. Second fresh reviewer Fail (1 Major, 2 Minor): the stream clause asked for completeness, now limited to syntax. All three applied as the reviewer wrote them, not re-checked. Consumers: Research and Dead-Catalogue load both skills through the submodule and nothing there breaks. Between-item check: the containing outcome does not cover this item, so no done-when condition moves.

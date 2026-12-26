@@ -72,11 +72,11 @@ The duty falls on the producer itself and on whoever writes it. It covers any ki
 - Build structured output with a serialiser or builder for the format, not by joining strings, so that inserted values cannot break the syntax.
 - Name each syntax rule the serialiser does not enforce (many escape text but allow illegal nesting). For those, check the finished output against the format's rules before releasing it.
 - When the check fails, raise an error naming the rule broken and withhold the output. Never pass it on for the consumer to repair.
-- When output is streamed, validate each unit before sending it, and end a broken-off stream with a visible failure, never as if it were complete.
+- When output is streamed, validate each unit before sending it. Where breaking off leaves the output syntactically invalid, end the stream with a visible failure, never as if it were valid.
 - When the output includes content from elsewhere (a user, a file, another service, a language model), the producer that emits it owns the validity of the whole. Parse content that arrives in a format strictly before including or saving it.
 - Check output that no serialiser built, including output written by hand, in full against the format's rules.
 
-**For whoever writes the producer**: name the format and its definition before writing the code, and build the points above in from the first version. When no validator exists for the format, write checks for the rules in its definition, and report any rule left unchecked as unconfirmed, not as met. Free text with no format has no syntax to break, but text placed inside a format obeys that format's rules. A deliberately malformed test input is meant to be malformed; this rule does not forbid it.
+**For whoever writes the producer**: name the format and its definition before writing the code, and build the points above in from the first version. When no validator exists for the format, write checks for the rules in its definition, and report any rule left unchecked as unconfirmed, not as met. Free text with no format has no syntax to break, but text placed inside a format obeys that format's rules. A deliberately malformed test input does not claim to be valid in the format, so it does not break this rule.
 
 Use `tdd` to prove the rule holds for each producer.
 
