@@ -1240,3 +1240,25 @@ Split from W-0050 (2026-12-22). Owner: "And yes still need principles of good UI
 ### Notes
 
 - 2026-12-22: Include the half of the owner's "don't let the user lose their place" that W-0050 could not source: select, deselect, filter and back from a linked page keep the reader's scroll position and open sections. Read platform interface guidelines on restoring state and Cooper et al., About Face (2014) first.
+
+---
+
+## W-0060
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+`swe` and `tdd` each state, as a foundation, that whatever produces output ensures that output is syntactically valid. The duty falls on the producer itself and on whoever writes it, and it covers any kind of output.
+
+### Context
+
+Owner request, 2026-12-26. The scope is syntactic validity only: not whether the output is correct or complete. The case that raised it: a site builder emitted links nested inside links, which HTML does not allow, and browsers split each card apart to recover. A link to a page that was never published is outside this item, because the markup around it is still valid.
+
+What the library says today, read in full for `swe`, `tdd` and `code-review` and searched across the rest: `swe` has no rule on the validity of what a component emits. `tdd` covers malformed input, never malformed output. `code-review` asks whether external inputs are validated, not outputs. `remote-client-etiquette` Section 2 has the nearest rule ("Send strictly. Emit valid requests"), for clients of services the team does not own only.
+
+Dispatched against this item's own Outcome: the backlog's containing outcome covers the backlog-loop work (W-0052 to W-0057), not these skills.
+
+### Notes
