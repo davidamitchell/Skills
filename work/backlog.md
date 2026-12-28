@@ -1279,13 +1279,17 @@ updated: 2026-12-28
 
 A web site that breaks either of two foundations fails a review made with `interface-design`:
 
-1. **Links.** Every visible mention of a thing the site serves at its own address, in any form (a full name, an abbreviation, a date, text drawn by a script), is a link to that address. A link elsewhere on the page does not count. A control that moves to such a thing is also a link, even when the page redraws without loading. A button is for everything else.
-2. **Idioms.** Controls that do the same job, such as previous and next, use the same element, the same label pattern and the same position on every page, and say in visible words what they do.
+1. **The web as designed.**
+   - *Meaning first.* The site decides which things it is about. Each has one lasting main address, and the page there says what the thing is before any script runs. A thing the pages name, count or compare but give no address is reported, unless the site states why.
+   - *Then links.* Where a page names such a thing, in any form (a full name, an abbreviation, a date), the words that name it, and only those, link to its main address. A page that relies on an outside source links to it. Exceptions: on the thing's own page, inside another link, on a chart's axis, or repeated in the same passage.
+   - *Links say how things relate.* The words of a link, or its label, say what it leads to and how that relates to this page, with `rel` added where the HTML standard has a value for it.
+   - *The right control.* Going to a known thing is a link. Choosing or searching is a form or picker that ends at an address. A button only changes the current view or acts on something. When a script redraws the page, the address, the content and Back change with it.
+2. **Idioms.** The site does what the web already does, then what the site already does. Controls that do the same job, such as previous and next, use the same element, the same label pattern and the same position on every page, and say in visible words what they do.
 
 It is met when all of these hold:
 
-- Two reviewers working apart, given only the skill and the pages named in Context, built from Dead-Catalogue commit 3014805, both report all five faults listed there.
-- The same two reviewers, given those pages with the five faults corrected, report none of the five. Anything else they report is a real fault, and goes on the Dead-Catalogue backlog.
+- Two reviewers working apart, given only the skill and the pages named in Context, built from Dead-Catalogue commit 3014805, both report all seven faults listed there.
+- The same two reviewers, given those pages with the seven faults corrected, report none of the seven. Anything else they report is a real fault, and goes on the Dead-Catalogue backlog.
 - A reviewer given only `swe` reports fault 1 as a resource that is named but not linked.
 - `swe` and `interface-design` together are no longer than before the change (8,888 words by `wc -w`, at d95dbec).
 
@@ -1293,17 +1297,19 @@ It is met when all of these hold:
 
 Owner request, 2026-12-28: two foundations the library lacks, using HTML and the web as designed, and idiom and consistency after Krug's *Don't Make Me Think*. The change replaces text; it adds no section.
 
-**The five faults** (Dead-Catalogue 3014805, read in the source, not on the rendered pages):
+**The seven faults** (Dead-Catalogue 3014805, read in the source, not on the rendered pages):
 
 1. State, month, season and people pages print the first show, last show and busiest year as plain text (`src/grouppages.py`, `facts`). Each show and year has an address.
 2. A show page prints its place as plain text among its facts (`src/showpages.py`, `_facts`). The state is linked, but only in a list further down.
 3. Previous and next on One show and Year in review are buttons run by a script (`docs/js/show.js`, `docs/js/years.js`), though each show and year has an address.
 4. Those buttons show only an arrow, and the links on show pages show only an arrow and a date. The words previous and next are not on any of them; the buttons carry them for screen readers only.
 5. Previous and next come in three forms: arrow buttons on One show and Repertoire, arrow buttons of another style on Year in review, and dated links on show pages.
+6. The address of a year (`docs/years.html#1977`) returns the same page for every year, headed "Year", until a script fills it in. One show is built the same way.
+7. A show has two addresses, its show page and One show. The built pages link a show to the first, and Year in review, Runs, Song length, Lineup and Weekdays link it to the second.
 
 **Why Fielding being in `swe` did not prevent this, and the reviews did not catch it:**
 
-- `swe` Section 2 frames resources and links as API design. Its only failure mode for them is an HTTP JSON API without links. Nothing says a web page is the same thing.
+- `swe` Section 2 frames resources and links as API design. Its only failure mode for them is an HTTP JSON API without links. It applies to a "claimed REST design", so nobody building a site reaches it. It also lets a design leave links out if that is documented.
 - `interface-design` P3(d) tests controls that open another page. A name printed as plain text is not a control, so no check looks at it. A button that redraws the page in place can escape it too.
 - P3 cites Nielsen's heuristic 4, consistency and standards, but checks only the standards half. Section 5 runs every check one screen at a time, so nothing compares two pages.
 - The Output Rule and Dead-Catalogue's markup check cover syntax only. A page with no links is valid HTML.
@@ -1312,20 +1318,22 @@ Owner request, 2026-12-28: two foundations the library lacks, using HTML and the
 
 **What each foundation replaces:**
 
-- **Links:** in `swe` Section 2, rewrite the uniform interface text to cover anything served on the web, fold the properties in the 2.2 table into 2.1 and remove the table. In `interface-design`, replace P3(d) with the link rule above.
+- **The web as designed:** in `swe` Section 2, make the uniform interface apply to anything served on the web, pages first; fold the properties in the 2.2 table into 2.1 and remove the table. Remove or correct four statements Fielding's texts contradict or do not contain: that HTTP is a transport and an HTTP API without hypertext is an equal choice; that the server drives state transitions (the client does, by choosing among the links and forms it is given); that hypermedia may be left out if documented (then it is not REST, and should not be called that); and "resources are nouns, methods are verbs". In `interface-design`, replace P3(d) with the first foundation.
 - **Idioms:** widen P3 from "don't break the native experience" to following the web's idioms and then the site's own. Keep its scroll, back and zoom checks, and add one check that compares pages. No fourth principle.
 
 **What would catch it next time:**
 
-- *Mentions:* list the things that have an address, then look through the finished pages for mentions of them outside a link. A plain text search misses abbreviations ("NY" for New York) and text drawn by a script, so the list needs each form a thing is written in.
+- *Things:* list what the pages name, count or compare, and the main address of each. Fetch each address without scripts and see that it says which thing it is.
+- *Mentions:* look through the finished pages for mentions of those things outside a link. A plain text search misses abbreviations ("NY" for New York) and text drawn by a script, so the list needs each form a thing is written in.
 - *Controls:* list every control on the site by the job it does, then compare the entries for each job.
 
 A skill is text and enforces nothing. Enforcement is a check in each consuming repository's build, as its own item there.
 
 **Sources read:**
 
-- Berners-Lee: [1989 proposal](https://www.w3.org/History/1989/proposal.html) (nodes stand for people and things, and links have meanings), [Linked Data](https://www.w3.org/DesignIssues/LinkedData.html) (name things with URIs, link to other URIs), [Principles of Design](https://www.w3.org/DesignIssues/Principles.html) (choose the least powerful language).
-- Fielding (2000): [5.2.1.1](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) (any concept that might be the target of a hypertext reference is a resource), [6.2](https://ics.uci.edu/~fielding/pubs/dissertation/evaluation.htm) (a resource is what the author intends to identify, not the document returned).
+- Berners-Lee: [Axioms](https://www.w3.org/DesignIssues/Axioms.html) (anything significant should have a URI; without one you cannot refer to it), [Linked Data](https://www.w3.org/DesignIssues/LinkedData.html) (name things with URIs, return something useful, link to others, and use judgement on which links to make), [Cool URIs don't change](https://www.w3.org/Provider/Style/URI) (lasting addresses), [Principles of Design](https://www.w3.org/DesignIssues/Principles.html) (least powerful language: a page that must be run to be understood cannot be used for anything else), [Links and Law](https://www.w3.org/DesignIssues/LinkLaw.html) (a normal link is a reference and the words around it carry the meaning, a later view than the typed links of the [1989 proposal](https://www.w3.org/History/1989/proposal.html)).
+- Fielding: thesis [5.2.1.1](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) (what a resource is), [6.1 and 6.2.1](https://ics.uci.edu/~fielding/pubs/dissertation/evaluation.htm) (a web application is a network of pages moved through by selecting links; the author must make an identifier identify what is meant), [REST APIs must be hypertext-driven](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven) (the client moves by selecting choices present in the page; links and forms are distinct controls; standard relation names), [It is okay to use POST](https://roy.gbiv.com/untangled/2009/it-is-okay-to-use-post) (every important resource has a URI).
+- Neither man's texts require linking every mention, and neither covers idiom within a site. The first is this library's rule and the second rests on the sources below; credit neither to them.
 - HTML standard: [elements and attributes](https://html.spec.whatwg.org/multipage/dom.html) must be used only for their intended meaning; [a link](https://html.spec.whatwg.org/multipage/links.html) is a connection between two resources, and `rel` has `prev` and `next` for a sequence.
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) 3.2.4 Consistent Identification (AA): components with the same function are identified consistently across a set of pages. As a published standard it can back a rule in Section 2 instead of canon.
 - Nielsen (1994), [heuristic 4](https://www.nngroup.com/articles/ten-usability-heuristics/): be consistent within the product and with industry conventions.
@@ -1337,3 +1345,5 @@ A skill is text and enforces nothing. Enforcement is a check in each consuming r
 - 2026-12-28: Kept as one item: both foundations change the same principle and are shown by one review of one site.
 - 2026-12-28: Independent review of the draft: not ready, eight findings. Applied: the corrected pages no longer have to be free of every other fault, a control that redraws in place is covered, mentions cover abbreviations and script-drawn text, ambiguous phrases replaced, the account of the reviews corrected, and the 2.2 table is folded in before it is removed. Not applied: moving the sources out, because the owner asked for the basis to be the primary texts. Not re-checked since.
 - 2026-12-28: Cases the build must settle: a name on its own page (no link to itself); a name inside a row that is already one link (HTML forbids a link inside a link); a thing with no address yet, such as a venue (the consuming site decides what gets one).
+- 2026-12-28: The owner asked for a review from Berners-Lee's and Fielding's points of view. Two agents reviewed the item apart, each from one man's primary texts only (13 and 8 texts); these are readings of the writing, not the men's views. The passages relied on were checked against the texts. Both found: things and addresses come before links; "a button is for everything else" was wrong; and swapping a scripted button for a link is no fix if the page does not follow the address (Year in review would not). All applied. Settled between them: Berners-Lee puts a link's meaning in its words and Fielding in standard relation names, so the rule asks for both; Berners-Lee wants outside links generally, kept here to sources so that reviewers can agree. The exceptions to linking every mention are this library's judgement.
+- 2026-12-28: Replaces the case above on things with no address: the default is that a thing the pages name, count or compare gets one, and a site that puts it off says why.
