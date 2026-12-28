@@ -126,7 +126,7 @@ Each request contains all information needed to fulfil it; the server stores no 
 Responses must declare themselves as cacheable or non-cacheable. Reuse buys efficiency and scalability. The cost is stale data when cache-control signals are wrong or absent.
 
 **Uniform Interface**  
-The central constraint. It buys decoupled evolution, generality, and intermediaries that work without knowing the application. It has four parts:
+The central constraint. It buys decoupled evolution, generality and application-agnostic intermediaries, at some cost in efficiency. It has four parts:
 
 - *Identification of resources*: Anything that can be named can be a resource: a person, a place, a year, an order. Give each thing the design is about one lasting main address, which identifies the thing itself and not the document returned today.
 - *Manipulation of resources through representations*: The client acts on a resource through a representation of its current or intended state.
