@@ -1227,7 +1227,7 @@ Dispatched against this item's own Outcome: the backlog's containing outcome cov
 
 status: needing_refinement
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-28
 
 ### Outcome
 
@@ -1240,6 +1240,7 @@ Split from W-0050 (2026-12-22). Owner: "And yes still need principles of good UI
 ### Notes
 
 - 2026-12-22: Include the half of the owner's "don't let the user lose their place" that W-0050 could not source: select, deselect, filter and back from a linked page keep the reader's scroll position and open sections. Read platform interface guidelines on restoring state and Cooper et al., About Face (2014) first.
+- 2026-12-28: Consistency (Nielsen, heuristic 4) is taken by W-0061. Leave it out here.
 
 ---
 
@@ -1265,3 +1266,74 @@ Dispatched against this item's own Outcome: the backlog's containing outcome cov
 
 2026-12-26: Refined by a fresh refiner: ready, no open question. Its hard cases (repairing parsers, nesting, streams, embedded text, passed-through content, no validator, work `tdd` exempts) go in the brief. Started. Brief: dispatched against its own Outcome. Review call: independent (`feedback`), because both skills are foundations that other skills and two consuming repositories (Research, Dead-Catalogue) load, so a defect reaches far.
 2026-12-26: Done. Evidence: `swe` 1.3 and `tdd` 1.3 each carry the Output Rule ahead of their numbered or cycle sections; `swe` 6.3 rejects a design that can emit invalid output, and `tdd`'s checklist requires a test per producer that fails on it. Reviews: first fresh reviewer Fail (4 Major, 2 Minor), all applied; it walked six producers through both skills and ran two strict parsers that accept a link inside a link and a stray CSV quote, so the oracle must now be shown to reject each rule it guards. Second fresh reviewer Fail (1 Major, 2 Minor): the stream clause asked for completeness, now limited to syntax. All three applied as the reviewer wrote them, not re-checked. Consumers: Research and Dead-Catalogue load both skills through the submodule and nothing there breaks. Between-item check: the containing outcome does not cover this item, so no done-when condition moves.
+
+---
+
+## W-0061
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+A web site that breaks either of two foundations fails a review made with `interface-design`:
+
+1. **Links.** Every visible mention of a thing the site serves at its own address, in any form (a full name, an abbreviation, a date, text drawn by a script), is a link to that address. A link elsewhere on the page does not count. A control that moves to such a thing is also a link, even when the page redraws without loading. A button is for everything else.
+2. **Idioms.** Controls that do the same job, such as previous and next, use the same element, the same label pattern and the same position on every page, and say in visible words what they do.
+
+It is met when all of these hold:
+
+- Two reviewers working apart, given only the skill and the pages named in Context, built from Dead-Catalogue commit 3014805, both report all five faults listed there.
+- The same two reviewers, given those pages with the five faults corrected, report none of the five. Anything else they report is a real fault, and goes on the Dead-Catalogue backlog.
+- A reviewer given only `swe` reports fault 1 as a resource that is named but not linked.
+- `swe` and `interface-design` together are no longer than before the change (8,888 words by `wc -w`, at d95dbec).
+
+### Context
+
+Owner request, 2026-12-28: two foundations the library lacks, using HTML and the web as designed, and idiom and consistency after Krug's *Don't Make Me Think*. The change replaces text; it adds no section.
+
+**The five faults** (Dead-Catalogue 3014805, read in the source, not on the rendered pages):
+
+1. State, month, season and people pages print the first show, last show and busiest year as plain text (`src/grouppages.py`, `facts`). Each show and year has an address.
+2. A show page prints its place as plain text among its facts (`src/showpages.py`, `_facts`). The state is linked, but only in a list further down.
+3. Previous and next on One show and Year in review are buttons run by a script (`docs/js/show.js`, `docs/js/years.js`), though each show and year has an address.
+4. Those buttons show only an arrow, and the links on show pages show only an arrow and a date. The words previous and next are not on any of them; the buttons carry them for screen readers only.
+5. Previous and next come in three forms: arrow buttons on One show and Repertoire, arrow buttons of another style on Year in review, and dated links on show pages.
+
+**Why Fielding being in `swe` did not prevent this, and the reviews did not catch it:**
+
+- `swe` Section 2 frames resources and links as API design. Its only failure mode for them is an HTTP JSON API without links. Nothing says a web page is the same thing.
+- `interface-design` P3(d) tests controls that open another page. A name printed as plain text is not a control, so no check looks at it. A button that redraws the page in place can escape it too.
+- P3 cites Nielsen's heuristic 4, consistency and standards, but checks only the standards half. Section 5 runs every check one screen at a time, so nothing compares two pages.
+- The Output Rule and Dead-Catalogue's markup check cover syntax only. A page with no links is valid HTML.
+- The show pages' own item listed which links to make. The check on it was that those links were there and resolved, so a link nobody listed could not fail.
+- The new pages were required to pass the `interface-design` checks, and their review passed after fixes. The record does not show whether P3 was scored. As written, it would not have caught faults 1 and 2.
+
+**What each foundation replaces:**
+
+- **Links:** in `swe` Section 2, rewrite the uniform interface text to cover anything served on the web, fold the properties in the 2.2 table into 2.1 and remove the table. In `interface-design`, replace P3(d) with the link rule above.
+- **Idioms:** widen P3 from "don't break the native experience" to following the web's idioms and then the site's own. Keep its scroll, back and zoom checks, and add one check that compares pages. No fourth principle.
+
+**What would catch it next time:**
+
+- *Mentions:* list the things that have an address, then look through the finished pages for mentions of them outside a link. A plain text search misses abbreviations ("NY" for New York) and text drawn by a script, so the list needs each form a thing is written in.
+- *Controls:* list every control on the site by the job it does, then compare the entries for each job.
+
+A skill is text and enforces nothing. Enforcement is a check in each consuming repository's build, as its own item there.
+
+**Sources read:**
+
+- Berners-Lee: [1989 proposal](https://www.w3.org/History/1989/proposal.html) (nodes stand for people and things, and links have meanings), [Linked Data](https://www.w3.org/DesignIssues/LinkedData.html) (name things with URIs, link to other URIs), [Principles of Design](https://www.w3.org/DesignIssues/Principles.html) (choose the least powerful language).
+- Fielding (2000): [5.2.1.1](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) (any concept that might be the target of a hypertext reference is a resource), [6.2](https://ics.uci.edu/~fielding/pubs/dissertation/evaluation.htm) (a resource is what the author intends to identify, not the document returned).
+- HTML standard: [elements and attributes](https://html.spec.whatwg.org/multipage/dom.html) must be used only for their intended meaning; [a link](https://html.spec.whatwg.org/multipage/links.html) is a connection between two resources, and `rel` has `prev` and `next` for a sequence.
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/) 3.2.4 Consistent Identification (AA): components with the same function are identified consistently across a set of pages. As a published standard it can back a rule in Section 2 instead of canon.
+- Nielsen (1994), [heuristic 4](https://www.nngroup.com/articles/ten-usability-heuristics/): be consistent within the product and with industry conventions.
+- Krug (2014), *Don't Make Me Think, Revisited*, in part: the publisher's [excerpt](https://www.peachpit.com/articles/article.aspx?p=2209309) (a user should never have to wonder whether something is clickable) and [sample pages](https://www.ciscopress.com/content/images/9780321965516/samplepages/0321965515.pdf) (contents, chapter 4, index; links should clearly identify their target). The pages on conventions (29 to 33) and navigation (from 54) are not in the free samples and were not read. Do not cite Krug for consistency until they are.
+
+### Notes
+
+- 2026-12-28: Added and refined; no skill changed. Held at needing_refinement until the owner has corrected it: do not dispatch before then.
+- 2026-12-28: Kept as one item: both foundations change the same principle and are shown by one review of one site.
+- 2026-12-28: Independent review of the draft: not ready, eight findings. Applied: the corrected pages no longer have to be free of every other fault, a control that redraws in place is covered, mentions cover abbreviations and script-drawn text, ambiguous phrases replaced, the account of the reviews corrected, and the 2.2 table is folded in before it is removed. Not applied: moving the sources out, because the owner asked for the basis to be the primary texts. Not re-checked since.
+- 2026-12-28: Cases the build must settle: a name on its own page (no link to itself); a name inside a row that is already one link (HTML forbids a link inside a link); a thing with no address yet, such as a venue (the consuming site decides what gets one).
