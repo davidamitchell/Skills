@@ -1353,3 +1353,53 @@ A skill is text and enforces nothing. Enforcement is a check in each consuming r
 - 2026-12-28: Independent review (`feedback`) of the finished change: Fail, two major, five minor, one suggestion. Applied, except: the cost of code on demand (scripts are out of this item) and "one main address" not being Fielding's term (the reviewer left it optional). Recheck: Pass, two minor, both applied in its own words. The two page reviewers then rescored against that last wording without browsing again: no change to the six on either version.
 - 2026-12-28: Done. Evidence: the two page tests above; the reviewer given only `swe` reported fault 1; the two files are 8,888 words together. Known limit: the skill does not say which kinds of thing a site is about, or when two choosers do the same job, so reviewers still differ on findings beyond the six. Consumers: Research and Dead-Catalogue pin the commit before this one, and neither refers to the sections that moved. Between-item check: the containing outcome does not cover this item.
 - 2026-12-28: Still open on Dead-Catalogue, for its own backlog: fault 6 in the site's real source, venues with no address, names left plain on Lineup, Year in review and Song length, sources named without a link, a search on Repertoire that leaves no address, and Back after choosing a show, year or song.
+
+---
+
+## W-0062
+
+status: active
+created: 2027-01-02
+updated: 2027-01-02
+
+### Outcome
+
+An agent given only a skill from this library can model or review what exists in a domain and how it relates, and a person working with it learns the design principles from the steps themselves.
+
+It is met when all of these hold:
+
+- A fresh agent given only the skill and the review case in Context reports all eight faults planted in it, each with the principle it breaks.
+- A fresh agent given only the skill and the modelling case in Context models being a tribute act as a relation between two bands, keeps a tune played once in the model, and raises the open decision as one question whose plain yes and plain no each mean one thing.
+- Each principle that decides something in those two outputs is explained in plain words, tied to the case in hand, the first time it is used.
+- The skill passes the `skill-author` checklist and an independent review, and `system-design`, `swe` and the new skill each say where the boundary between them lies.
+
+### Context
+
+The library has no skill for this. `system-design` Step 2 lists entities and what makes two records the same, as a step in dividing a system among owners. `swe` designs software once the domain is understood. Neither says how to decide what exists.
+
+**What modelling the live-music domain in Dead-Catalogue showed** (its `docs/ontology.md` and `research/W-0181` to `W-0184`):
+
+- A rule for when two things are the same one was used as a test for whether a thing exists, and things that occur once fell out.
+- Two kinds of band turned out to be relations: one between two bands, one between a person and a band.
+- A count of shared members was tried as a criterion and failed. What the band was formed for decided it.
+- A broad concept that fitted everything ruled nothing out.
+- Each fix to one rule put it in conflict with another, which showed only when every case was run again.
+- Choosing the word before the concept, and measuring ideas against the data already held, both cost rework.
+- A decision put as two questions got an answer that fitted both with opposite meanings.
+
+**Public skills read, none of which fits:** [claude-ontology-skill](https://github.com/01clauding/claude-ontology-skill) produces TypeScript types. [ontology-skill](https://github.com/mepuka/ontology-skill) is a set of skills tied to OWL, the BFO upper ontology and a file layout; its conceptualizer has role-against-type checks and no step for writing identity rules. [open-ontologies](https://raw.githubusercontent.com/fabio-rovai/open-ontologies/main/skills/ontology-engineering/SKILL.md) covers tooling.
+
+**Sources:**
+
+- Guarino and Welty, [An Overview of OntoClean](https://pubs.dbs.uni-leipzig.de/dc/files/GuarinoWeltyOntoCleanv3.pdf): essence and rigidity, identity (kept apart from membership), unity, dependence, and the limits they put on "is a kind of". Read through extracts, because the file could not be downloaded whole.
+- Noy and McGuinness, [Ontology Development 101](https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html): questions the ontology must answer, no one correct model, iteration, a class against a property value.
+- Gruber, [Toward Principles for the Design of Ontologies](https://tomgruber.org/writing/onto-design.pdf): clarity, coherence, extendibility, minimal encoding bias, minimal commitment.
+- Guarino, Sales and Guizzardi, [Reification and Truthmaking Patterns](https://doi.org/10.1007/978-3-030-00847-5_13), and W3C, [Defining N-ary Relations](https://www.w3.org/TR/swbp-n-aryRelations/): when a relation should be treated as a thing.
+
+**Review case** (a draft for a hospital, with eight planted faults): 1, Patient is a kind of thing with Person beneath it. 2, a Treatment exists only when two sessions follow the same plan. 3, Frequent Visitor is a kind of person, with four visits a year as the test. 4, Referring Doctor is a kind of doctor. 5, a Care Team is the list of people on it, and is also said to survive changes of staff. 6, a Case is "anything to do with a patient's care". 7, a Ward is defined by the columns of the bed table. 8, a Visit needs a doctor, "except for blood tests".
+
+**Modelling case**: bands, people, tunes and concerts in a town. One band exists to play another's music, one tune was played once, people join and leave bands, one person plays in two. Left open on purpose: whether a band that changes its name and every member is the same band.
+
+### Notes
+
+- 2027-01-02: Added and refined to ready; started. One slice: one new skill with its library records. Brief: dispatched against its own Outcome, because the containing outcome covers the backlog-loop work. Review call: independent (`feedback`), because Research and Dead-Catalogue load this library, and a wrong principle would spread into every model made with it.
