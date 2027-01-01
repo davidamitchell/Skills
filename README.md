@@ -20,6 +20,7 @@ a specific task to a high standard. Skills are format-compatible with the
 | [feedback](feedback/SKILL.md) | Structured, evidence-grounded critique of written work, arguments, decisions, or plans; findings are specific, prioritised, and paired with concrete recommendations |
 | [inline-citation](inline-citation/SKILL.md) | Formats hyperlinked inline citations as Author (Year) anchors placed immediately after the claim they support; covers placement, author naming, year, multiple citations, link requirements, and anti-patterns for web-published content |
 | [interface-design](interface-design/SKILL.md) | Designs or reviews an interface using rules backed by a measured study or a measurable standard, plus principles from named design canon labelled as canon (lead first, keep the user's place, follow the web's idioms and then the site's own), each with a check (touch targets, selection without hover, reflow, text size, contrast, polarity, response time); lists common design claims examined and excluded |
+| [ontology-modelling](ontology-modelling/SKILL.md) | Works out what exists in a domain and how it relates: tests each concept for identity, essence, unity and dependence, places it as a thing, a relation or an attribute, runs every rule against hard cases, and explains each design principle as it is used; also reviews an existing ontology |
 | [peer-reviewer](peer-reviewer/SKILL.md) | Checks a research item's reasoning only (logical coherence, alternative explanations, cross-item integration); research-reviewer runs it in the full gate; audit-only |
 | [plain-language](plain-language/SKILL.md) | Rewrites complex or technical text so a non-expert reader can understand it without losing accuracy or completeness |
 | [remote-client-etiquette](remote-client-etiquette/SKILL.md) | Governs client behaviour toward services you do not own, from assessing a service to reviewing the client; obeys status codes, Retry-After, rate-limit headers, and robots.txt before bounded backoff; applies the robustness principle fail-safe |
@@ -104,6 +105,8 @@ Skills/
 ├── inline-citation/
 │   └── SKILL.md
 ├── interface-design/
+│   └── SKILL.md
+├── ontology-modelling/
 │   └── SKILL.md
 ├── peer-reviewer/
 │   └── SKILL.md

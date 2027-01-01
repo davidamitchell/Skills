@@ -1358,7 +1358,7 @@ A skill is text and enforces nothing. Enforcement is a check in each consuming r
 
 ## W-0062
 
-status: active
+status: done
 created: 2027-01-02
 updated: 2027-01-02
 
@@ -1403,3 +1403,7 @@ The library has no skill for this. `system-design` Step 2 lists entities and wha
 ### Notes
 
 - 2027-01-02: Added and refined to ready; started. One slice: one new skill with its library records. Brief: dispatched against its own Outcome, because the containing outcome covers the backlog-loop work. Review call: independent (`feedback`), because Research and Dead-Catalogue load this library, and a wrong principle would spread into every model made with it.
+- 2027-01-02: Built as `ontology-modelling`. First test, two fresh agents given only the skill and one case each: the reviewer reported all eight planted faults, each with its principle; the modeller met every part of the second test. Both explained each principle on the case in hand.
+- 2027-01-02: Independent review (`feedback`): Fail, three major, six minor. The worked example filed an identity point under unity; two sections placed a role differently; the description drew plain lookups away from `research`. All nine fixed, with four changes from the test agents' notes. Recheck by the same reviewer: Pass, with one suggestion on the meaning of "open", applied in its wording and not rechecked.
+- 2027-01-02: Both tests repeated with fresh agents on the fixed text. All eight faults reported again. The tribute act is a relation, the tune played once stays, and the open decision is one question with a clear yes and no. Done.
+- 2027-01-02: Known limits: no agent was run without the skill for comparison, so the tests show that the skill works and not how much it adds. The test cases were written by the skill's author. OntoClean was read through extracts only. Consumers: Research and Dead-Catalogue pin an earlier commit and get this at their next update. Between-item check: the containing outcome does not cover this item.

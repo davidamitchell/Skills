@@ -10,6 +10,7 @@ description: Divides a non-software system (organisation, process, service, poli
 
 - When the system is software (modules, services, APIs, schemas): use `swe`; it holds the code-specific forms of these principles. Stay here when the question is who owns which repository, tool or process, not how code is divided
 - When the question is why an outcome keeps recurring rather than how to divide the system: use `system-model` first; its model is this skill's input
+- When the question is what a concept means, whether two things are the same or how a domain's things relate, with nothing being divided among owners: use `ontology-modelling`; its result can supply Step 2
 - When the question is what a design depends on: use `assumption-mapping`
 - When the task is choosing direction and trade-offs rather than structure: use `strategy-author`
 - When the problem judges as complex or chaotic in Step 1: do not design; follow the route Step 1 gives
@@ -36,7 +37,7 @@ description: Divides a non-software system (organisation, process, service, poli
 
 **Input**: A system to divide or audit, its actors and users, its change history or expected changes, and a `system-model` output if one exists  
 **Output**: A domain judgement with evidence; an entity model; parts each with the one actor it answers to, its contract and its dependencies; a change-scenario table predicting which parts each change touches  
-**Composability**: Take a model from `system-model`; send the design's assumptions to `assumption-mapping`; record chosen boundaries with `adr`; hand software parts to `swe`; turn probes and changes into items with `backlog-manager`
+**Composability**: Take a model from `system-model`, and the entities and relationships for Step 2 from `ontology-modelling`; send the design's assumptions to `assumption-mapping`; record chosen boundaries with `adr`; hand software parts to `swe`; turn probes and changes into items with `backlog-manager`
 
 ---
 

@@ -15,6 +15,7 @@ description: Applies SOLID principles, Fielding's web architecture (REST, for pa
 - When the task is to review existing code rather than design or write new code — use code-review instead
 - When the task is to produce documentation for an audience — use technical-writer instead
 - When the problem domain is not yet understood well enough to begin design — use research first to gather evidence, then return to this skill
+- When the question is what exists in the domain and how it relates, before any table, class or API is designed: use ontology-modelling, then return here
 - When the system being divided is an organisation, process, service or policy rather than software: use system-design, which carries these principles outside code
 - When the only task is writing prose strategy without a software implementation context — use strategy-author instead
 
@@ -40,7 +41,7 @@ description: Applies SOLID principles, Fielding's web architecture (REST, for pa
 
 **Input**: Problem description, system context, requirements, existing design, or implementation for review  
 **Output**: Designs, implementations, or architectural decisions grounded in established principles; explicit trade-offs and rationale  
-**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use interface-design for pages people read; use technical-writer to document the resulting architecture; use system-model when a defect or delivery problem keeps recurring after fixes; use assumption-mapping to test load-bearing assumptions before committing to a direction; use `tdd` to implement the design test-first; use `adr` to record each significant architectural decision; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
+**Composability**: Use after research (to understand the problem domain before designing) and ontology-modelling (to settle its concepts and relations); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use interface-design for pages people read; use technical-writer to document the resulting architecture; use system-model when a defect or delivery problem keeps recurring after fixes; use assumption-mapping to test load-bearing assumptions before committing to a direction; use `tdd` to implement the design test-first; use `adr` to record each significant architectural decision; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
 
 ---
 
