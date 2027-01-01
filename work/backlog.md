@@ -1227,7 +1227,7 @@ Dispatched against this item's own Outcome: the backlog's containing outcome cov
 
 status: needing_refinement
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-28
 
 ### Outcome
 
@@ -1240,6 +1240,7 @@ Split from W-0050 (2026-12-22). Owner: "And yes still need principles of good UI
 ### Notes
 
 - 2026-12-22: Include the half of the owner's "don't let the user lose their place" that W-0050 could not source: select, deselect, filter and back from a linked page keep the reader's scroll position and open sections. Read platform interface guidelines on restoring state and Cooper et al., About Face (2014) first.
+- 2026-12-28: Consistency (Nielsen, heuristic 4) is taken by W-0061. Leave it out here.
 
 ---
 
@@ -1265,3 +1266,90 @@ Dispatched against this item's own Outcome: the backlog's containing outcome cov
 
 2026-12-26: Refined by a fresh refiner: ready, no open question. Its hard cases (repairing parsers, nesting, streams, embedded text, passed-through content, no validator, work `tdd` exempts) go in the brief. Started. Brief: dispatched against its own Outcome. Review call: independent (`feedback`), because both skills are foundations that other skills and two consuming repositories (Research, Dead-Catalogue) load, so a defect reaches far.
 2026-12-26: Done. Evidence: `swe` 1.3 and `tdd` 1.3 each carry the Output Rule ahead of their numbered or cycle sections; `swe` 6.3 rejects a design that can emit invalid output, and `tdd`'s checklist requires a test per producer that fails on it. Reviews: first fresh reviewer Fail (4 Major, 2 Minor), all applied; it walked six producers through both skills and ran two strict parsers that accept a link inside a link and a stray CSV quote, so the oracle must now be shown to reject each rule it guards. Second fresh reviewer Fail (1 Major, 2 Minor): the stream clause asked for completeness, now limited to syntax. All three applied as the reviewer wrote them, not re-checked. Consumers: Research and Dead-Catalogue load both skills through the submodule and nothing there breaks. Between-item check: the containing outcome does not cover this item, so no done-when condition moves.
+
+---
+
+## W-0061
+
+status: done
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+A web site that breaks either of two foundations fails a review made with `interface-design`:
+
+1. **The web as designed.**
+   - *Meaning first.* The site decides which things it is about. Each has one lasting main address, and the page there says which thing it is. A thing the pages name, count or compare but give no address is reported, unless the site states why.
+   - *Then links.* Things that can be linked to are linked to: a name a reader could follow to the thing is not left as plain text. A link's words name what it leads to and nothing else. A page that relies on an outside source links to it. A link elsewhere on the page is no reason to leave a name plain where the reader meets it; a repeat in one passage is the author's judgement.
+   - *Links say how things relate.* The words of a link, or its label, say what it leads to and how that relates to this page, with `rel` added where the HTML standard has a value for it.
+   - *The right control.* Going to a known thing is a link. Choosing or searching is a form or picker that ends at an address. A button only changes the current view or acts on something. When a control moves the page to another thing, the address, the content and Back follow.
+2. **Idioms.** The site does what the web already does, then what the site already does. Controls that do the same job, such as previous and next, use the same element, the same label pattern and the same position on every page, and say in visible words what they do.
+
+It is met when all of these hold:
+
+- Two reviewers working apart, given only the skill and the pages named in Context, built from Dead-Catalogue commit 3014805, both report all six faults listed there.
+- The same two reviewers, given those pages with the six faults corrected, report none of the six. Anything else they report is a real fault, and goes on the Dead-Catalogue backlog.
+- A reviewer given only `swe` reports fault 1 as a resource that is named but not linked.
+- `swe` and `interface-design` together are no longer than before the change (8,888 words by `wc -w`, at d95dbec).
+
+### Context
+
+The library lacks two foundations: using HTML and the web as designed, and idiom and consistency after Krug's *Don't Make Me Think*. The change replaces text; it adds no section.
+
+**The six faults** (Dead-Catalogue 3014805, read in the source, not on the rendered pages):
+
+1. State, month, season and people pages print the first show, last show and busiest year as plain text (`src/grouppages.py`, `facts`). Each show and year has an address.
+2. A show page prints its place as plain text among its facts (`src/showpages.py`, `_facts`). The state is linked, but only in a list further down.
+3. Previous and next on One show and Year in review are buttons run by a script (`docs/js/show.js`, `docs/js/years.js`), though each show and year has an address.
+4. Those buttons show only an arrow, and the links on show pages show only an arrow and a date. The words previous and next are not on any of them; the buttons carry them for screen readers only.
+5. Previous and next come in three forms: arrow buttons on One show and Repertoire, arrow buttons of another style on Year in review, and dated links on show pages.
+6. A show has two addresses, its show page and One show. The built pages link a show to the first, and Year in review, Runs, Song length, Lineup and Weekdays link it to the second.
+
+**Why Fielding being in `swe` did not prevent this, and the reviews did not catch it:**
+
+- `swe` Section 2 frames resources and links as API design. Its only failure mode for them is an HTTP JSON API without links. It applies to a "claimed REST design", so nobody building a site reaches it. It also lets a design leave links out if that is documented.
+- `interface-design` P3(d) tests controls that open another page. A name printed as plain text is not a control, so no check looks at it. A button that redraws the page in place can escape it too.
+- P3 cites Nielsen's heuristic 4, consistency and standards, but checks only the standards half. Section 5 runs every check one screen at a time, so nothing compares two pages.
+- The Output Rule and Dead-Catalogue's markup check cover syntax only. A page with no links is valid HTML.
+- The show pages' own item listed which links to make. The check on it was that those links were there and resolved, so a link nobody listed could not fail.
+- The new pages were required to pass the `interface-design` checks, and their review passed after fixes. The record does not show whether P3 was scored. As written, it would not have caught faults 1 and 2.
+
+**What each foundation replaces:**
+
+- **The web as designed:** in `swe` Section 2, make the uniform interface apply to anything served on the web, pages first; fold the properties in the 2.2 table into 2.1 and remove the table. Remove or correct four statements Fielding's texts contradict or do not contain: that HTTP is a transport and an HTTP API without hypertext is an equal choice; that the server drives state transitions (the client does, by choosing among the links and forms it is given); that hypermedia may be left out if documented (then it is not REST, and should not be called that); and "resources are nouns, methods are verbs". In `interface-design`, replace P3(d) with the first foundation.
+- **Idioms:** widen P3 from "don't break the native experience" to following the web's idioms and then the site's own. Keep its scroll, back and zoom checks, and add one check that compares pages. No fourth principle.
+
+**What would catch it next time:**
+
+- *Things:* list what the pages name, count or compare, and the main address of each. Open each address and see that it says which thing it is.
+- *Links:* look through the finished pages for those things named outside a link. A plain text search misses abbreviations ("NY" for New York) and text drawn by a script, so the list needs each form a thing is written in.
+- *Controls:* list every control on the site by the job it does, then compare the entries for each job.
+
+A skill is text and enforces nothing. Enforcement is a check in each consuming repository's build, as its own item there.
+
+**Sources read:**
+
+- Berners-Lee: [Axioms](https://www.w3.org/DesignIssues/Axioms.html) (anything significant should have a URI; without one you cannot refer to it), [Linked Data](https://www.w3.org/DesignIssues/LinkedData.html) (name things with URIs, return something useful, link to others, and use judgement on which links to make), [Cool URIs don't change](https://www.w3.org/Provider/Style/URI) (lasting addresses), [Principles of Design](https://www.w3.org/DesignIssues/Principles.html) (least powerful language), [Links and Law](https://www.w3.org/DesignIssues/LinkLaw.html) (a normal link is a reference and the words around it carry the meaning, a later view than the typed links of the [1989 proposal](https://www.w3.org/History/1989/proposal.html)).
+- Fielding: thesis [5.2.1.1](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) (what a resource is), [6.1 and 6.2.1](https://ics.uci.edu/~fielding/pubs/dissertation/evaluation.htm) (a web application is a network of pages moved through by selecting links; the author must make an identifier identify what is meant), [REST APIs must be hypertext-driven](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven) (the client moves by selecting choices present in the page; links and forms are distinct controls; standard relation names), [It is okay to use POST](https://roy.gbiv.com/untangled/2009/it-is-okay-to-use-post) (every important resource has a URI).
+- Neither man's texts cover idiom within a site; that rests on the sources below.
+- HTML standard: [elements and attributes](https://html.spec.whatwg.org/multipage/dom.html) must be used only for their intended meaning; [a link](https://html.spec.whatwg.org/multipage/links.html) is a connection between two resources, and `rel` has `prev` and `next` for a sequence.
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/) 3.2.4 Consistent Identification (AA): components with the same function are identified consistently across a set of pages. As a published standard it can back a rule in Section 2 instead of canon.
+- Nielsen (1994), [heuristic 4](https://www.nngroup.com/articles/ten-usability-heuristics/): be consistent within the product and with industry conventions.
+- Krug (2014), *Don't Make Me Think, Revisited*, in part: the publisher's [excerpt](https://www.peachpit.com/articles/article.aspx?p=2209309) (a user should never have to wonder whether something is clickable) and [sample pages](https://www.ciscopress.com/content/images/9780321965516/samplepages/0321965515.pdf) (contents, chapter 4, index; links should clearly identify their target). The pages on conventions (29 to 33) and navigation (from 54) are not in the free samples and were not read. Do not cite Krug for consistency until they are.
+
+### Notes
+
+- 2026-12-28: Added and refined; no skill changed. Held at needing_refinement while the two foundations are checked: do not dispatch before then.
+- 2026-12-28: Kept as one item: both foundations change the same principle and are shown by one review of one site.
+- 2026-12-28: Independent review of the draft: not ready, eight findings. Applied: the corrected pages no longer have to be free of every other fault, a control that redraws in place is covered, mentions cover abbreviations and script-drawn text, ambiguous phrases replaced, the account of the reviews corrected, and the 2.2 table is folded in before it is removed. Not applied: moving the sources out, because the item rests on the primary texts and a reader needs them to check it. Not re-checked since.
+- 2026-12-28: Cases the build must settle: a name on its own page (no link to itself); a name inside a row that is already one link (HTML forbids a link inside a link); a thing with no address yet, such as a venue (the consuming site decides what gets one).
+- 2026-12-28: Reviewed against Berners-Lee's and Fielding's texts, because the first foundation rests on them. Two agents reviewed the item apart, each from one man's primary texts only (13 and 8 texts); these are readings of the writing, not the men's views. The passages relied on were checked against the texts. Both found: things and addresses come before links; "a button is for everything else" was wrong; and swapping a scripted button for a link is no fix if the page does not follow the address (Year in review would not). All applied. Settled between them: Berners-Lee puts a link's meaning in its words and Fielding in standard relation names, so the rule asks for both; Berners-Lee wants outside links generally, kept here to sources so that reviewers can agree. 
+- 2026-12-28: Replaces the case above on things with no address: the default is that a thing the pages name, count or compare gets one, and a site that puts it off says why.
+- 2026-12-28: Refined to ready. Started. Brief: dispatched against its own Outcome (the containing outcome covers the backlog-loop work). Review call: independent (`feedback`), because two consuming repositories (Research, Dead-Catalogue) load both skills and `swe` is a foundation other skills use. Dead-Catalogue's own items fixed faults 1 to 5 after commit 3014805, so the corrected pages for the second test start from its later version, with fault 6 corrected in a throwaway copy.
+- 2026-12-28: Two changes during the build. (1) An earlier wording required a link on every mention. Removed: the rule is that things that can be linked to are linked to, with no count, because repeats are the author's judgement. (2) A rule that a page must not be empty until a script runs is out of the Outcome, the faults and the skill text. It is a design choice for each site: Dead-Catalogue has made it (the build writes the content into the page), and it is not a general rule here.
+- 2026-12-28: First run on the site at 3014805. The reviewer given only `swe` reported fault 1. Of two reviewers given `interface-design`, both reported faults 3, 4 and 5; one reported all of fault 1 and the other only its busiest year; one reported fault 6; neither reported fault 2. Cause: the wording let a link further down the page excuse a plain name, and did not say that the link's own words must name a second view. Both reworded, and Back now applies to moving to another thing, with settings left to check (b). Retested with fresh reviewers.
+- 2026-12-28: Retest on the site at 3014805: two fresh reviewers, given only `interface-design`, each reported all six faults. First run on the corrected pages failed: the throwaway copy still sent One show's previous, next and On this date links to a show's second address, and still placed previous and next differently between pages, and both reviewers reported it. With those corrected, the same two reported none of the six.
+- 2026-12-28: Independent review (`feedback`) of the finished change: Fail, two major, five minor, one suggestion. Applied, except: the cost of code on demand (scripts are out of this item) and "one main address" not being Fielding's term (the reviewer left it optional). Recheck: Pass, two minor, both applied in its own words. The two page reviewers then rescored against that last wording without browsing again: no change to the six on either version.
+- 2026-12-28: Done. Evidence: the two page tests above; the reviewer given only `swe` reported fault 1; the two files are 8,888 words together. Known limit: the skill does not say which kinds of thing a site is about, or when two choosers do the same job, so reviewers still differ on findings beyond the six. Consumers: Research and Dead-Catalogue pin the commit before this one, and neither refers to the sections that moved. Between-item check: the containing outcome does not cover this item.
+- 2026-12-28: Still open on Dead-Catalogue, for its own backlog: fault 6 in the site's real source, venues with no address, names left plain on Lineup, Year in review and Song length, sources named without a link, a search on Repertoire that leaves no address, and Back after choosing a show, year or song.

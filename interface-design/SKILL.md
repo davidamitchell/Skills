@@ -1,7 +1,7 @@
 ---
 name: interface-design
-version: "1.1"
-description: Designs or reviews a user interface (a page, screen, view or component, on a phone or a larger screen) using rules that rest on a measured study or a standard with a measurable criterion, and a few principles from named design canon (lead first, keep the user's place, keep native behaviour) labelled as canon, each with a check two reviewers would score the same; covers touch targets, selection without hover, reflow, text size, contrast, light or dark background and response time, and lists common design claims examined and excluded; use when laying out or reviewing an interface or asked for design principles or mobile practice; not for what a chart encodes or whether its rows fit a phone screen (use data-visualization) or interface wording (use plain-language).
+version: "1.2"
+description: Designs or reviews a user interface (a page, screen, view or component, on a phone or a larger screen) using rules that rest on a measured study or a standard with a measurable criterion, and a few principles from named design canon (lead first, keep the user's place, follow the web's idioms and then the site's own) labelled as canon, each with a check two reviewers would score the same; covers touch targets, selection without hover, reflow, text size, contrast, light or dark background and response time, and lists common design claims examined and excluded; use when laying out or reviewing an interface or asked for design principles or mobile practice; not for what a chart encodes or whether its rows fit a phone screen (use data-visualization) or interface wording (use plain-language).
 ---
 
 # Skill: Interface Design
@@ -80,7 +80,7 @@ Terms used in the checks: a **theme** is each colour scheme the page offers (a s
 
 ## 3. Principles from Design Canon
 
-Some failures no measured rule catches: a page that hides what it is for, a selection the chart does not show, a gesture that takes over scrolling. The principles below come from named design canon, not from measurement, and are labelled canon so no reader takes them for the measured rules in Section 2.
+These principles catch failures no measured rule does. They come from named design canon, not measurement, and are labelled canon so no reader takes them for Section 2 rules.
 
 A principle enters this section only when all three hold:
 
@@ -94,7 +94,15 @@ A failed principle check blocks a pass as a failed rule does. When measured evid
 |---|---|---|---|
 | P1 | Don't bury the lead. Before laying out a page, write one sentence saying what it is for: the one thing it tells the reader, or the one task it serves. Put that first: the first screen, before any scroll or tap, states the finding in words, or holds the control that starts the task. Detail and method follow. | The inverted pyramid: the most important idea comes first (Australian Government Style Manual, 2024); carried to web pages as the conclusion first (Schade, 2018). | Both reviewers score against one purpose sentence, fixed before either opens the page. The sentence names a subject and a figure or verdict; for a task page or an exploration page, the task's verb and object and the control that starts it. Fail if there is no sentence, or it lacks those parts. Render in a viewport (browser bars excluded) at the narrowest width and 568 CSS pixels tall (a 320-wide phone's screen), or the shortest height the user names, with first-visit overlays showing and nothing scrolled or tapped. For a finding page, pass only if text the page renders (not text inside an image), wholly inside that viewport and not covered by an overlay, states the subject and the same figure or verdict word as the sentence. For a task or exploration page, pass only if the starting control's hit area lies wholly inside that viewport, uncovered, instead. A title that names only the topic (such as "Shows by year") does not state them. |
 | P2 | Don't let the user lose their place. Show the current state wherever it applies: a selected item is marked in every view that shows it, not only in a readout or detail panel. | Visibility of system status: the design always keeps users informed about what is going on (Nielsen, 1994, heuristic 1). | A view is each chart, list, table or map anywhere on the page, open or scrolled, that draws the selected item as its own mark or row; a readout or detail panel is not a view. Select an item; fail any view that does not mark it by an added outline or fill, a shape change, a label, or a size change of at least 1.5 times. Fail an added outline or fill under 3:1 against adjacent colours and the unselected marks (Rule 7). Dimming the other marks is not the mark, and dimmed marks still meet Rule 7. Mark the check not applicable on a page with no selection. |
-| P3 | Don't break the native experience. Leave the browser's and the platform's own behaviours working: page scroll, back, pinch zoom and links. A custom gesture takes only a movement the page does not otherwise need. | Consistency and standards: follow platform and industry conventions (Nielsen, 1994, heuristic 4, in its 2020 wording). Breaking or slowing down the back button is the first of Nielsen's top 10 web design mistakes of 1999 (Nielsen, 1999). | On a touch device at the narrowest width: An interactive region is each chart, map, calendar, carousel, inner scroller or other element with its own touch or pointer handling, other than a plain button or link; a list of plain links or form fields is one region. (a) Skip if the page does not scroll. Otherwise swipe 150 CSS pixels straight up, moving within 100 ms of the touch, from the centre of every interactive region; fail if nothing scrolls, or if the swipe selects or drags. A browser-native scroller, on one axis or two, passes if, at its end, a further swipe scrolls the page within 3 swipes. A region that pans by script (a map, a large canvas) passes only if a one-finger vertical swipe scrolls the page, its own panning taking two fingers or a tap to activate it first. A drag-and-lift region (Rule 3) passes when its drag starts only after a press held for the platform's long-press time, or takes only horizontal movement while vertical movement still scrolls the page. (b) Arrive from another page. For each kind of state change the page offers (filter, sort, page, tab, selection), make three changes of that kind, noting the address and the state after each, then press back once; pass only if the page shows the state before the last change with its matching address, or leaves to the page visited before this one. (c) Fail a viewport setting that disables scaling or caps it below 2 times. Pinch on body text; fail if the page does not zoom. Pinch on each interactive region; pass only if the page or the region's content changes scale. (d) Fail any control that takes the user to another page but cannot be opened in a new tab (long press or middle click). |
+| P3 | Follow the web's idioms, then the site's own. Leave the browser's and the platform's behaviours working: page scroll, back, pinch zoom and links. A custom gesture takes only a movement the page does not otherwise need. Do the same job the same way on every page. | Consistency and standards: be consistent within the product and follow industry conventions (Nielsen, 1994, heuristic 4, in its 2020 wording). Links: below the table. Breaking or slowing down the back button is the first of Nielsen's top 10 web design mistakes of 1999 (Nielsen, 1999). | On a touch device at the narrowest width: An interactive region is each chart, map, calendar, carousel, inner scroller or other element with its own touch or pointer handling, other than a plain button or link; a list of plain links or form fields is one region. (a) Skip if the page does not scroll. Otherwise swipe 150 CSS pixels straight up, moving within 100 ms of the touch, from the centre of every interactive region; fail if nothing scrolls, or if the swipe selects or drags. A browser-native scroller, on one axis or two, passes if, at its end, a further swipe scrolls the page within 3 swipes. A region that pans by script (a map, a large canvas) passes only if a one-finger vertical swipe scrolls the page, its own panning taking two fingers or a tap to activate it first. A drag-and-lift region (Rule 3) passes when its drag starts only after a press held for the platform's long-press time, or takes only horizontal movement while vertical movement still scrolls the page. (b) Arrive from another page. For each kind of state change the page offers (filter, sort, page, tab, selection), make three changes of that kind, noting the address and the state after each, then press back once; pass only if the page shows the state before the last change with its matching address, or leaves to the page visited before this one. (c) Fail a viewport setting that disables scaling or caps it below 2 times. Pinch on body text; fail if the page does not zoom. Pinch on each interactive region; pass only if the page or the region's content changes scale. (d) to (f): below. |
+
+**Principle 3 on the web, checks (d) to (f).** Write down the kinds of thing the site is about, then link them, then choose controls. Score the pages in scope together; given one, add its site's linked pages.
+
+- **(d) Things.** List each such thing the pages name, count or compare, its written forms (abbreviation, date) and main address. Open each. Fail a thing with no address, unless the site states why; a page that does not say which thing it is; and a thing that links reach at two addresses, unless each link to the second is worded as another view.
+- **(e) Links.** Things that can be linked to are linked to. Fail a thing's name printed as plain text, except on its own page or inside another control (a link elsewhere on the page is no excuse), a link whose words name something other than its target, and an outside source the page relies on without a link. A repeat in one passage is the author's judgement.
+- **(f) Controls.** List every control by the job it does. Going to a known thing or page is a link, openable in a new tab; choosing or searching ends at an address that reopens the result. A button acts on something or changes the current view. Fail a control of the wrong kind, and a move to another thing that the address, the content and back do not all follow (filter, sort, paging, tab and in-view selection: use (b)). Then, in apps too, compare the entries for each job: fail a different element, label pattern or position between pages; visible words that do not say what the control does (an arrow, alone or with a date); and a previous or next link without the standard's relation.
+
+Sources: Berners-Lee (2006), things and addresses; Fielding (2008), links and forms; HTML Standard, elements used as intended; WCAG 2.2, 3.2.4 (Level AA), same function identified the same way; Krug (2014), links that identify their target.
 
 ---
 
@@ -119,7 +127,7 @@ To add a claim to Section 2, find evidence that meets all three tests in Section
 
 **To review**:
 
-1. Run every check in Sections 2 and 3 against each screen in scope, at the narrowest supported width and in every theme.
+1. Run every check in Sections 2 and 3 against each screen in scope, at the narrowest supported width and in every theme. Run Principle 3 (d) to (f) once, across all the screens together.
 2. Record each result as pass, fail or not applicable, with the measurement. A check not run is pending, never passed.
 3. For each question the rules do not settle (does this layout let users find X), run a reader test: give at least one person who did not build it one task from the Interaction Protocol and observe, without help, whether they complete it. Record the task and the outcome.
 4. Give a verdict under the Verdict Rule in `feedback`: any failed rule or principle blocks a pass.
@@ -132,9 +140,12 @@ To add a claim to Section 2, find evidence that meets all three tests in Section
 
 - Australian Government (2024). Inverted pyramid structure. *Style Manual*.
 - Azzarello, C., Paek, S. H., Hodge, C., Jameson, M., & Lewis, J. (2026). Does font improve reading in dyslexic children? A meta-analysis. *Annals of Dyslexia*.
+- Berners-Lee, T. (2006). Linked Data. *Design Issues*, W3C.
 - Bergstrom-Lehtovirta, J., & Oulasvirta, A. (2014). Modeling the functional area of the thumb on mobile touchscreen surfaces. *Proceedings of CHI 2014*.
 - Dobres, J., Chahine, N., Reimer, B., Gould, D., Mehler, B., & Coughlin, J. F. (2016). Utilising psychophysical techniques to investigate the effects of age, typeface design, size and display polarity on glance legibility. *Ergonomics*, 59(10).
+- Fielding, R. T. (2008). REST APIs must be hypertext-driven. *Untangled*.
 - Henze, N., Rukzio, E., & Boll, S. (2011). 100,000,000 taps: Analysis and improvement of touch performance in the large. *Proceedings of MobileHCI 2011*.
+- Krug, S. (2014). *Don't Make Me Think, Revisited* (chapter 4).
 - Larson, K., & Czerwinski, M. (1998). Web page design: Implications of memory, structure and scent for information retrieval. *Proceedings of CHI 1998*.
 - Liu, Z., & Heer, J. (2014). The effects of interactive latency on exploratory visual analysis. *IEEE Transactions on Visualization and Computer Graphics*, 20(12).
 - Nielsen, J. (1994). 10 usability heuristics for user interface design. Nielsen Norman Group (wording updated 2020).
@@ -147,6 +158,7 @@ To add a claim to Section 2, find evidence that meets all three tests in Section
 - Schade, A. (2018). Inverted pyramid: Writing for comprehension. Nielsen Norman Group.
 - Vogel, D., & Baudisch, P. (2007). Shift: A technique for operating pen-based interfaces using touch. *Proceedings of CHI 2007*.
 - W3C (2023). *Web Content Accessibility Guidelines (WCAG) 2.2*.
+- WHATWG. *HTML Standard*, sections 3.2 and 4.6.
 
 ---
 
@@ -155,14 +167,7 @@ To add a claim to Section 2, find evidence that meets all three tests in Section
 - Citing a principle, a practitioner's guideline or a well-known name as the basis for a rule when no measurement backs it
 - Applying a rule outside the condition it was measured under without saying so, such as a desktop reading result carried to a phone
 - Reporting a rule as passed by eye, without the measurement its check names
-- Shrinking touch targets below Rule 1 to fit dense content, instead of reducing what is shown or switching to drag-and-lift selection
-- Giving a dense region drag-and-lift selection with no way to select its items by tap or click alone
-- Putting detail only in a hover tooltip on a page that phones will open
 - Assuming a phone has a data or bandwidth budget the user did not name, and cutting content for it
 - Treating a WCAG floor (such as its 24 by 24 pixel target minimum) as the performance target, when the measured error rates call for more
-- Proposing an excluded claim from Section 4 as a rule, or filling a question no rule or principle covers with a principle from outside Section 3 instead of a reader test
-- Presenting a canon principle as measured evidence, or moving one into Section 2 without a measurement
-- Laying out a page before writing what it is for, so the first screen shows a topic instead of the finding
-- Marking a selection only in a readout while the chart that shows the item stays unmarked
-- Taking over a vertical swipe on a chart or calendar so the page cannot scroll
 - Checking only one theme or only the widest layout
+- Checking only the links a page has, or one page at a time, so plain-text names and controls built two ways go unseen

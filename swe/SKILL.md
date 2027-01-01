@@ -1,7 +1,7 @@
 ---
 name: swe
-version: "1.3"
-description: Applies SOLID principles, Fielding's REST architectural constraints,
+version: "1.4"
+description: Applies SOLID principles, Fielding's web architecture (REST, for pages as well as APIs),
   Gang of Four design patterns, and Enterprise Integration Patterns to produce
   well-designed, maintainable software. Use when designing software systems, implementing
   code features, making software architecture decisions, or reviewing a code design for principle
@@ -40,18 +40,18 @@ description: Applies SOLID principles, Fielding's REST architectural constraints
 
 **Input**: Problem description, system context, requirements, existing design, or implementation for review  
 **Output**: Designs, implementations, or architectural decisions grounded in established principles; explicit trade-offs and rationale  
-**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use technical-writer to document the resulting architecture; use system-model when a defect or delivery problem keeps recurring after fixes; use assumption-mapping to test load-bearing assumptions before committing to a direction; use `tdd` to implement the design test-first; use `adr` to record each significant architectural decision; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
+**Composability**: Use after research (to understand the problem domain before designing); use before code-review (to evaluate the implementation against the design intent); use remote-client-etiquette when the design calls a service the team does not own; use interface-design for pages people read; use technical-writer to document the resulting architecture; use system-model when a defect or delivery problem keeps recurring after fixes; use assumption-mapping to test load-bearing assumptions before committing to a direction; use `tdd` to implement the design test-first; use `adr` to record each significant architectural decision; use backlog-manager to convert design decisions into actionable work items; use backlog-worker to execute those items
 
 ---
 
 ## Purpose
 
-Produce software designs and implementations that are maintainable, correct, and built on proven foundations. Every design decision must be traceable to a principle, pattern, or constraint — not to convention alone or familiarity with a single approach.
+Every design decision must be traceable to a principle, pattern, or constraint — not to convention alone or familiarity with a single approach.
 
 **Foundations**:
 
 - Robert C. Martin – SOLID principles
-- Roy T. Fielding – Architectural Styles and the Design of Network-based Software Architectures (dissertation, 2000)
+- Roy T. Fielding – Architectural Styles and the Design of Network-based Software Architectures (dissertation, 2000); REST APIs must be hypertext-driven (2008)
 - Gamma, Helm, Johnson, Vlissides – Design Patterns: Elements of Reusable Object-Oriented Software
 - Gregor Hohpe, Bobby Woolf – Enterprise Integration Patterns
 
@@ -108,58 +108,45 @@ High-level modules define and depend on abstractions; low-level modules implemen
 
 ---
 
-## 2. REST: Fielding's Architectural Constraints
+## 2. The Web and REST: Fielding's Architectural Constraints
 
-REST is not a data format, a URL convention, or synonymous with JSON over HTTP. It is an architectural style — a coordinated set of constraints defined by Roy Fielding in his 2000 dissertation — that, when applied together, produce specific and predictable architectural properties. Evaluate every claimed "REST" design against all six constraints. Name any violated constraint explicitly and state what property is lost.
+REST is the architectural style behind the web: constraints defined by Roy Fielding that together produce predictable properties. It is not a synonym for JSON over HTTP.
 
-### 2.1 The Six Constraints
+Apply the uniform interface to anything served on the web, pages first: a web site is a network of pages that a reader moves through by selecting links. Evaluate a design that claims to be REST against all six; name any violated, the property lost and the reason.
+
+### 2.1 The Six Constraints and What Each Buys
 
 **Client-Server**  
-Separate user interface concerns from data storage concerns. The client does not know the server's storage structure; the server does not know the client's rendering logic. This allows each to evolve independently on its own schedule.
+The client does not know the server's storage structure; the server does not know the client's rendering logic. Each evolves independently.
 
 **Stateless**  
-Each request from client to server must contain all information necessary to understand and fulfil the request. No session state is stored on the server between requests. This produces visibility (each request is fully self-describing), reliability (any server instance can handle any request), and scalability (no affinity between clients and server instances). The cost is increased per-request data volume.
+Each request contains all information needed to fulfil it; the server stores no session state between requests. This buys visibility (each request describes itself), reliability and scalability (any server instance can answer any request). The cost is more data per request.
 
 **Cache**  
-Responses must declare themselves as cacheable or non-cacheable. Cacheable responses allow client or intermediary caches to reuse response data, improving efficiency and scalability. The cost is the risk of stale data if cache-control signals are incorrect or absent.
+Responses must declare themselves as cacheable or non-cacheable. Reuse buys efficiency and scalability. The cost is stale data when cache-control signals are wrong or absent.
 
 **Uniform Interface**  
-The central constraint distinguishing REST from other distributed architectures. It has four sub-constraints:
+The central constraint. It buys decoupled evolution, generality and application-agnostic intermediaries, at some cost in efficiency. It has four parts:
 
-- *Identification of resources*: Resources are identified in requests (e.g., by URI). A resource's identifier is distinct from its representation.
-- *Manipulation of resources through representations*: The client holds a representation of a resource with sufficient information to create, modify, or delete it, given the appropriate permissions.
-- *Self-descriptive messages*: Each message includes enough information to describe how to process it. Media types describe the format; HTTP methods carry semantic meaning independently of the URI.
-- *Hypermedia as the engine of application state (HATEOAS)*: The server drives application state transitions by embedding links and forms in responses. Clients need no out-of-band knowledge of valid URI structure or state transitions — they discover them at runtime from the server's responses. This is the most frequently absent REST constraint and the one most critical to enabling independent client and server evolution. Without it, clients are coupled to URI conventions and must be updated when server structure changes.
+- *Identification of resources*: Anything that can be named can be a resource: a person, a place, a year, an order. Give each thing the design is about one lasting main address, which identifies the thing itself and not the document returned today.
+- *Manipulation of resources through representations*: The client acts on a resource through a representation of its current or intended state.
+- *Self-descriptive messages*: Each message says how to process it. Media types describe the format; HTTP methods carry their meaning independently of the URI.
+- *Hypermedia as the engine of application state (HATEOAS)*: The client moves by choosing among the links and forms present in the response. Link the resources a response names to their addresses, with the standard relation name where one exists. Without this, clients depend on URI conventions and break when server structure changes.
 
 **Layered System**  
-The client cannot distinguish whether it is communicating with the end server or an intermediary (load balancer, cache, gateway, security proxy). Layers provide composability: each adds or removes behaviour without requiring client or server changes.
+The client cannot tell whether it is talking to the end server or an intermediary (load balancer, cache, security proxy). Layers are added or removed without client or server changes, and can isolate what is behind them.
 
 **Code on Demand (optional)**  
-Servers may extend client functionality by transferring executable code (scripts, applets). This is the only optional constraint.
+Servers may extend the client with scripts, without a client deployment.
 
-### 2.2 Architectural Properties REST Produces
+### 2.2 Applying the Constraints
 
-Each constraint buys a specific property. Map design decisions to this table:
-
-| Constraint | Property Gained |
-|---|---|
-| Client-Server | Independent evolvability of client and server |
-| Stateless | Visibility, reliability, horizontal scalability |
-| Cache | Efficiency, reduced server load, scalability |
-| Uniform Interface | Decoupled evolution, generality, intermediary support |
-| Layered System | Composable infrastructure, security isolation |
-| Code on Demand | Client extensibility without client deployment |
-
-If a constraint is deliberately violated, name the lost property and justify the trade-off.
-
-### 2.3 Applying REST Correctly
-
-- Identify resources (things, not actions). Resources are nouns; HTTP methods supply the verbs.
+- Before designing pages or endpoints, list the things the design is about and the main address of each. State the reason for any left without one.
 - Use HTTP methods according to their defined semantics: GET is safe and idempotent; PUT and DELETE are idempotent; POST is neither safe nor idempotent.
-- Implement HATEOAS where independent client evolution matters. Document explicitly when HATEOAS is absent and state the coupling this creates.
-- Use media types to describe representations. Do not rely on URI patterns to communicate semantics.
+- Do not rely on URI patterns to communicate semantics.
+- Call a design REST only when clients move through it by the links and forms in its responses. Otherwise state the coupling and use another name.
+- For pages people read, apply Principle 3 of interface-design, which checks links and controls across the site.
 - When the code consumes an HTTP service it does not own, load remote-client-etiquette before designing the client and state in the design how the client learns its limits: which server signals set the pacing, which documented quotas bound the job, and the floor used when the service sends no signal. Do not restate those rules here.
-- Distinguish between an HTTP API and a RESTful API. An HTTP API uses HTTP as a transport; a RESTful API satisfies all applicable Fielding constraints. Both are valid choices for different contexts — but conflating them hides the trade-offs.
 
 ---
 
@@ -243,7 +230,7 @@ Choose the integration style before selecting patterns:
 - *Point-to-Point Channel*: Ensures exactly one receiver processes each message.
 - *Publish-Subscribe Channel*: Delivers each message to all subscribers.
 - *Dead Letter Channel*: Receives messages that cannot be delivered or processed. Every integration that can fail must route unprocessable messages somewhere; leaving them unhandled causes silent data loss.
-- *Guaranteed Delivery*: Ensures message delivery survives messaging infrastructure failures through persistence.
+- *Guaranteed Delivery*: Ensures message delivery survives messaging infrastructure failures through persistence. Use when message loss has business consequences.
 - *Datatype Channel*: Carries messages of a single type; receivers can deserialise without type negotiation.
 
 **Message Routing**
@@ -275,11 +262,6 @@ Choose the integration style before selecting patterns:
 ### 4.3 Pattern Selection Rules
 
 - Define the message exchange requirement first: fire-and-forget, request-reply, or event notification. Pattern selection follows from this.
-- Prefer Event Message over Command Message when the sender should not dictate receiver behaviour.
-- Use Canonical Data Model when point-to-point translators would outnumber canonical ones (four or more systems).
-- Use Idempotent Receiver whenever duplicate message delivery is possible — assume it is always possible in messaging systems.
-- Always route undeliverable or unprocessable messages to a Dead Letter Channel. Silent discard is never acceptable.
-- Use Guaranteed Delivery when message loss has business consequences.
 
 ---
 
@@ -317,6 +299,7 @@ Before writing implementation code, confirm:
 
 - [ ] Problem statement is precise: what must the software do, for whom, under what constraints?
 - [ ] Integration points are identified: which external systems, protocols, and data formats?
+- [ ] Everything served on the web is listed as things with addresses (Section 2.2)
 - [ ] Every output is listed with its format, the definition that says what is valid, and how the producer ensures it (the Output Rule)
 - [ ] Failure modes are enumerated: what happens when each dependency is unavailable, slow, or returns unexpected data?
 - [ ] Key design decisions are identified with their reversibility: which decisions can be changed cheaply later, and which cannot?
@@ -347,12 +330,9 @@ Before proceeding to implementation, verify:
 ## Failure Modes
 
 - Applying SOLID principles as naming conventions rather than as design constraints that shape dependency structure
-- Calling an HTTP JSON API "REST" without implementing the Uniform Interface constraints — particularly the absence of HATEOAS, which couples clients to server URI conventions
+- Naming a resource in a page or response without linking to it, or calling an HTTP API "REST" when its responses carry no links or forms
 - Applying design patterns for recognition or symmetry rather than because they resolve a specific problem
 - Calling external services with a fixed delay or blind retries that ignore the server's status codes and headers (see remote-client-etiquette)
 - Allowing ad-hoc point-to-point integrations to accumulate instead of selecting an integration style and applying patterns consistently
 - Emitting syntactically invalid output and leaving the consumer to repair or reject it, or taking a consumer's tolerance as proof of validity
 - Stretching the Output Rule to correctness or completeness, so that a syntax check is reported as proof the content is right
-- Treating the first design as final and resisting revision when evidence contradicts its assumptions
-- Proceeding to implementation before design decisions are explicit and recorded
-- Conflating "implementation complete" with "problem solved" — the measure is observed outcomes, not merged code
