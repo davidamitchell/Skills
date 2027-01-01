@@ -40,7 +40,7 @@ description: Manages an outcome-focused backlog stored in a single markdown back
 
 **Input**: A command string (`Add`, `Refine`, `Return`, `Note`, `List`, `Next`, `Reorder`, `Groom`, `Start`, `Complete`, `Archive`) with an optional item ID and description, or a request to work the backlog (Dispatch)  
 **Output**: Confirmation of action and/or formatted item(s) from the backlog file; for Dispatch, one brief per item and a between-item check after each  
-**Composability**: Receive items from `strategy-author`, `system-design`, `system-model` and `assumption-mapping`, each supplying one Outcome and Context per item; use `research` to inform item context; hand each dispatched item to `backlog-worker`, which works it and returns it
+**Composability**: Receive items from `strategy-author`, `system-design`, `system-model`, `ontology-modelling` and `assumption-mapping`, each supplying one Outcome and Context per item; use `research` to inform item context; hand each dispatched item to `backlog-worker`, which works it and returns it
 
 ---
 
