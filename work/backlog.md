@@ -1407,3 +1407,21 @@ The library has no skill for this. `system-design` Step 2 lists entities and wha
 - 2027-01-02: Independent review (`feedback`): Fail, three major, six minor. The worked example filed an identity point under unity; two sections placed a role differently; the description drew plain lookups away from `research`. All nine fixed, with four changes from the test agents' notes. Recheck by the same reviewer: Pass, with one suggestion on the meaning of "open", applied in its wording and not rechecked.
 - 2027-01-02: Both tests repeated with fresh agents on the fixed text. All eight faults reported again. The tribute act is a relation, the tune played once stays, and the open decision is one question with a clear yes and no. Done.
 - 2027-01-02: Known limits: no agent was run without the skill for comparison, so the tests show that the skill works and not how much it adds. The test cases were written by the skill's author. OntoClean was read through extracts only. Consumers: Research and Dead-Catalogue pin an earlier commit and get this at their next update. Between-item check: the containing outcome does not cover this item.
+
+---
+
+## W-0063
+
+status: active
+created: 2027-01-02
+updated: 2027-01-02
+
+### Outcome
+
+A pull request whose commits or title carry an AI session link or AI credit line fails a check, and those lines are taken out of its description. A push to main carrying one shows a failed run.
+
+### Context
+
+AI tools add session links and AI credit lines to commits and pull request text by default, so each repository needs the refusal enforced, not only written down. The check itself is the reusable workflow in the Research repository (W-0101 there).
+
+### Notes
